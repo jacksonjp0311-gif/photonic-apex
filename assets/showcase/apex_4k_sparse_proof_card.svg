@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Segoe UI,Inter,system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bgHdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="55%" stop-color="#0d172c"/>
+      <stop offset="100%" stop-color="#132242"/>
+    </linearGradient>
+    <linearGradient id="cyanViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f5c4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" rx="14" fill="#060a14" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="82" rx="14" fill="url(#bgHdr)"/>
+  <rect x="0" y="68" width="1200" height="14" fill="url(#bgHdr)"/>
+  <line x1="0" y1="82" x2="1200" y2="82" stroke="url(#cyanViolet)" stroke-width="1.5"/>
+  <rect x="24" y="16" width="142" height="22" rx="6" fill="#042f2e" stroke="#00f5c4" stroke-width="1"/>
+  <text x="95" y="31" text-anchor="middle" fill="#5eead4" font-size="10.8" font-weight="800" letter-spacing="0.08em">PHOTONIC APEX</text>
+  <text x="180" y="33" fill="#f8fafc" font-size="16" font-weight="800">Sparse 4K Photonic Apex Benchmark (3840x2160)</text>
+  <text x="24" y="62" fill="#94a3b8" font-size="11" font-family="Consolas,monospace">Schema: photonic_apex.bench_4k.v1 | Resolution: 3840x2160 | Python VRAM: 0.0 MB | SHA 038663d3bb343e05</text>
+  <rect x="920" y="20" width="256" height="36" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-opacity="0.35"/>
+  <text x="1048" y="42" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="800">GPU SAVED: 66.7%</text>
+  <rect x="24" y="100" width="590" height="378" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="42" y="128" fill="#e2e8f0" font-size="13.5" font-weight="700">A. Spectral-Deficit Sparse 4K Tile Map D(x, y)</text>
+  <text x="42" y="148" fill="#94a3b8" font-size="10.5" font-family="Consolas,monospace">Refined 5/15 focal tiles (cyan) | Skipped 10 flat bokeh tiles (slate)</text>
+  <rect x="79.8" y="168.0" width="476.4" height="268.0" rx="4" fill="#020617" stroke="#334155" stroke-width="1.2"/>
+  <rect x="81.8" y="170.0" width="123.1" height="123.1" rx="3" fill="#1e293b" fill-opacity="0.45" stroke="#334155" stroke-width="0.9"/>
+  <text x="143.3" y="235.0" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T0</text>
+  <rect x="177.1" y="170.0" width="123.1" height="123.1" rx="3" fill="#1e293b" fill-opacity="0.45" stroke="#334155" stroke-width="0.9"/>
+  <text x="238.6" y="235.0" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T1</text>
+  <rect x="272.4" y="170.0" width="123.1" height="123.1" rx="3" fill="#1e293b" fill-opacity="0.45" stroke="#334155" stroke-width="0.9"/>
+  <text x="333.9" y="235.0" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T2</text>
+  <rect x="367.6" y="170.0" width="123.1" height="123.1" rx="3" fill="#1e293b" fill-opacity="0.45" stroke="#334155" stroke-width="0.9"/>
+  <text x="429.2" y="235.0" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T3</text>
+  <rect x="431.2" y="170.0" width="123.1" height="123.1" rx="3" fill="#1e293b" fill-opacity="0.45" stroke="#334155" stroke-width="0.9"/>
+  <text x="492.7" y="235.0" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T4</text>
+  <rect x="81.8" y="265.3" width="123.1" height="123.1" rx="3" fill="#1e293b" fill-opacity="0.45" stroke="#334155" stroke-width="0.9"/>
+  <text x="143.3" y="330.3" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T5</text>
+  <rect x="177.1" y="265.3" width="123.1" height="123.1" rx="3" fill="#0891b2" fill-opacity="0.61" stroke="#00f5c4" stroke-width="1.8"/>
+  <text x="238.6" y="330.3" text-anchor="middle" fill="#ecfeff" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T6*</text>
+  <rect x="272.4" y="265.3" width="123.1" height="123.1" rx="3" fill="#0891b2" fill-opacity="0.80" stroke="#00f5c4" stroke-width="1.8"/>
+  <text x="333.9" y="330.3" text-anchor="middle" fill="#ecfeff" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T7*</text>
+  <rect x="367.6" y="265.3" width="123.1" height="123.1" rx="3" fill="#1e293b" fill-opacity="0.45" stroke="#334155" stroke-width="0.9"/>
+  <text x="429.2" y="330.3" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T8</text>
+  <rect x="431.2" y="265.3" width="123.1" height="123.1" rx="3" fill="#1e293b" fill-opacity="0.45" stroke="#334155" stroke-width="0.9"/>
+  <text x="492.7" y="330.3" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T9</text>
+  <rect x="81.8" y="310.9" width="123.1" height="123.1" rx="3" fill="#1e293b" fill-opacity="0.45" stroke="#334155" stroke-width="0.9"/>
+  <text x="143.3" y="376.0" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T10</text>
+  <rect x="177.1" y="310.9" width="123.1" height="123.1" rx="3" fill="#0891b2" fill-opacity="0.65" stroke="#00f5c4" stroke-width="1.8"/>
+  <text x="238.6" y="376.0" text-anchor="middle" fill="#ecfeff" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T11*</text>
+  <rect x="272.4" y="310.9" width="123.1" height="123.1" rx="3" fill="#0891b2" fill-opacity="0.73" stroke="#00f5c4" stroke-width="1.8"/>
+  <text x="333.9" y="376.0" text-anchor="middle" fill="#ecfeff" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T12*</text>
+  <rect x="367.6" y="310.9" width="123.1" height="123.1" rx="3" fill="#0891b2" fill-opacity="0.59" stroke="#00f5c4" stroke-width="1.8"/>
+  <text x="429.2" y="376.0" text-anchor="middle" fill="#ecfeff" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T13*</text>
+  <rect x="431.2" y="310.9" width="123.1" height="123.1" rx="3" fill="#1e293b" fill-opacity="0.45" stroke="#334155" stroke-width="0.9"/>
+  <text x="492.7" y="376.0" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700" font-family="Consolas,monospace">T14</text>
+  <text x="48" y="458" fill="#5eead4" font-size="10" font-family="Consolas,monospace">* Focal tile refined with res_2s + Spectrum + Burt-Adelson Bandpass</text>
+  <rect x="634" y="100" width="542" height="378" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="652" y="128" fill="#e2e8f0" font-size="13.5" font-weight="700">B. Photonic Apex Mathematical Telemetry</text>
+  <rect x="652" y="146" width="506" height="72" rx="8" fill="#042f2e" fill-opacity="0.45" stroke="#00f5c4" stroke-opacity="0.35"/>
+  <text x="666" y="169" fill="#5eead4" font-size="11.8" font-weight="800">Zero-PyTorch | Zero-Pickle | Burt-Adelson Bandpass + SPA-v3</text>
+  <text x="666" y="191" fill="#e2e8f0" font-size="10.4">Low-frequency illumination locked to global canvas; high-frequency</text>
+  <text x="666" y="208" fill="#94a3b8" font-size="10.4">micro-texture injected only inside focal tiles with H1_seam -&gt; 0.</text>
+  <rect x="652" y="234" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="251" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">Resolution          : 3840 x 2160</text>
+  <rect x="652" y="270" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="287" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">Sparse Focal Tiles  : 5 / 15 (Saved 66.7% GPU)</text>
+  <rect x="652" y="306" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="323" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">Bandpass Low-F Drift: 0.00079 (Raw Hann: 0.03084)</text>
+  <rect x="652" y="342" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="359" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">Visual Sheaf H1 Seam: 0.0351 (Seamless: True)</text>
+  <rect x="652" y="378" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="395" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">SPA-v3 Edge / Bokeh : gain=1.0078x | smooth_delta=0.0</text>
+  <rect x="652" y="414" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="431" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">CPU Critic Quality  : Q=0.929 | Sharp=0.852 | H1=0.2094</text>
+  <text x="24" y="502" fill="#64748b" font-size="10.5" font-family="Consolas,monospace">photonic-apex v1.0.0 | Pure NumPy + Pillow + sd.cpp | 0.0 MB Python GPU VRAM</text>
+  <text x="1176" y="502" text-anchor="end" fill="#64748b" font-size="10.5" font-family="Consolas,monospace">SHA-256 Seal: 038663d3bb343e05</text>
+</svg>

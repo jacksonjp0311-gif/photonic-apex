@@ -1,0 +1,279 @@
+"""Canonical SHA-256 visual provenance receipts, agent brief formatting, and Futurist SVG telemetry cards."""
+
+from __future__ import annotations
+
+import hashlib
+import html as _html
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from photonic_apex import __version__
+
+
+def canonical_sha256(obj: Any) -> str:
+    """Deterministic SHA-256 digest of any JSON-serializable payload."""
+    blob = json.dumps(obj, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()
+
+
+def seal_receipt(doc: dict[str, Any], *, stamp_utc: bool = True) -> dict[str, Any]:
+    """Attach canonical UTC timestamp and deterministic SHA-256 seal to a visual receipt."""
+    out = {k: v for k, v in doc.items() if k != "sha256"}
+    if stamp_utc and not out.get("timestamp_utc"):
+        out["timestamp_utc"] = datetime.now(timezone.utc).isoformat()
+    out["sha256"] = canonical_sha256(out)
+    return out
+
+
+def verify_receipt_dict(doc: dict[str, Any]) -> dict[str, Any]:
+    """Verify the canonical SHA-256 integrity seal of a photonic-apex receipt."""
+    if not isinstance(doc, dict):
+        return {"valid": False, "reason": "Receipt root is not a JSON object."}
+    recorded = str(doc.get("sha256") or "").strip().lower()
+    if not recorded:
+        return {"valid": False, "reason": "Missing sha256 field."}
+    body = {k: v for k, v in doc.items() if k != "sha256"}
+    computed = canonical_sha256(body)
+    valid = recorded == computed
+    return {
+        "valid": valid,
+        "schema_version": doc.get("schema_version", "unknown"),
+        "recorded_sha256": recorded,
+        "computed_sha256": computed,
+        "reason": "OK" if valid else "SHA-256 mismatch: receipt payload was altered after sealing.",
+    }
+
+
+def verify_receipt_file(path: str | Path) -> dict[str, Any]:
+    """Load and verify a JSON receipt file offline."""
+    p = Path(path)
+    raw = json.loads(p.read_text(encoding="utf-8"))
+    res = verify_receipt_dict(raw)
+    res["path"] = str(p)
+    return res
+
+
+def format_brief(doc: dict[str, Any]) -> str:
+    """Render a compact, low-token plain-text telemetry summary for humans and AI agents."""
+    schema = str(doc.get("schema_version", ""))
+    sha = str(doc.get("sha256") or "")[:16]
+
+    if "doctor" in schema:
+        b = doc.get("binaries") or {}
+        packs = doc.get("installed_packs") or []
+        lines = [
+            f"photonic-apex doctor | v{__version__} | backend={b.get('compute_backend', 'CPU-only')}",
+            f"sd_server: {b.get('sd_server') or 'not installed'} | sd_cli: {b.get('sd_cli') or 'not installed'}",
+            f"data_root: {doc.get('data_root')} | models_dir: {doc.get('models_dir')}",
+            f"installed_packs ({len(packs)}): {', '.join(packs) if packs else 'none (run: papex install --pack z_image_turbo_hero)'}",
+            f"zero_pickle_enforced: {doc.get('zero_pickle_enforced', True)} | python_gpu_vram_mb: 0.0",
+        ]
+        if sha:
+            lines.append(f"sha256: {sha}...")
+        return "\n".join(lines)
+
+    if "bench_4k" in schema:
+        sal = doc.get("sparse_salience") or {}
+        bp = doc.get("laplacian_bandpass") or {}
+        rw = doc.get("raw_hann_baseline") or {}
+        spa = doc.get("spa_v3_optics") or {}
+        lines = [
+            f"photonic-apex bench-4k | {doc.get('source_image')} ({doc.get('width')}x{doc.get('height')})",
+            f"sparse_tiling: {sal.get('tiles_refined')}/{sal.get('tiles_total')} tiles refined (skipped {sal.get('tiles_skipped_bokeh')} bokeh tiles, GPU compute saved: {sal.get('compute_saved_pct')}%)",
+            f"laplacian_bandpass: low_freq_drift={bp.get('low_freq_drift')} vs raw_hann={rw.get('low_freq_drift')} | H1_seam={bp.get('seam_h1_energy')} (seamless={bp.get('seamless_verified')})",
+            f"spa_v3_anisotropic: edge_gain={spa.get('edge_contrast_ratio')}x | bokeh_delta={spa.get('smooth_region_delta')} | cpu_ms={doc.get('total_cpu_ms')}",
+        ]
+        if sha:
+            lines.append(f"sha256: {sha}...")
+        return "\n".join(lines)
+
+    if "refine" in schema:
+        c_b = doc.get("critic_before") or {}
+        c_a = doc.get("critic_after") or {}
+        opt = doc.get("optics") or {}
+        lines = [
+            f"photonic-apex refine | {doc.get('source_image')} -> {doc.get('output_image')} ({doc.get('width')}x{doc.get('height')})",
+            f"optics: preset={opt.get('preset')} | spa_v2={opt.get('spa_v2')} | spa_v3={opt.get('spa_v3_anisotropic')} | elapsed_ms={opt.get('elapsed_ms')}",
+            f"sharpness: {c_b.get('sharpness_score', '-')} -> {c_a.get('sharpness_score', '-')} | quality: {c_b.get('quality_score', '-')} -> {c_a.get('quality_score', '-')} | aliasing: {c_a.get('aliasing_risk', '-')}",
+            f"output_sha256: {str(doc.get('output_sha256', ''))[:16]}...",
+        ]
+        if sha:
+            lines.append(f"sha256: {sha}...")
+        return "\n".join(lines)
+
+    if "render" in schema:
+        cd = doc.get("canvasdrift") or {}
+        cr = doc.get("critic") or {}
+        lines = [
+            f"photonic-apex render | {doc.get('output_image')} ({doc.get('width')}x{doc.get('height')}) | {doc.get('elapsed_s')}s",
+            f"pack: {doc.get('pack_id')} | preset: {doc.get('preset')} | seed: {doc.get('seed')} | optics: {doc.get('optics_preset')}",
+        ]
+        if cd:
+            sa = cd.get("seam_audit") or {}
+            lines.append(
+                f"sparse_4k: {cd.get('tiles_refined')}/{cd.get('tiles_total')} tiles refined "
+                f"(saved {cd.get('compute_saved_pct')}% GPU) | H1_seam={sa.get('seam_h1_energy')} | sampler={cd.get('sampler_used')}/{cd.get('cache_mode_used')}"
+            )
+        if cr:
+            lines.append(
+                f"critic: quality={cr.get('quality_score')} | sharpness={cr.get('sharpness_score')} | aliasing={cr.get('aliasing_risk')}"
+            )
+        lines.append(f"output_sha256: {str(doc.get('output_sha256', ''))[:16]}... | receipt_sha256: {sha}...")
+        return "\n".join(lines)
+
+    return json.dumps(doc, indent=2)
+
+
+def generate_photonic_card_svg(doc: dict[str, Any]) -> str:
+    """
+    Render a sleek Futurist Computation 1200x520 dark-mode SVG telemetry card for
+    any photonic-apex receipt (bench-4k, refine, or live render), including a visual
+    Sparse 4K Tile Salience Map when tile scores are present. Pure XML, zero external assets.
+    """
+    schema = str(doc.get("schema_version", "photonic_apex.receipt"))
+    sha = _html.escape(str(doc.get("sha256") or "unsealed")[:16])
+    w_img = int(doc.get("width") or 3840)
+    h_img = int(doc.get("height") or 2160)
+
+    sal = doc.get("sparse_salience") or doc.get("canvasdrift") or {}
+    bp = doc.get("laplacian_bandpass") or (doc.get("canvasdrift") or {}).get("seam_audit") or {}
+    rw = doc.get("raw_hann_baseline") or {}
+    spa = doc.get("spa_v3_optics") or doc.get("optics") or {}
+    cr = doc.get("critic") or doc.get("critic_after") or {}
+
+    if "bench_4k" in schema:
+        title = f"Sparse 4K Photonic Apex Benchmark ({w_img}x{h_img})"
+        badge = f"GPU SAVED: {sal.get('compute_saved_pct', 0)}%"
+        badge_bg, badge_fg = ("#065f46", "#6ee7b7")
+    elif "render" in schema:
+        title = f"Live Render: {str(doc.get('prompt', ''))[:46]}"
+        badge = f"{w_img}x{h_img} VERIFIED"
+        badge_bg, badge_fg = ("#0e7490", "#cffafe")
+    else:
+        title = f"Optical Refinement: {Path(str(doc.get('source_image', 'image'))).name}"
+        badge = f"SPA-v3 | {str(spa.get('preset', 'OPTICS')).upper()}"
+        badge_bg, badge_fg = ("#4c1d95", "#ede9fe")
+
+    subtitle = (
+        f"Schema: {schema} | Resolution: {w_img}x{h_img} | Python VRAM: 0.0 MB | SHA {sha}"
+    )
+
+    # Build left panel: visual Sparse 4K Tile Salience Grid if tile_scores exist, else metric bars
+    tile_scores = sal.get("tile_scores") or []
+    sel_set = set(sal.get("selected_indices") or [])
+
+    W, H = 1200, 520
+    svg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Segoe UI,Inter,system-ui,sans-serif">',
+        '  <defs>',
+        '    <linearGradient id="bgHdr" x1="0" y1="0" x2="1" y2="0">',
+        '      <stop offset="0%" stop-color="#050914"/>',
+        '      <stop offset="55%" stop-color="#0d172c"/>',
+        '      <stop offset="100%" stop-color="#132242"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="cyanViolet" x1="0" y1="0" x2="1" y2="0">',
+        '      <stop offset="0%" stop-color="#00f5c4"/>',
+        '      <stop offset="50%" stop-color="#38bdf8"/>',
+        '      <stop offset="100%" stop-color="#818cf8"/>',
+        '    </linearGradient>',
+        '  </defs>',
+        f'  <rect width="{W}" height="{H}" rx="14" fill="#060a14" stroke="#1e293b" stroke-width="1.5"/>',
+        f'  <rect x="0" y="0" width="{W}" height="82" rx="14" fill="url(#bgHdr)"/>',
+        f'  <rect x="0" y="68" width="{W}" height="14" fill="url(#bgHdr)"/>',
+        '  <line x1="0" y1="82" x2="1200" y2="82" stroke="url(#cyanViolet)" stroke-width="1.5"/>',
+        '  <rect x="24" y="16" width="142" height="22" rx="6" fill="#042f2e" stroke="#00f5c4" stroke-width="1"/>',
+        '  <text x="95" y="31" text-anchor="middle" fill="#5eead4" font-size="10.8" font-weight="800" letter-spacing="0.08em">PHOTONIC APEX</text>',
+        f'  <text x="180" y="33" fill="#f8fafc" font-size="16" font-weight="800">{_html.escape(title[:58])}</text>',
+        f'  <text x="24" y="62" fill="#94a3b8" font-size="11" font-family="Consolas,monospace">{_html.escape(subtitle[:116])}</text>',
+        f'  <rect x="920" y="20" width="256" height="36" rx="8" fill="{badge_bg}" stroke="{badge_fg}" stroke-opacity="0.35"/>',
+        f'  <text x="1048" y="42" text-anchor="middle" fill="{badge_fg}" font-size="11.5" font-weight="800">{_html.escape(badge[:28])}</text>',
+        # Left panel
+        '  <rect x="24" y="100" width="590" height="378" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.2"/>',
+    ]
+
+    if tile_scores:
+        svg.append('  <text x="42" y="128" fill="#e2e8f0" font-size="13.5" font-weight="700">A. Spectral-Deficit Sparse 4K Tile Map D(x, y)</text>')
+        svg.append(
+            f'  <text x="42" y="148" fill="#94a3b8" font-size="10.5" font-family="Consolas,monospace">'
+            f'Refined {sal.get("tiles_refined", 0)}/{sal.get("tiles_total", 0)} focal tiles (cyan) | '
+            f'Skipped {sal.get("tiles_skipped_bokeh", 0)} flat bokeh tiles (slate)</text>'
+        )
+        # Map canvas coordinates into 540x270 viewport at (48, 168)
+        vp_x, vp_y, vp_w, vp_h = 48.0, 168.0, 540.0, 268.0
+        scale = min(vp_w / max(w_img, 1), vp_h / max(h_img, 1))
+        cw, ch = w_img * scale, h_img * scale
+        ox = vp_x + (vp_w - cw) * 0.5
+        oy = vp_y + (vp_h - ch) * 0.5
+        svg.append(f'  <rect x="{ox:.1f}" y="{oy:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="4" fill="#020617" stroke="#334155" stroke-width="1.2"/>')
+        max_s = max([float(r.get("salience", 0.0)) for r in tile_scores] + [1e-6])
+        for r in tile_scores:
+            bx0, by0, bx1, by1 = r["box"]
+            tx = ox + bx0 * scale + 2.0
+            ty = oy + by0 * scale + 2.0
+            tw_r = max(4.0, (bx1 - bx0) * scale - 4.0)
+            th_r = max(4.0, (by1 - by0) * scale - 4.0)
+            idx = int(r["index"])
+            is_sel = idx in sel_set
+            norm_s = float(r.get("salience", 0.0)) / max_s
+            fill = "#0891b2" if is_sel else "#1e293b"
+            op = f"{0.35 + 0.45 * norm_s:.2f}" if is_sel else "0.45"
+            stroke = "#00f5c4" if is_sel else "#334155"
+            sw = "1.8" if is_sel else "0.9"
+            svg.append(f'  <rect x="{tx:.1f}" y="{ty:.1f}" width="{tw_r:.1f}" height="{th_r:.1f}" rx="3" fill="{fill}" fill-opacity="{op}" stroke="{stroke}" stroke-width="{sw}"/>')
+            svg.append(
+                f'  <text x="{tx + tw_r * 0.5:.1f}" y="{ty + th_r * 0.5 + 3.5:.1f}" text-anchor="middle" '
+                f'fill="{"#ecfeff" if is_sel else "#64748b"}" font-size="9.5" font-weight="700" font-family="Consolas,monospace">'
+                f'T{idx}{"*" if is_sel else ""}</text>'
+            )
+        svg.append('  <text x="48" y="458" fill="#5eead4" font-size="10" font-family="Consolas,monospace">* Focal tile refined with res_2s + Spectrum + Burt-Adelson Bandpass</text>')
+    else:
+        svg.append('  <text x="42" y="128" fill="#e2e8f0" font-size="13.5" font-weight="700">A. Signal &amp; Optical Quality Profile</text>')
+        q_val = float(cr.get("quality_score") or 0.0)
+        sh_raw = cr.get("sharpness_score") if cr.get("sharpness_score") is not None else cr.get("sharpness")
+        sh_val = float(sh_raw or 0.0)
+        saved_val = float(sal.get("compute_saved_pct") or 0.0)
+        h1_val = float(bp.get("seam_h1_energy") if bp.get("seam_h1_energy") is not None else (cr.get("sheaf_h1_vis") or 0.0))
+        bars = [
+            ("Quality Score", q_val * 100.0, f"{q_val:.3f}"),
+            ("Sharpness (FFT)", sh_val * 100.0, f"{sh_val:.3f}"),
+            ("GPU Compute Saved", saved_val, f"{saved_val:.1f}%"),
+            ("Seamless / Sheaf Integrity", max(0.0, 100.0 * (1.0 - h1_val * 2.5)), f"H1={h1_val:.4f}"),
+        ]
+        for i, (lbl, pct, disp) in enumerate(bars):
+            yy = 172 + i * 62
+            bw = max(8.0, min(pct, 100.0) * 3.1)
+            svg.append(f'  <text x="42" y="{yy}" fill="#cbd5e1" font-size="11.5" font-weight="600">{_html.escape(lbl)}</text>')
+            svg.append(f'  <text x="588" y="{yy}" text-anchor="end" fill="#5eead4" font-size="11.5" font-weight="700" font-family="Consolas,monospace">{_html.escape(disp)}</text>')
+            svg.append(f'  <rect x="42" y="{yy + 10}" width="546" height="14" rx="4" fill="#1e293b"/>')
+            svg.append(f'  <rect x="42" y="{yy + 10}" width="{bw * 1.75:.1f}" height="14" rx="4" fill="url(#cyanViolet)"/>')
+
+    # Right panel: Telemetry & Verification Breakdown
+    rows = [
+        f"Resolution          : {w_img} x {h_img}",
+        f"Sparse Focal Tiles  : {sal.get('tiles_refined', '-')} / {sal.get('tiles_total', '-')} (Saved {sal.get('compute_saved_pct', 0)}% GPU)",
+        f"Bandpass Low-F Drift: {bp.get('low_freq_drift', '-')} (Raw Hann: {rw.get('low_freq_drift', '-')})",
+        f"Visual Sheaf H1 Seam: {bp.get('seam_h1_energy', '-')} (Seamless: {bp.get('seamless_verified', '-')})",
+        f"SPA-v3 Edge / Bokeh : gain={spa.get('edge_contrast_ratio', '-')}x | smooth_delta={spa.get('smooth_region_delta', '-')}",
+        f"CPU Critic Quality  : Q={cr.get('quality_score', '-')} | Sharp={cr.get('sharpness_score', cr.get('sharpness', '-'))} | H1={cr.get('sheaf_h1_vis', '-')}",
+    ]
+    svg.extend([
+        '  <rect x="634" y="100" width="542" height="378" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.2"/>',
+        '  <text x="652" y="128" fill="#e2e8f0" font-size="13.5" font-weight="700">B. Photonic Apex Mathematical Telemetry</text>',
+        '  <rect x="652" y="146" width="506" height="72" rx="8" fill="#042f2e" fill-opacity="0.45" stroke="#00f5c4" stroke-opacity="0.35"/>',
+        '  <text x="666" y="169" fill="#5eead4" font-size="11.8" font-weight="800">Zero-PyTorch | Zero-Pickle | Burt-Adelson Bandpass + SPA-v3</text>',
+        '  <text x="666" y="191" fill="#e2e8f0" font-size="10.4">Low-frequency illumination locked to global canvas; high-frequency</text>',
+        '  <text x="666" y="208" fill="#94a3b8" font-size="10.4">micro-texture injected only inside focal tiles with H1_seam -&gt; 0.</text>',
+    ])
+    for i, line in enumerate(rows):
+        yy = 250 + i * 36
+        svg.append(f'  <rect x="652" y="{yy - 16}" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>')
+        svg.append(f'  <text x="662" y="{yy + 1}" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">{_html.escape(line[:66])}</text>')
+
+    svg.extend([
+        f'  <text x="24" y="502" fill="#64748b" font-size="10.5" font-family="Consolas,monospace">photonic-apex v{__version__} | Pure NumPy + Pillow + sd.cpp | 0.0 MB Python GPU VRAM</text>',
+        f'  <text x="1176" y="502" text-anchor="end" fill="#64748b" font-size="10.5" font-family="Consolas,monospace">SHA-256 Seal: {sha}</text>',
+        '</svg>',
+    ])
+    return "\n".join(svg)
