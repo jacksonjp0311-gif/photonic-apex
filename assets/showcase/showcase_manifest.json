@@ -3,49 +3,49 @@
   "hardware": "ASUS ROG Flow Z13 (AMD Ryzen AI MAX+ 395, Radeon 8060S, Vulkan KHR_coopmat)",
   "shots": [
     {
-      "id": "apex_00_photonic_citadel_8k",
-      "title": "Photonic Citadel (Live Dyadic 8K, 33.42 MP)",
+      "id": "apex_00_alpine_portrait_8k",
+      "title": "Golden-Hour Alpine Portrait (Live Dyadic 8K, 33.42 MP)",
       "preset": "8k",
-      "route_profile": "apex_8k",
+      "route_profile": "apex_8k_ac",
       "pack_id": "z_image_turbo_hero",
-      "optics_preset": "anamorphic",
-      "seed": 88421,
-      "prompt": "Hyper-detailed futuristic photonic computation citadel and crystalline astronomical spire rising out of an obsidian volcanic canyon above glassy alpine water at golden-blue twilight, intricate micro-etched titanium latticework, glowing cyan and gold optical light conduits, faceted quartz prisms reflecting warm sunset rim light across wet fractured basalt boulders in the foreground, expansive silky smooth twilight sky and calm mist in the upper frame, shot on medium format 80mm cinema lens, extreme photographic realism, zero embedded text",
+      "optics_preset": "cinema_35mm",
+      "seed": 314159,
+      "prompt": "Candid medium-close editorial photograph on Leica SL3 85mm f/1.4 lens at golden hour: a serene young woman with natural freckles, wind-swept auburn hair backlit by warm low sunlight, hazel eyes with crisp catchlights, wearing a textured olive chunky-knit merino wool sweater, standing on a mossy granite overlook high in the misty Dolomites alpine valley, expansive dreamy out-of-focus snow-dusted peaks, warm sunset mist, and silky golden-hour bokeh behind her, true natural skin pores, authentic documentary photography, zero retouching, zero text",
       "native_width": 7680,
       "native_height": 4352,
       "native_megapixels": 33.42,
-      "native_png_bytes": 37563772,
-      "native_sha256": "174c50de23debb3d5e46227ea6336c8c177c7bd3db0bd4162692e7293c9cf1fd",
-      "showcase_webp": "assets/showcase/apex_00_photonic_citadel_8k.webp",
+      "native_png_bytes": 60919242,
+      "native_sha256": "f7f6617279e47b031d4f9d570a8558c6efe1d01c086b67d764764fbf15ed4a37",
+      "showcase_webp": "assets/showcase/apex_00_alpine_portrait_8k.webp",
       "showcase_width": 1800,
       "showcase_height": 1020,
-      "showcase_webp_bytes": 199618,
-      "showcase_sha256": "44480fa940205acada23e2e1f970d2df788e72414dfd19703708dcee17a60af5",
+      "showcase_webp_bytes": 255546,
+      "showcase_sha256": "705ed737305021f16cfb13f13096f3175c6583bea3e132e560ec6d845a96e954",
       "zoom_loupe": {
-        "loupe_webp": "assets/showcase/apex_00_8k_zoom_loupe.webp",
-        "loupe_bytes": 146976,
+        "loupe_webp": "assets/showcase/apex_00_alpine_8k_zoom_loupe.webp",
+        "loupe_bytes": 167284,
         "crop_a": [
-          3344,
-          2656,
-          3824,
-          2976
+          3440,
+          1009,
+          3920,
+          1329
         ],
         "crop_b": [
-          4112,
-          3680,
-          4592,
-          4000
+          4492,
+          1936,
+          4972,
+          2256
         ],
         "crop_c": [
-          1040,
-          352,
-          1520,
-          672
+          691,
+          805,
+          1171,
+          1125
         ]
       },
-      "elapsed_s": 507.42,
+      "elapsed_s": 137.22,
+      "power_mode": "AC",
       "upscaler_used": "photonic_apex_8k_7680x4352",
-      "canvasdrift_octave1": {},
       "apex_8k_octave2": {
         "event": "apex8k_done",
         "width": 7680,
@@ -56,53 +56,55 @@
         "tiles_total": 60,
         "tiles_refined": 6,
         "tiles_skipped_bokeh": 54,
-        "tiles_pruned_by_parent_4k": 31,
+        "tiles_pruned_by_parent_4k": 23,
         "selected_indices": [
-          25,
-          34,
-          35,
-          44,
-          45,
-          55
+          23,
+          26,
+          42,
+          47,
+          52,
+          57
         ],
         "compute_saved_pct": 90.0,
-        "strength_used": 0.15,
-        "steps_used": 3,
-        "sampler_used": "res_2s",
+        "strength_used": 0.14,
+        "steps_used": 2,
+        "sampler_used": "euler",
         "riesz_extrapolation": {
-          "mode": "phase_locked_riesz_shock_8k",
+          "mode": "phase_locked_riesz_shock_8k_mt",
           "width": 7680,
           "height": 4352,
           "megapixels": 33.42,
           "strength": 0.26,
-          "strip_height": 544,
-          "strip_count": 8,
-          "peak_strip_buffer_mb": 260.16,
-          "mean_coherence": 0.1763,
-          "active_edge_pct": 7.93,
-          "elapsed_ms": 13001.6
+          "wavelet_texture_strength": 0.12,
+          "strip_height": 256,
+          "strip_count": 17,
+          "cpu_workers": 8,
+          "peak_strip_buffer_mb": 126.56,
+          "mean_coherence": 0.2011,
+          "active_edge_pct": 8.52,
+          "elapsed_ms": 6106.5
         },
         "seam_audit": {
-          "seam_ratio": 1.246,
-          "seam_h1_energy": 0.0614,
+          "seam_ratio": 1.043,
+          "seam_h1_energy": 0.0108,
           "seamless_verified": true,
           "tile_count": 6,
           "fusion_mode": "octave2_bandpass_streaming_8k",
           "lowpass_radius_px": 6,
-          "low_freq_drift": 0.001196,
-          "active_bbox_mb": 77.0,
-          "elapsed_ms": 4969.2
+          "low_freq_drift": 0.000329,
+          "active_bbox_mb": 209.0,
+          "elapsed_ms": 5985.4
         },
-        "elapsed_ms": 197783.7
+        "elapsed_ms": 86507.0
       },
       "critic": {
-        "quality_score": 0.938,
-        "sharpness": 0.863,
-        "focal_sharpness": 0.989,
-        "sheaf_h1_vis": 0.2571,
+        "quality_score": 0.988,
+        "sharpness": 0.981,
+        "focal_sharpness": 1.0,
+        "sheaf_h1_vis": 0.2558,
         "smell_verdict": "CRISP_COHERENT",
         "aliasing_detected": false,
-        "grid_spike": 1.92
+        "grid_spike": 0.24
       }
     },
     {
@@ -367,6 +369,28 @@
     },
     "native_sha256": "1464dfa0af642c6f3de595efe1cfa841c7b061c2df14858aa68762757676cf26"
   },
-  "timestamp_utc": "2026-12-28T06:26:04.005210+00:00",
-  "sha256": "b89681ebd936c89731a11cfa968eaa1e6118b5cce6ad2cf42a78eb596586da54"
+  "flash_8k_ac_benchmark": {
+    "preset": "flash-8k",
+    "pack_id": "flux2_klein_lite",
+    "steps": 4,
+    "power_mode": "AC",
+    "width": 7680,
+    "height": 4352,
+    "megapixels": 33.42,
+    "warm_end_to_end_wall_s": 25.02,
+    "tiles_refined": 0,
+    "tiles_total": 60,
+    "compute_saved_pct": 100.0,
+    "critic": {
+      "quality_score": 0.902,
+      "sharpness": 0.797,
+      "focal_sharpness": 0.975,
+      "sheaf_h1_vis": 0.2852,
+      "smell_verdict": "CRISP_COHERENT",
+      "aliasing_detected": false
+    },
+    "native_sha256": "aec2cbed900135db4f2b9c4c62bf70f705ea3bab82f3b9fe79a4834e9ec563ef"
+  },
+  "timestamp_utc": "2026-12-28T13:24:06.295531+00:00",
+  "sha256": "5d1a41f7bb6816ef9b06ccc4cdac0d1a365359ea87141c1f10fe6dba5f20f8a6"
 }

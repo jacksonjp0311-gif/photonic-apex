@@ -13,7 +13,7 @@ Scaling Diffusion Transformer (DiT) synthesis from 1K (`960 x 544`) to 4K (`3840
 
 Building on Cartoon + Texture ($u + v$) image decomposition (Meyer, 2001) across dyadic spatial octaves (Mallat, 1989), we formalize five deterministic CPU-executable primitives:
 1. **Spectral-Deficit Sparse 4K Tiling ($D(x,y)$):** Skips smooth sky and bokeh tiles at 4K (**66.7% GPU compute saved**, `5/15` tiles refined).
-2. **Burt-Adelson Bandpass Zero-Seam Fusion (4K & Orthogonal 8K Octave 2):** Enforces algebraic DC exposure invariance, cutting low-frequency drift by **39.0x** at 4K (`0.00079` vs `0.03084`) and **239.7x** at 8K (`0.000296` vs `0.070945`) under `+0.14` exposure stress.
+2. **Burt-Adelson Bandpass Zero-Seam Fusion (4K & Orthogonal 8K Octave 2):** Enforces algebraic DC exposure invariance, cutting low-frequency drift by **39.0x** at 4K (`0.00079` vs `0.03084`) and **220.5x** at 8K (`0.00013` vs `0.028665`) under `+0.14` exposure stress.
 3. **Anisotropic Structure-Tensor Optics (SPA-v3):** Uses closed-form $2\times 2$ structure-tensor coherence $C(x,y)$ to sharpen real edges with exact **0.0000** noise gain on smooth bokeh.
 4. **Streaming Phase-Locked Riesz Extrapolation ($u$) + Self-Similar Wavelet Lift ($v$) + Dyadic 8K Quadtree:** Reconstructs upper-octave 8K edges across all `33.4 MP` on multi-threaded CPU (`126.56 MB` peak strip buffer, **`0.0 px`** phase shift, **`1.6827x`** edge steepening, **`41.7x`** upper-octave harmonic gain, **`0.0000`** bokeh delta, **`0.0000`** Gibbs overshoot) while pruning `54-56` of `60` 8K tiles (**90.0%-93.3% GPU compute saved**; `100%` in zero-tile `flash-8k`).
 5. **Zero-VRAM Visual Sheaf $H^1$, Nyquist Period-2 Isolation, and Feynman-Kac SMC Steering:** Audits every frame on CPU in `< 15 ms` and seals canonical SHA-256 receipts verifiable offline.
@@ -80,31 +80,31 @@ Because $\partial_{\mathbf{n}}^2 Y = 0$ identically at any symmetric edge inflec
 
 ## 4. Bare-Metal Empirical Verification (ASUS ROG Flow Z13)
 
-All images, timings, and benchmarks below were recorded live on an **ASUS ROG Flow Z13** (AMD Ryzen AI MAX+ 395, Radeon 8060S, Vulkan `KHR_coopmat` master-1299, Python GPU VRAM = `0.0 MB`), sealed in [`assets/showcase/showcase_manifest.json`](../assets/showcase/showcase_manifest.json) (SHA-256 `b89681ebd936c897`). Note that all three 8K speed-ladder runs executed on **18% DC battery power** (power-capped APU wattage); AC 200W Turbo provides additional wall-time headroom.
+All images, timings, and benchmarks below were recorded live on an **ASUS ROG Flow Z13** (AMD Ryzen AI MAX+ 395, Radeon 8060S, Vulkan `KHR_coopmat` master-1299, Python GPU VRAM = `0.0 MB`), sealed in [`assets/showcase/showcase_manifest.json`](../assets/showcase/showcase_manifest.json) (SHA-256 `5d1a41f7bb6816ef`). On AC power, `flash-8k` completes live `7680 x 4352` (`33.42 MP`) synthesis in **`25.02 s`** and full 6B-refined `6/60` Dyadic 8K completes in **`137.22 s`** (`Q = 0.988`, Focal `1.000`, `H1_seam = 0.0108`).
 
-### 4.1 Live End-to-End 2K / 4K / 8K Showcase & Three-Tier 8K Speed Ladder
+### 4.1 Live End-to-End 2K / 4K / 8K Showcase & Bare-Metal Speed Ladder
 
 | Live Bare-Metal Render | Preset / Profile | Native Size | Wall Time (Z13) | GPU Tiles Refined (Saved) | Quality $Q$ | Sharp / Focal | Visual Sheaf $H^1$ | Aliasing | Native SHA-256 |
 |---|---|---:|---:|---|---:|---:|---:|---|---|
-| **Photonic Citadel (8K Hero)** | `8k` (`apex_8k`, 6B Dual-Octave) | **7680 x 4352** (33.42 MP) | `507.42 s` (cold, 18% DC) | **6 / 60 (90.0%)** | **0.938** | 0.863 / **0.989** | 0.2571 | `False` | `174c50de23de` |
-| **Photonic Citadel (Turbo-8K)** | `turbo-8k` (6B -> 4B Q4 Dual-Hot) | **7680 x 4352** (33.42 MP) | **`230.14 s`** (warm, 18% DC, **2.20x**) | **4 / 60 (93.3%)** | **0.957** | 0.908 / **0.999** | 0.2225 | `False` | `8e63d1d540e8` |
-| **Photonic Citadel (Flash-8K)** | `flash-8k` (4B Q4 + Riesz/Wavelet) | **7680 x 4352** (33.42 MP) | **`106.83 s`** (warm, 18% DC, **4.75x**) | **0 / 60 (100.0%)** | **0.979** | 0.973 / **1.000** | 0.2757 | `False` | `1464dfa0af64` |
+| **Golden-Hour Alpine Portrait (8K Hero)** | `8k` (6B + Riesz + 6/60 AC) | **7680 x 4352** (33.42 MP) | **`137.22 s`** (warm AC) | **6 / 60 (90.0%)** | **0.988** | **0.981** / **1.000** | 0.2051 | `False` | `f7f6617279e4` |
+| **Alpine Portrait (Flash-8K AC)** | `flash-8k` (4B Q4 + Riesz/W AC) | **7680 x 4352** (33.42 MP) | **`25.02 s`** (warm AC!) | **0 / 60 (100.0%)** | **0.902** | 0.797 / **0.975** | 0.2852 | `False` | `aec2cbed9001` |
+| **Citadel (Turbo-8K, 18% Battery)** | `turbo-8k` (6B -> 4B Q4 DC) | **7680 x 4352** (33.42 MP) | `230.14 s` (18% DC) | **4 / 60 (93.3%)** | **0.957** | 0.908 / **0.999** | 0.2225 | `False` | `8e63d1d540e8` |
 | **Photonic Observatory (4K)** | `4k` (`apex_4k`, 6B Sparse 4K) | `3840 x 2176` (8.36 MP) | `134.72 s` (cold) | **5 / 15 (66.7%)** | **0.929** | 0.852 / **1.000** | 0.2094 | `False` | `a233f7dcec18` |
 | **Optical Engineer Portrait** | `2k` (`apex_hero_2k`, SPA-v3) | `2048 x 1536` | `67.98 s` | Full + 2x Neural SR | **0.938** | 0.895 / **0.983** | 0.3050 | `False` | `c7ef4c29a079` |
 | **Sapphire Photonic Core** | `2k` (`apex_hero_2k`, Macro) | `2048 x 2048` | `82.15 s` | Full + 2x Neural SR | **0.989** | **1.000** / **1.000** | 0.2000 | `False` | `9a97ef76a4c0` |
 
 ### 4.2 Controlled Offline 4K & 8K Ablations (`papex bench-4k` & `papex bench-8k`, 0.0 MB VRAM)
 
-| Controlled Ablation Metric (`+0.14` Tile Exposure Stress) | 4K (`3840 x 2160`, SHA `038663d3`) | 8K (`7680 x 4320`, SHA `c24c15d5`) | Verified Outcome |
+| Controlled Ablation Metric (`+0.14` Tile Exposure Stress) | 4K (`3840 x 2160`, SHA `038663d3`) | 8K (`7680 x 4320`, SHA `362725a3`) | Verified Outcome |
 |---|---:|---:|---|
-| Tiles Refined / Total Grid | **5 / 15** | **6 / 60** (`34` pruned by 4K canopy) | **66.7%** (4K) / **90.0%** (8K) GPU saved |
-| Bandpass Low-Frequency Exposure Drift | **`0.00079`** | **`0.000296`** | **39.0x** (4K) / **239.7x** (8K) lower drift |
-| Raw RGB Hann Baseline Exposure Drift | `0.03084` | `0.070945` | Severe cross-tile brightness leakage |
-| Visual Sheaf Boundary Seam Energy ($H^1_{\text{seam}}$) | `0.0351` (`True`) | `0.0952` (`True`) | Seamless $C^1$ border vanishing |
+| Tiles Refined / Total Grid | **5 / 15** | **6 / 60** (`23` pruned by 4K canopy) | **66.7%** (4K) / **90.0%** (8K) GPU saved |
+| Bandpass Low-Frequency Exposure Drift | **`0.00079`** | **`0.00013`** | **39.0x** (4K) / **220.5x** (8K) lower drift |
+| Raw RGB Hann Baseline Exposure Drift | `0.03084` | `0.028665` | Severe cross-tile brightness leakage |
+| Visual Sheaf Boundary Seam Energy ($H^1_{\text{seam}}$) | `0.0351` (`True`) | `0.063` (`True`) | Seamless $C^1$ border vanishing |
 | Phase-Locked Riesz Edge Shift / Overshoot | N/A | **`0.0 px`** / **`0.0000`** | Exact zero phase shift & zero ringing |
 | Phase-Locked Riesz Steepening / Upper-Octave Gain | N/A | **`1.6827x`** / **`41.712x`** | True upper-octave restoration (`0.0 MB` GPU) |
 | Smooth-Bokeh Noise Delta (SPA-v3 / Riesz) | **`0.0000`** | **`0.0000`** | Exact flat-bokeh protection |
-| Peak Working Strip / ROI Buffer (Python VRAM = `0.0 MB`) | Full 4K | **`126.56 MB`** strip / **`76.12 MB`** ROI | Multi-threaded 8-core streaming (`9.91 s` for 33.2 MP) |
+| Peak Working Strip Buffer (Python VRAM = `0.0 MB`) | Full 4K | **`126.56 MB`** (8 threads) | Live 33.42 MP Riesz completed in `6.11 s` |
 
 ---
 

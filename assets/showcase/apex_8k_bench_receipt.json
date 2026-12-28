@@ -1,6 +1,6 @@
 {
   "schema_version": "photonic_apex.bench_8k.v1",
-  "source_image": "assets/showcase/apex_00_photonic_citadel_8k.webp",
+  "source_image": "assets/showcase/apex_00_alpine_portrait_8k.webp",
   "width": 7680,
   "height": 4320,
   "megapixels": 33.18,
@@ -10,25 +10,25 @@
   "sparse_salience": {
     "mode": "dyadic_quadtree_8k",
     "selected_indices": [
-      25,
-      34,
-      35,
-      44,
-      45,
-      55
+      23,
+      26,
+      42,
+      51,
+      52,
+      57
     ],
     "tiles_total": 60,
     "tiles_refined": 6,
     "tiles_skipped_bokeh": 54,
-    "tiles_pruned_by_parent_4k": 34,
+    "tiles_pruned_by_parent_4k": 23,
     "parent_4k_tiles_active": 5,
     "parent_4k_tiles_total": 15,
     "parent_4k_boxes": [
       [
+        3072,
         0,
-        1536,
-        2048,
-        3584
+        5120,
+        2048
       ],
       [
         1536,
@@ -43,15 +43,15 @@
         3584
       ],
       [
-        1536,
+        0,
         2272,
-        3584,
+        2048,
         4320
       ],
       [
-        3072,
+        5632,
         2272,
-        5120,
+        7680,
         4320
       ]
     ],
@@ -121,11 +121,11 @@
           4096,
           1024
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.04445,
+        "texture_entropy": 0.8229,
+        "spectral_deficit": 1.4208,
+        "salience": 0.0499
       },
       {
         "index": 5,
@@ -135,11 +135,11 @@
           4864,
           1024
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.05252,
+        "texture_entropy": 0.8096,
+        "spectral_deficit": 1.5286,
+        "salience": 0.060458
       },
       {
         "index": 6,
@@ -149,11 +149,11 @@
           5632,
           1024
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.00923,
+        "texture_entropy": 0.5619,
+        "spectral_deficit": 1.7269,
+        "salience": 0.010505
       },
       {
         "index": 7,
@@ -261,11 +261,11 @@
           4096,
           1792
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.049,
+        "texture_entropy": 0.7643,
+        "spectral_deficit": 1.5565,
+        "salience": 0.059395
       },
       {
         "index": 15,
@@ -275,11 +275,11 @@
           4864,
           1792
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.0465,
+        "texture_entropy": 0.683,
+        "spectral_deficit": 1.8014,
+        "salience": 0.058927
       },
       {
         "index": 16,
@@ -289,11 +289,11 @@
           5632,
           1792
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.0527,
+        "texture_entropy": 0.7948,
+        "spectral_deficit": 1.7841,
+        "salience": 0.067118
       },
       {
         "index": 17,
@@ -345,11 +345,11 @@
           1024,
           2560
         ],
-        "in_parent_canopy": true,
-        "edge_score": 0.03601,
-        "texture_entropy": 0.8407,
-        "spectral_deficit": 1.1892,
-        "salience": 0.037393
+        "in_parent_canopy": false,
+        "edge_score": 0.0,
+        "texture_entropy": 0.0,
+        "spectral_deficit": 0.0,
+        "salience": 0.0
       },
       {
         "index": 21,
@@ -359,11 +359,11 @@
           1792,
           2560
         ],
-        "in_parent_canopy": true,
-        "edge_score": 0.04932,
-        "texture_entropy": 0.9557,
-        "spectral_deficit": 1.0542,
-        "salience": 0.052206
+        "in_parent_canopy": false,
+        "edge_score": 0.0,
+        "texture_entropy": 0.0,
+        "spectral_deficit": 0.0,
+        "salience": 0.0
       },
       {
         "index": 22,
@@ -374,10 +374,10 @@
           2560
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.03135,
-        "texture_entropy": 0.6437,
-        "spectral_deficit": 1.4054,
-        "salience": 0.035113
+        "edge_score": 0.01204,
+        "texture_entropy": 0.4834,
+        "spectral_deficit": 1.3893,
+        "salience": 0.012898
       },
       {
         "index": 23,
@@ -388,10 +388,10 @@
           2560
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.02,
-        "texture_entropy": 0.5426,
-        "spectral_deficit": 1.467,
-        "salience": 0.022903
+        "edge_score": 0.11774,
+        "texture_entropy": 1.0,
+        "spectral_deficit": 1.5988,
+        "salience": 0.155074
       },
       {
         "index": 24,
@@ -402,10 +402,10 @@
           2560
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.05841,
-        "texture_entropy": 0.8502,
-        "spectral_deficit": 1.5326,
-        "salience": 0.07516
+        "edge_score": 0.05586,
+        "texture_entropy": 0.796,
+        "spectral_deficit": 1.6885,
+        "salience": 0.074004
       },
       {
         "index": 25,
@@ -416,10 +416,10 @@
           2560
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.06943,
-        "texture_entropy": 0.8889,
-        "spectral_deficit": 1.6506,
-        "salience": 0.092171
+        "edge_score": 0.03706,
+        "texture_entropy": 0.6603,
+        "spectral_deficit": 2.1894,
+        "salience": 0.051205
       },
       {
         "index": 26,
@@ -430,10 +430,10 @@
           2560
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.0172,
-        "texture_entropy": 0.5503,
-        "spectral_deficit": 1.6848,
-        "salience": 0.020789
+        "edge_score": 0.08291,
+        "texture_entropy": 0.891,
+        "spectral_deficit": 1.9739,
+        "salience": 0.115994
       },
       {
         "index": 27,
@@ -486,10 +486,10 @@
           3328
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.04522,
-        "texture_entropy": 0.8513,
-        "spectral_deficit": 0.902,
-        "salience": 0.042759
+        "edge_score": 0.01356,
+        "texture_entropy": 0.1088,
+        "spectral_deficit": 2.5,
+        "salience": 0.014802
       },
       {
         "index": 31,
@@ -500,10 +500,10 @@
           3328
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.07822,
-        "texture_entropy": 1.0,
-        "spectral_deficit": 0.9526,
-        "salience": 0.080405
+        "edge_score": 0.01508,
+        "texture_entropy": 0.0943,
+        "spectral_deficit": 2.5,
+        "salience": 0.016885
       },
       {
         "index": 32,
@@ -514,10 +514,10 @@
           3328
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.04022,
-        "texture_entropy": 0.7261,
-        "spectral_deficit": 1.2936,
-        "salience": 0.043914
+        "edge_score": 0.01766,
+        "texture_entropy": 0.3899,
+        "spectral_deficit": 2.0005,
+        "salience": 0.021706
       },
       {
         "index": 33,
@@ -528,10 +528,10 @@
           3328
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.03519,
-        "texture_entropy": 0.7861,
-        "spectral_deficit": 1.696,
-        "salience": 0.044526
+        "edge_score": 0.06175,
+        "texture_entropy": 0.8935,
+        "spectral_deficit": 1.5016,
+        "salience": 0.076017
       },
       {
         "index": 34,
@@ -542,10 +542,10 @@
           3328
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.09582,
-        "texture_entropy": 0.9589,
-        "spectral_deficit": 1.6113,
-        "salience": 0.124801
+        "edge_score": 0.05265,
+        "texture_entropy": 0.6455,
+        "spectral_deficit": 1.4421,
+        "salience": 0.061023
       },
       {
         "index": 35,
@@ -556,10 +556,10 @@
           3328
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.09349,
-        "texture_entropy": 0.9524,
-        "spectral_deficit": 1.7764,
-        "salience": 0.126363
+        "edge_score": 0.05643,
+        "texture_entropy": 0.6396,
+        "spectral_deficit": 1.2075,
+        "salience": 0.060726
       },
       {
         "index": 36,
@@ -570,10 +570,10 @@
           3328
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.04057,
-        "texture_entropy": 0.9151,
-        "spectral_deficit": 1.4838,
-        "salience": 0.049608
+        "edge_score": 0.06154,
+        "texture_entropy": 0.8132,
+        "spectral_deficit": 1.4083,
+        "salience": 0.072023
       },
       {
         "index": 37,
@@ -583,11 +583,11 @@
           6400,
           3328
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.04213,
+        "texture_entropy": 0.8238,
+        "spectral_deficit": 1.5245,
+        "salience": 0.049804
       },
       {
         "index": 38,
@@ -597,11 +597,11 @@
           7168,
           3328
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.02336,
+        "texture_entropy": 0.2813,
+        "spectral_deficit": 2.3891,
+        "salience": 0.027036
       },
       {
         "index": 39,
@@ -611,11 +611,11 @@
           7680,
           3328
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.02186,
+        "texture_entropy": 0.2613,
+        "spectral_deficit": 2.4801,
+        "salience": 0.024697
       },
       {
         "index": 40,
@@ -626,10 +626,10 @@
           4096
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.03862,
-        "texture_entropy": 0.7459,
-        "spectral_deficit": 0.9429,
-        "salience": 0.035508
+        "edge_score": 0.05119,
+        "texture_entropy": 0.493,
+        "spectral_deficit": 2.5,
+        "salience": 0.060053
       },
       {
         "index": 41,
@@ -640,10 +640,10 @@
           4096
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.03756,
-        "texture_entropy": 0.6356,
-        "spectral_deficit": 1.1141,
-        "salience": 0.035778
+        "edge_score": 0.06234,
+        "texture_entropy": 0.5041,
+        "spectral_deficit": 2.5,
+        "salience": 0.074042
       },
       {
         "index": 42,
@@ -654,10 +654,10 @@
           4096
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.03945,
-        "texture_entropy": 0.6329,
-        "spectral_deficit": 1.4251,
-        "salience": 0.04212
+        "edge_score": 0.0691,
+        "texture_entropy": 0.7118,
+        "spectral_deficit": 2.5,
+        "salience": 0.087463
       },
       {
         "index": 43,
@@ -668,10 +668,10 @@
           4096
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.03448,
-        "texture_entropy": 0.5731,
-        "spectral_deficit": 1.763,
-        "salience": 0.040484
+        "edge_score": 0.05783,
+        "texture_entropy": 0.7686,
+        "spectral_deficit": 1.6692,
+        "salience": 0.069146
       },
       {
         "index": 44,
@@ -682,10 +682,10 @@
           4096
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.07565,
-        "texture_entropy": 0.878,
-        "spectral_deficit": 1.6206,
-        "salience": 0.092149
+        "edge_score": 0.05675,
+        "texture_entropy": 0.6155,
+        "spectral_deficit": 0.6367,
+        "salience": 0.047548
       },
       {
         "index": 45,
@@ -696,10 +696,10 @@
           4096
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.0737,
-        "texture_entropy": 0.8513,
-        "spectral_deficit": 1.5925,
-        "salience": 0.088465
+        "edge_score": 0.05928,
+        "texture_entropy": 0.6343,
+        "spectral_deficit": 0.6212,
+        "salience": 0.049589
       },
       {
         "index": 46,
@@ -710,10 +710,10 @@
           4096
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.02772,
-        "texture_entropy": 0.7029,
-        "spectral_deficit": 1.5578,
-        "salience": 0.031571
+        "edge_score": 0.04852,
+        "texture_entropy": 0.5661,
+        "spectral_deficit": 0.6989,
+        "salience": 0.040496
       },
       {
         "index": 47,
@@ -723,11 +723,11 @@
           6400,
           4096
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.06097,
+        "texture_entropy": 0.7488,
+        "spectral_deficit": 2.2046,
+        "salience": 0.077272
       },
       {
         "index": 48,
@@ -737,11 +737,11 @@
           7168,
           4096
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.05437,
+        "texture_entropy": 0.4123,
+        "spectral_deficit": 2.5,
+        "salience": 0.062834
       },
       {
         "index": 49,
@@ -751,11 +751,11 @@
           7680,
           4096
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.04978,
+        "texture_entropy": 0.3797,
+        "spectral_deficit": 2.5,
+        "salience": 0.056989
       },
       {
         "index": 50,
@@ -765,11 +765,11 @@
           1024,
           4320
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.05653,
+        "texture_entropy": 0.5246,
+        "spectral_deficit": 2.5,
+        "salience": 0.066769
       },
       {
         "index": 51,
@@ -779,11 +779,11 @@
           1792,
           4320
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.0666,
+        "texture_entropy": 0.5274,
+        "spectral_deficit": 2.5,
+        "salience": 0.078715
       },
       {
         "index": 52,
@@ -794,10 +794,10 @@
           4320
         ],
         "in_parent_canopy": true,
-        "edge_score": 0.03828,
-        "texture_entropy": 0.6185,
-        "spectral_deficit": 1.347,
-        "salience": 0.039263
+        "edge_score": 0.07137,
+        "texture_entropy": 0.7236,
+        "spectral_deficit": 2.5,
+        "salience": 0.089336
       },
       {
         "index": 53,
@@ -807,11 +807,11 @@
           3328,
           4320
         ],
-        "in_parent_canopy": true,
-        "edge_score": 0.03428,
-        "texture_entropy": 0.5695,
-        "spectral_deficit": 1.4534,
-        "salience": 0.036336
+        "in_parent_canopy": false,
+        "edge_score": 0.0,
+        "texture_entropy": 0.0,
+        "spectral_deficit": 0.0,
+        "salience": 0.0
       },
       {
         "index": 54,
@@ -821,11 +821,11 @@
           4096,
           4320
         ],
-        "in_parent_canopy": true,
-        "edge_score": 0.06358,
-        "texture_entropy": 0.7982,
-        "spectral_deficit": 1.5893,
-        "salience": 0.074296
+        "in_parent_canopy": false,
+        "edge_score": 0.0,
+        "texture_entropy": 0.0,
+        "spectral_deficit": 0.0,
+        "salience": 0.0
       },
       {
         "index": 55,
@@ -835,11 +835,11 @@
           4864,
           4320
         ],
-        "in_parent_canopy": true,
-        "edge_score": 0.07605,
-        "texture_entropy": 0.8834,
-        "spectral_deficit": 1.4752,
-        "salience": 0.087732
+        "in_parent_canopy": false,
+        "edge_score": 0.0,
+        "texture_entropy": 0.0,
+        "spectral_deficit": 0.0,
+        "salience": 0.0
       },
       {
         "index": 56,
@@ -849,11 +849,11 @@
           5632,
           4320
         ],
-        "in_parent_canopy": true,
-        "edge_score": 0.0424,
-        "texture_entropy": 0.8648,
-        "spectral_deficit": 1.342,
-        "salience": 0.046536
+        "in_parent_canopy": false,
+        "edge_score": 0.0,
+        "texture_entropy": 0.0,
+        "spectral_deficit": 0.0,
+        "salience": 0.0
       },
       {
         "index": 57,
@@ -863,11 +863,11 @@
           6400,
           4320
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.06609,
+        "texture_entropy": 0.7465,
+        "spectral_deficit": 2.4575,
+        "salience": 0.082628
       },
       {
         "index": 58,
@@ -877,11 +877,11 @@
           7168,
           4320
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.06089,
+        "texture_entropy": 0.4828,
+        "spectral_deficit": 2.5,
+        "salience": 0.071281
       },
       {
         "index": 59,
@@ -891,14 +891,14 @@
           7680,
           4320
         ],
-        "in_parent_canopy": false,
-        "edge_score": 0.0,
-        "texture_entropy": 0.0,
-        "spectral_deficit": 0.0,
-        "salience": 0.0
+        "in_parent_canopy": true,
+        "edge_score": 0.05078,
+        "texture_entropy": 0.3844,
+        "spectral_deficit": 2.5,
+        "salience": 0.058202
       }
     ],
-    "elapsed_ms": 154.0
+    "elapsed_ms": 152.1
   },
   "riesz_8k_extrapolation": {
     "mode": "phase_locked_riesz_shock_8k_mt",
@@ -911,9 +911,9 @@
     "strip_count": 17,
     "cpu_workers": 8,
     "peak_strip_buffer_mb": 126.56,
-    "mean_coherence": 0.4069,
-    "active_edge_pct": 6.93,
-    "elapsed_ms": 9907.1,
+    "mean_coherence": 0.4702,
+    "active_edge_pct": 6.02,
+    "elapsed_ms": 6190.1,
     "edge_center_phase_shift_px": 0.0,
     "edge_steepening_ratio": 1.6827,
     "upper_octave_energy_gain_x": 41.712,
@@ -922,22 +922,22 @@
     "phase_locked_verified": true
   },
   "laplacian_bandpass": {
-    "seam_ratio": 1.381,
-    "seam_h1_energy": 0.0952,
+    "seam_ratio": 1.252,
+    "seam_h1_energy": 0.063,
     "seamless_verified": true,
     "tile_count": 6,
     "fusion_mode": "octave2_bandpass_streaming_8k",
     "lowpass_radius_px": 6,
-    "low_freq_drift": 0.000296,
-    "active_bbox_mb": 76.12,
-    "elapsed_ms": 5565.6
+    "low_freq_drift": 0.00013,
+    "active_bbox_mb": 239.25,
+    "elapsed_ms": 6478.4
   },
   "raw_hann_baseline": {
-    "low_freq_drift": 0.070945,
-    "drift_reduction_x": 239.7
+    "low_freq_drift": 0.028665,
+    "drift_reduction_x": 220.5
   },
   "python_gpu_vram_mb": 0.0,
-  "total_cpu_ms": 19461.4,
-  "timestamp_utc": "2026-12-28T06:19:19.324638+00:00",
-  "sha256": "c24c15d56e5b00c814995224a2310eb45ffad0d5455b7189a320074fce47eae5"
+  "total_cpu_ms": 18508.6,
+  "timestamp_utc": "2026-12-28T13:23:25.043209+00:00",
+  "sha256": "362725a3bba158e2a7848188fda0be4565452d0b791e9726ea9bc0e214ff5345"
 }

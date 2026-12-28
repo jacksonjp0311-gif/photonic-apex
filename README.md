@@ -19,31 +19,30 @@ Built on pure `NumPy` + `Pillow` (strictly **0.0 MB Python GPU VRAM**) in front 
 
 ## Live Bare-Metal 8K, 4K, and 2K Showcase (Unretouched Z13 Renders)
 
-Every picture below was rendered live on an **ASUS ROG Flow Z13** (AMD Ryzen AI MAX+ 395, Radeon 8060S, Vulkan `KHR_coopmat` master-1299, Python GPU VRAM = `0.0 MB`), audited on CPU, and sealed in [`assets/showcase/showcase_manifest.json`](assets/showcase/showcase_manifest.json) (SHA-256 `b89681ebd936c897`).
+Every picture below was rendered live on an **ASUS ROG Flow Z13** (AMD Ryzen AI MAX+ 395, Radeon 8060S, Vulkan `KHR_coopmat` master-1299, Python GPU VRAM = `0.0 MB`), audited on CPU, and sealed in [`assets/showcase/showcase_manifest.json`](assets/showcase/showcase_manifest.json) (SHA-256 `5d1a41f7bb6816ef`).
 
-### 1. Live Dyadic 8K Hero (`7680 x 4352`, 33.42 MP, 6/60 Focal Tiles Refined, 90.0% GPU Saved)
-
-<p align="center">
-  <img src="assets/showcase/apex_00_photonic_citadel_8k.webp" alt="Photonic Citadel rendered live at 7680x4352 (33.42 MP) with Dyadic 8K Photonic Apex" width="100%"/>
-</p>
-
-#### Unscaled Native 1:1 Pixel Zoom Loupe (Straight Out of the 35.82 MB `7680 x 4352` 8K PNG)
+### 1. Live Dyadic 8K Hero: Golden-Hour Alpine Portrait (`7680 x 4352`, 33.42 MP, `137.22 s` AC, 90.0% GPU Saved)
 
 <p align="center">
-  <img src="assets/showcase/apex_00_8k_zoom_loupe.webp" alt="Native 1:1 unscaled pixel crops from the 7680x4352 8K Photonic Citadel PNG showing focal spire bevels, fractured basalt, and zero-seam skipped sky" width="100%"/>
+  <img src="assets/showcase/apex_00_alpine_portrait_8k.webp" alt="Golden-Hour Alpine Portrait rendered live at 7680x4352 (33.42 MP) with Dyadic 8K Photonic Apex" width="100%"/>
 </p>
 
-> **Photonic Citadel (`apex_8k`, `7680 x 4352`, 33.42 MP):** Dyadic Quadtree pruned `31` of `60` tiles outside the 4K parent canopy and refined ONLY the **6/60** micro-foveal tiles (`T25*, T34*, T35*, T44*, T45*, T55*`, **90.0% GPU compute saved**), while Phase-Locked Riesz Extrapolation locked every contour across all `33.42 MP` (`0.0 MB` Python VRAM). Live Orthogonal Octave-2 Bandpass (`r = 6 px`, `77.0 MB` active ROI): `low_freq_drift = 0.001196`, `H1_seam = 0.0614`, `seamless_verified = True`. CPU Critic: **`Q = 0.938`**, Focal Sharpness **`0.989`**, Aliasing **`False`**, Native PNG SHA-256 `174c50de23debb3d`.
+#### Unscaled Native 1:1 Pixel Zoom Loupe (Straight Out of the 58.1 MB `7680 x 4352` 8K PNG)
 
-#### Live Bare-Metal Three-Tier 8K Speed Ladder (Exact Same `7680 x 4352` 33.42 MP Scene on 18% DC Battery)
+<p align="center">
+  <img src="assets/showcase/apex_00_alpine_8k_zoom_loupe.webp" alt="Native 1:1 unscaled pixel crops from the 7680x4352 8K Golden-Hour Alpine Portrait PNG showing eye and freckles, backlit hair and wool, and zero-seam skipped mountain bokeh" width="100%"/>
+</p>
 
-| 8K Preset | Architecture | Native Size | Measured Z13 Wall Time (18% DC Battery)* | 8K Tiles (GPU Saved) | Quality `Q` | Sharp / Focal | Seam `H1` | Aliasing |
+> **Golden-Hour Alpine Portrait (`apex_8k`, `7680 x 4352`, 33.42 MP, `137.22 s` warm AC):** Stage 1 Leica 85mm 1K lock (`21.26 s`) -> Stage 2 Vulkan `RealESRGAN_x4plus` 4x lift (`21.69 s`) -> Pre-8K `cinema_35mm` optics -> **8-Core Phase-Locked Riesz (`u`) + Wavelet Lift (`v`) across all `33.42 MP` in `6.11 s` (`0.0 MB` Python VRAM)** -> Dyadic Quadtree refined ONLY **6/60** micro-foveal Z-Image-6B tiles (`T23*, T26*, T42*, T47*, T52*, T57*`, **90.0% GPU compute saved**). Live Orthogonal Octave-2 Bandpass (`r = 6 px`): `low_freq_drift = 0.000329`, **`H1_seam = 0.0108`**, `seamless_verified = True`. CPU Critic: **`Q = 0.988`**, Sharpness **`0.981`**, Focal Sharpness **`1.000`**, Aliasing **`False`**, Native PNG SHA-256 `f7f6617279e47b03`.
+
+#### Live Bare-Metal 8K Speed Ladder (`7680 x 4352`, 33.42 MP on ASUS ROG Flow Z13)
+
+| 8K Preset | Architecture | Native Size | Measured Z13 Wall Time | 8K Tiles (GPU Saved) | Quality `Q` | Sharp / Focal | Seam `H1` | Aliasing |
 |---|---|---:|---:|---|---:|---:|---:|---|
-| **`--preset 8k`** | Dual-Octave 6B Q8 (`res_2s`) | `7680 x 4352` | `507.42 s` (cold) | **6 / 60 (90.0%)** | **0.938** | `0.863 / 0.989` | `0.0614` | `False` |
-| **`--preset turbo-8k`** | Asymmetric Dual-Hot `6B -> 4B Q4` (`2st euler`) | `7680 x 4352` | **`230.14 s`** (**2.20x faster**) | **4 / 60 (93.3%)** | **0.957** | `0.908 / 0.999` | **`0.0000`** | `False` |
-| **`--preset flash-8k`** | `4B Q4` + 8-Core Riesz (`u`) + Wavelet (`v`) | `7680 x 4352` | **`106.83 s`** (**4.75x faster**) | **0 / 60 (100.0%)** | **0.979** | `0.973 / 1.000` | **`0.0000`** | `False` |
-
-*\*All three live 8K runs executed on power-capped 18% laptop DC battery (`BatteryStatus = 1`); plugging into 200W AC Turbo scales APU throughput further.*
+| **`--preset flash-8k` (AC)** | `4B Q4` (4st) + 8-Core Riesz (`u`) + Wavelet (`v`) | `7680 x 4352` | **`25.02 s`** (warm AC!) | **0 / 60 (100.0%)** | **0.902** | `0.797 / 0.975` | **`0.0000`** | `False` |
+| **`--preset 8k` (AC Hero)** | `6B Q8` + `4x Neural` + 8-Core Riesz + `6/60` 6B Euler | `7680 x 4352` | **`137.22 s`** (warm AC) | **6 / 60 (90.0%)** | **0.988** | **`0.981 / 1.000`** | **`0.0108`** | `False` |
+| **`--preset flash-8k` (18% DC)** | `4B Q4` + 8-Core Riesz (`u`) + Wavelet (`v`) on Battery | `7680 x 4352` | `106.83 s` (18% battery) | **0 / 60 (100.0%)** | **0.979** | `0.973 / 1.000` | **`0.0000`** | `False` |
+| **`--preset turbo-8k` (18% DC)** | Asymmetric Dual-Hot `6B -> 4B Q4` (`2st euler`) | `7680 x 4352` | `230.14 s` (18% battery) | **4 / 60 (93.3%)** | **0.957** | `0.908 / 0.999` | **`0.0000`** | `False` |
 
 ---
 
@@ -80,10 +79,10 @@ Every picture below was rendered live on an **ASUS ROG Flow Z13** (AMD Ryzen AI 
 
 ## Live Reproducible 8K & 4K Math Proofs (`0.0 MB` GPU VRAM, No Model Downloads)
 
-Anyone can verify the 60-tile Dyadic 8K Quadtree, Phase-Locked Riesz edge extrapolation (`0.0 px` phase shift, `41.7x` upper-octave gain, `0.0000` bokeh delta), and Burt-Adelson exposure-drift cancellation (**239.7x** lower drift at 8K; **39.0x** at 4K) offline on **any CPU**:
+Anyone can verify the 60-tile Dyadic 8K Quadtree, Phase-Locked Riesz edge extrapolation (`0.0 px` phase shift, `41.7x` upper-octave gain, `0.0000` bokeh delta), and Burt-Adelson exposure-drift cancellation (**220.5x** lower drift at 8K; **39.0x** at 4K) offline on **any CPU**:
 
 ```bash
-papex bench-8k assets/showcase/apex_00_photonic_citadel_8k.webp \
+papex bench-8k assets/showcase/apex_00_alpine_portrait_8k.webp \
   --width 7680 --height 4320 --max-focal-tiles 6 --exposure-offset 0.14 \
   --brief --out bench_8k.json --card-svg bench_8k_card.svg
 ```
@@ -91,12 +90,12 @@ papex bench-8k assets/showcase/apex_00_photonic_citadel_8k.webp \
 Exact verbatim telemetry output from [`assets/showcase/apex_8k_bench_receipt.json`](assets/showcase/apex_8k_bench_receipt.json):
 
 ```text
-photonic-apex bench-8k | assets/showcase/apex_00_photonic_citadel_8k.webp (7680x4320, 33.18 MP)
-dyadic_quadtree_8k: 6/60 tiles refined (pruned 34 outside 4K canopy, GPU compute saved: 90.0%)
+photonic-apex bench-8k | assets/showcase/apex_00_alpine_portrait_8k.webp (7680x4320, 33.18 MP)
+dyadic_quadtree_8k: 6/60 tiles refined (pruned 23 outside 4K canopy, GPU compute saved: 90.0%)
 riesz_8k_extrapolation: phase_shift=0.0 px | upper_octave_gain=41.712x | bokeh_delta=0.0 | peak_strip=126.56 MB
-octave2_bandpass: low_freq_drift=0.000296 vs raw_hann=0.070945 (239.7x lower) | H1_seam=0.0952 (seamless=True)
-total_cpu_ms=19461.4 | python_gpu_vram_mb=0.0
-sha256: c24c15d56e5b00c8...
+octave2_bandpass: low_freq_drift=0.00013 vs raw_hann=0.028665 (220.5x lower) | H1_seam=0.063 (seamless=True)
+total_cpu_ms=18508.6 | python_gpu_vram_mb=0.0
+sha256: 362725a3bba158e2...
 ```
 
 <p align="center">
@@ -105,12 +104,12 @@ sha256: c24c15d56e5b00c8...
 
 | Controlled Offline Ablation (`+0.14` Tile Exposure Stress, `0.0 MB` VRAM) | Sparse 4K (`3840 x 2160`) | Dyadic 8K (`7680 x 4320`) | Verified Engineering Win |
 |---|---:|---:|---|
-| Tiles Refined / Total Grid | **5 / 15** (`66.7%` saved) | **6 / 60** (`90.0%` saved) | `34 / 60` 8K tiles pruned outside 4K parent canopy |
-| Bandpass Drift vs. Raw RGB Hann | `0.00079` vs `0.03084` | **`0.000296`** vs `0.070945` | **39.0x** (4K) / **239.7x** (8K) lower drift |
-| Visual Sheaf Boundary Seam (`H1_seam`) | `0.0351` (`True`) | `0.0952` (`True`) | Seamless $C^1$ Hann border lock |
+| Tiles Refined / Total Grid | **5 / 15** (`66.7%` saved) | **6 / 60** (`90.0%` saved) | `23 / 60` 8K tiles pruned outside 4K parent canopy |
+| Bandpass Drift vs. Raw RGB Hann | `0.00079` vs `0.03084` | **`0.00013`** vs `0.028665` | **39.0x** (4K) / **220.5x** (8K) lower drift |
+| Visual Sheaf Boundary Seam (`H1_seam`) | `0.0351` (`True`) | `0.063` (`True`) | Seamless $C^1$ Hann border lock |
 | Phase-Locked Riesz Shift / Steepening / Hi-Gain | N/A | **`0.0 px` / `1.6827x` / `41.712x`** | Exact zero phase shift & `0.0000` Gibbs overshoot |
 | Smooth-Bokeh Noise Amplification | **`0.0000`** | **`0.0000`** | Exact smooth-bokeh protection ($C \to 0$) |
-| Peak Streaming Strip / Active-ROI Buffer | Full 4K | **`126.56 MB`** / **`76.12 MB`** | 8-core CPU strips (`9.91 s` for all `33.2 MP`) |
+| Peak Streaming Strip / Active-ROI Buffer | Full 4K | **`126.56 MB`** / **`209.0 MB`** | 8-core CPU strips (`6.11 s` live for `33.42 MP`) |
 
 <details>
 <summary><strong>View Companion 4K Sparse Proof Card & Receipt (`papex bench-4k`, SHA <code>038663d3bb343e05</code>)</strong></summary>
@@ -270,8 +269,8 @@ photonic-apex/
 │   ├── dyadic-8k-math.svg                    # 8K Cartoon+Texture (u+v), Riesz & Quadtree schematic
 │   ├── sparse-tiling-math.svg                # 4K Sparse Salience, Bandpass & SPA-v3 schematic
 │   └── showcase/
-│       ├── apex_00_photonic_citadel_8k.webp      # Live Z13 Dyadic 8K Hero (7680x4352, 33.42 MP)
-│       ├── apex_00_8k_zoom_loupe.webp            # Native 1:1 unscaled pixel crops from 8K PNG
+│       ├── apex_00_alpine_portrait_8k.webp       # Live Z13 Dyadic 8K Hero (7680x4352, 33.42 MP)
+│       ├── apex_00_alpine_8k_zoom_loupe.webp     # Native 1:1 unscaled pixel crops from 8K PNG
 │       ├── apex_01_photonic_observatory_4k.webp  # Live Z13 Sparse 4K render (3840x2176)
 │       ├── apex_02_optical_engineer_2k.webp      # Live Z13 2K portrait + SPA-v3 (2048x1536)
 │       ├── apex_03_photonic_core_macro_2k.webp   # Live Z13 2K macro studio render (2048x2048)
