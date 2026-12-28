@@ -1,7 +1,110 @@
 {
-  "schema_version": "photonic_apex.showcase_manifest.v1",
+  "schema_version": "photonic_apex.showcase_manifest.v2",
   "hardware": "ASUS ROG Flow Z13 (AMD Ryzen AI MAX+ 395, Radeon 8060S, Vulkan KHR_coopmat)",
   "shots": [
+    {
+      "id": "apex_00_photonic_citadel_8k",
+      "title": "Photonic Citadel (Live Dyadic 8K, 33.42 MP)",
+      "preset": "8k",
+      "route_profile": "apex_8k",
+      "pack_id": "z_image_turbo_hero",
+      "optics_preset": "anamorphic",
+      "seed": 88421,
+      "prompt": "Hyper-detailed futuristic photonic computation citadel and crystalline astronomical spire rising out of an obsidian volcanic canyon above glassy alpine water at golden-blue twilight, intricate micro-etched titanium latticework, glowing cyan and gold optical light conduits, faceted quartz prisms reflecting warm sunset rim light across wet fractured basalt boulders in the foreground, expansive silky smooth twilight sky and calm mist in the upper frame, shot on medium format 80mm cinema lens, extreme photographic realism, zero embedded text",
+      "native_width": 7680,
+      "native_height": 4352,
+      "native_megapixels": 33.42,
+      "native_png_bytes": 37563772,
+      "native_sha256": "174c50de23debb3d5e46227ea6336c8c177c7bd3db0bd4162692e7293c9cf1fd",
+      "showcase_webp": "assets/showcase/apex_00_photonic_citadel_8k.webp",
+      "showcase_width": 1800,
+      "showcase_height": 1020,
+      "showcase_webp_bytes": 199618,
+      "showcase_sha256": "44480fa940205acada23e2e1f970d2df788e72414dfd19703708dcee17a60af5",
+      "zoom_loupe": {
+        "loupe_webp": "assets/showcase/apex_00_8k_zoom_loupe.webp",
+        "loupe_bytes": 146976,
+        "crop_a": [
+          3344,
+          2656,
+          3824,
+          2976
+        ],
+        "crop_b": [
+          4112,
+          3680,
+          4592,
+          4000
+        ],
+        "crop_c": [
+          1040,
+          352,
+          1520,
+          672
+        ]
+      },
+      "elapsed_s": 507.42,
+      "upscaler_used": "photonic_apex_8k_7680x4352",
+      "canvasdrift_octave1": {},
+      "apex_8k_octave2": {
+        "event": "apex8k_done",
+        "width": 7680,
+        "height": 4352,
+        "megapixels": 33.42,
+        "tile_size": 1024,
+        "overlap": 256,
+        "tiles_total": 60,
+        "tiles_refined": 6,
+        "tiles_skipped_bokeh": 54,
+        "tiles_pruned_by_parent_4k": 31,
+        "selected_indices": [
+          25,
+          34,
+          35,
+          44,
+          45,
+          55
+        ],
+        "compute_saved_pct": 90.0,
+        "strength_used": 0.15,
+        "steps_used": 3,
+        "sampler_used": "res_2s",
+        "riesz_extrapolation": {
+          "mode": "phase_locked_riesz_shock_8k",
+          "width": 7680,
+          "height": 4352,
+          "megapixels": 33.42,
+          "strength": 0.26,
+          "strip_height": 544,
+          "strip_count": 8,
+          "peak_strip_buffer_mb": 260.16,
+          "mean_coherence": 0.1763,
+          "active_edge_pct": 7.93,
+          "elapsed_ms": 13001.6
+        },
+        "seam_audit": {
+          "seam_ratio": 1.246,
+          "seam_h1_energy": 0.0614,
+          "seamless_verified": true,
+          "tile_count": 6,
+          "fusion_mode": "octave2_bandpass_streaming_8k",
+          "lowpass_radius_px": 6,
+          "low_freq_drift": 0.001196,
+          "active_bbox_mb": 77.0,
+          "elapsed_ms": 4969.2
+        },
+        "elapsed_ms": 197783.7
+      },
+      "critic": {
+        "quality_score": 0.938,
+        "sharpness": 0.863,
+        "focal_sharpness": 0.989,
+        "sheaf_h1_vis": 0.2571,
+        "smell_verdict": "CRISP_COHERENT",
+        "aliasing_detected": false,
+        "grid_spike": 1.92
+      }
+    },
     {
       "id": "apex_01_photonic_observatory_4k",
       "title": "Photonic Observatory (Live Sparse 4K)",
@@ -128,6 +231,142 @@
       }
     }
   ],
-  "timestamp_utc": "2026-12-27T14:15:54.361344+00:00",
-  "sha256": "cc6cdf5b7db20cbe49b221930a972e77dfb7b8346d6ff9708fc5af422164eb8b"
+  "turbo_8k_benchmark": {
+    "preset": "turbo-8k",
+    "width": 7680,
+    "height": 4352,
+    "megapixels": 33.42,
+    "dual_hot_warm_boot_s": 14.71,
+    "warm_end_to_end_wall_s": 230.14,
+    "octave0_pack": "z_image_turbo_hero",
+    "octave2_tile_pack": "flux2_klein_lite",
+    "tiles_refined": 4,
+    "tiles_total": 60,
+    "compute_saved_pct": 93.3,
+    "sampler_used": "euler",
+    "steps_used": 2,
+    "riesz_extrapolation": {
+      "mode": "phase_locked_riesz_shock_8k_mt",
+      "width": 7680,
+      "height": 4352,
+      "megapixels": 33.42,
+      "strength": 0.26,
+      "wavelet_texture_strength": 0.18,
+      "strip_height": 256,
+      "strip_count": 17,
+      "cpu_workers": 8,
+      "peak_strip_buffer_mb": 126.56,
+      "mean_coherence": 0.1915,
+      "active_edge_pct": 10.54,
+      "elapsed_ms": 10412.1
+    },
+    "seam_audit": {
+      "seam_ratio": 0.933,
+      "seam_h1_energy": 0.0,
+      "seamless_verified": true,
+      "tile_count": 4,
+      "fusion_mode": "octave2_bandpass_streaming_8k",
+      "lowpass_radius_px": 6,
+      "low_freq_drift": 0.001184,
+      "active_bbox_mb": 49.0,
+      "elapsed_ms": 3692.0
+    },
+    "critic": {
+      "quality_score": 0.957,
+      "sharpness": 0.908,
+      "focal_sharpness": 0.999,
+      "sheaf_h1_vis": 0.2225,
+      "smell_verdict": "CRISP_COHERENT",
+      "aliasing_detected": false
+    },
+    "native_sha256": "8e63d1d540e80abb01c79753811f0721635e309dcc7fd4973242ed991b3677ca",
+    "stage_timeline_s": [
+      [
+        0.03,
+        "phase: Locked pack (z_image_turbo_hero) | Compiling shot parameters..."
+      ],
+      [
+        0.03,
+        "phase: Dual-Hot Slot 18893 (Z-Image-Turbo 6B Hero (Q8_0), 960x544, 6st euler/bong_tangent+taylorseer)..."
+      ],
+      [
+        32.89,
+        "phase: Photonic Apex 4K: Stage 2 Vulkan Neural 4x-UltraSharp 4x lift..."
+      ],
+      [
+        89.71,
+        "phase: Applying Pre-8K Highlight-Safe Optics on 4K master (Anamorphic Sci-Fi, 0 MB VRAM)..."
+      ],
+      [
+        100.14,
+        "phase: Photonic Apex 8K: Lifting 4K master -> 7680x4352 + Phase-Locked Riesz Extrapolation (0 MB VRAM)..."
+      ],
+      [
+        112.01,
+        "apex8k_quadtree: 93.3"
+      ],
+      [
+        112.01,
+        "phase: Photonic Apex 8K (7680x4352): Dyadic Quadtree selected 4/60 micro-foveal tiles (skipping 56, saving 93.3% GPU) | Upper-Octave s2=0.16, euler..."
+      ],
+      [
+        112.15,
+        "apex8k_tile: Octave-2 Micro-Fovea Tile 1/4 (T24, box 3072,1536..4096,2560)"
+      ],
+      [
+        138.93,
+        "apex8k_tile: Octave-2 Micro-Fovea Tile 2/4 (T25, box 3840,1536..4864,2560)"
+      ],
+      [
+        164.08,
+        "apex8k_tile: Octave-2 Micro-Fovea Tile 3/4 (T34, box 3072,2304..4096,3328)"
+      ],
+      [
+        190.19,
+        "apex8k_tile: Octave-2 Micro-Fovea Tile 4/4 (T35, box 3840,2304..4864,3328)"
+      ],
+      [
+        216.21,
+        "phase: Photonic Apex 8K: Orthogonal Octave-2 Bandpass Fusion (4 tiles, radius=6 px) + Saving 8K Master..."
+      ]
+    ]
+  },
+  "flash_8k_benchmark": {
+    "preset": "flash-8k",
+    "pack_id": "flux2_klein_lite",
+    "steps": 4,
+    "width": 7680,
+    "height": 4352,
+    "megapixels": 33.42,
+    "warm_end_to_end_wall_s": 106.83,
+    "tiles_refined": 0,
+    "tiles_total": 60,
+    "compute_saved_pct": 100.0,
+    "riesz_extrapolation": {
+      "mode": "phase_locked_riesz_shock_8k_mt",
+      "width": 7680,
+      "height": 4352,
+      "megapixels": 33.42,
+      "strength": 0.34,
+      "wavelet_texture_strength": 0.24,
+      "strip_height": 256,
+      "strip_count": 17,
+      "cpu_workers": 8,
+      "peak_strip_buffer_mb": 126.56,
+      "mean_coherence": 0.4554,
+      "active_edge_pct": 7.9,
+      "elapsed_ms": 33323.4
+    },
+    "critic": {
+      "quality_score": 0.979,
+      "sharpness": 0.973,
+      "focal_sharpness": 1.0,
+      "sheaf_h1_vis": 0.2757,
+      "smell_verdict": "CRISP_COHERENT",
+      "aliasing_detected": false
+    },
+    "native_sha256": "1464dfa0af642c6f3de595efe1cfa841c7b061c2df14858aa68762757676cf26"
+  },
+  "timestamp_utc": "2026-12-28T06:26:04.005210+00:00",
+  "sha256": "b89681ebd936c89731a11cfa968eaa1e6118b5cce6ad2cf42a78eb596586da54"
 }

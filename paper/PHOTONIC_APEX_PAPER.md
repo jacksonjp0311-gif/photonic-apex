@@ -1,6 +1,6 @@
-# Photonic Apex: Information-Theoretic Sparse 4K Diffusion, Bandpass Zero-Seam Fusion, and Anisotropic Structure-Tensor Optics
+# Photonic Apex v2.0: Dyadic 8K Quadtree Foveation, Phase-Locked Riesz Extrapolation, Orthogonal Bandpass Fusion, and Structure-Tensor Optics
 
-**Author:** James Jackson (`photonic-apex` v1.0.0)  
+**Author:** James Jackson (`photonic-apex` v2.0.0)  
 **Repository:** `photonic-apex` (MIT License)  
 **Verification Hardware:** ASUS ROG Flow Z13 (AMD Ryzen AI MAX+ 395, Radeon 8060S, Vulkan `KHR_coopmat`, 0.0 MB Python GPU VRAM)  
 **Companion Typeset PDF:** [photonic_apex_paper.pdf](photonic_apex_paper.pdf)
@@ -9,175 +9,120 @@
 
 ## Abstract
 
-Native 4K ($3840 \times 2160$) image synthesis with Diffusion Transformers (DiTs) faces two structural obstacles: quadratic self-attention scaling ($16\times$ pixel density relative to 1024px implies $256\times$ naive attention FLOPs) and cross-tile photometric drift when tiled refinement is blended directly in RGB space. **Photonic Apex** solves both problems inside a standalone, zero-PyTorch, zero-pickle Python orchestration layer (`NumPy` + `Pillow` + native C++ `stable-diffusion.cpp`) that keeps Python itself at **0.0 MB GPU VRAM**.
+Scaling Diffusion Transformer (DiT) synthesis from 1K (`960 x 544`) to 4K (`3840 x 2160`, 8.3 MP) and 8K (`7680 x 4352`, 33.4 MP) hits three compounding walls: quadratic self-attention scaling ($256\times$ naive FLOPs at 4K; $4,096\times$ at 8K), context-starvation hallucinations when blind `1024 px` tiles cover only `1.8%` of an 8K canvas, and visible cross-tile photometric drift under standard RGB blending. **Photonic Apex v2.0** resolves all three inside a standalone, zero-PyTorch, zero-pickle Python orchestration layer (`NumPy` + `Pillow` + native C++ `stable-diffusion.cpp`) keeping Python strictly at **0.0 MB GPU VRAM**.
 
-We present four deterministic, CPU-executable mathematical primitives that wrap any native diffusion runtime:
-1. **Spectral-Deficit Sparse 4K Tiling ($D(x,y)$):** Evaluates per-tile Sobel edge entropy and 2D Fourier high-to-mid frequency deficit relative to natural $1/f^\beta$ image statistics in pure NumPy (~80 ms CPU), skipping smooth sky, shadow, and bokeh tiles completely and concentrating 4K latent diffusion exclusively on the top-$K$ focal tiles (**66.7% GPU compute saved** on live 15-tile UHD 4K synthesis).
-2. **Burt-Adelson Laplacian-Pyramid Bandpass Fusion:** Locks low-frequency illumination and color 100% to the globally consistent Stage 1+2 4K canvas ($L_{\text{base}} = G_\sigma * I_{\text{4K}}$) while injecting only $C^1$ Hann-feathered high-frequency residuals ($H_{\text{tile}} = I_{\text{tile}} - G_\sigma * I_{\text{tile}}$). Under a $+0.14$ synthetic exposure-shift stress test, low-frequency drift drops by **39.0x** (`0.00079` vs `0.03084` for raw RGB Hann blending) with Visual Sheaf seam energy $H^1_{\text{seam}} = 0.0351$.
-3. **Anisotropic Structure-Tensor Optics (SPA-v3):** Uses the closed-form $2\times 2$ eigenvalues $(\lambda_1, \lambda_2)$ of the local structure tensor $J_\sigma = G_\sigma * (\nabla I \nabla I^\top)$ and coherence $C = ((\lambda_1 - \lambda_2)/(\lambda_1 + \lambda_2 + \epsilon))^2$ to sharpen real physical edges while enforcing exact **0.0000** noise amplification across smooth bokeh and skin gradients.
-4. **Zero-VRAM Visual Sheaf $H^1$, Nyquist Aliasing Isolation, and Feynman-Kac SMC Steering:** Scores every render deterministically on CPU in under 15 ms and seals canonical SHA-256 JSON receipts verifiable offline.
+Building on Cartoon + Texture ($u + v$) image decomposition (Meyer, 2001) across dyadic spatial octaves (Mallat, 1989), we formalize five deterministic CPU-executable primitives:
+1. **Spectral-Deficit Sparse 4K Tiling ($D(x,y)$):** Skips smooth sky and bokeh tiles at 4K (**66.7% GPU compute saved**, `5/15` tiles refined).
+2. **Burt-Adelson Bandpass Zero-Seam Fusion (4K & Orthogonal 8K Octave 2):** Enforces algebraic DC exposure invariance, cutting low-frequency drift by **39.0x** at 4K (`0.00079` vs `0.03084`) and **239.7x** at 8K (`0.000296` vs `0.070945`) under `+0.14` exposure stress.
+3. **Anisotropic Structure-Tensor Optics (SPA-v3):** Uses closed-form $2\times 2$ structure-tensor coherence $C(x,y)$ to sharpen real edges with exact **0.0000** noise gain on smooth bokeh.
+4. **Streaming Phase-Locked Riesz Extrapolation ($u$) + Self-Similar Wavelet Lift ($v$) + Dyadic 8K Quadtree:** Reconstructs upper-octave 8K edges across all `33.4 MP` on multi-threaded CPU (`126.56 MB` peak strip buffer, **`0.0 px`** phase shift, **`1.6827x`** edge steepening, **`41.7x`** upper-octave harmonic gain, **`0.0000`** bokeh delta, **`0.0000`** Gibbs overshoot) while pruning `54-56` of `60` 8K tiles (**90.0%-93.3% GPU compute saved**; `100%` in zero-tile `flash-8k`).
+5. **Zero-VRAM Visual Sheaf $H^1$, Nyquist Period-2 Isolation, and Feynman-Kac SMC Steering:** Audits every frame on CPU in `< 15 ms` and seals canonical SHA-256 receipts verifiable offline.
 
 ---
 
-## 1. Plain-English Overview: Why Naive 4K Breaks
+## 1. Plain-English Overview: Cracking Both 4K and 8K
 
-> **Intuition Box (Read First):** Imagine repainting a 4K photograph by cutting it into 15 overlapping squares and asking an artist to re-detail each square one at a time. Two predictable things go wrong:
-> 1. **Wasted effort:** Ten of those 15 squares are empty twilight sky, mist, or blurry background bokeh. Running a 6-billion-parameter diffusion model on blurry sky wastes two-thirds of your GPU time and often injects hallucinated texture into smooth bokeh.
-> 2. **Visible patchwork seams:** Because each square is denoised separately, Square 6 comes out slightly warmer or brighter than Square 7. Even a smooth alpha feather in RGB space leaves a noticeable brightness step across the canvas.
+> **Intuition Box (Read First):** At 8K (`7680 x 4352`, 33.4 megapixels), cutting a canvas into overlapping `1024 x 1024` tiles creates a **60-tile grid**. Running a 6B diffusion model on all 60 tiles takes 15-25 minutes, wastes ~90% of GPU work redrawing flat sky and mist, leaks brightness seams between tiles, and causes **context starvation** (each tile sees only 1.8% of the picture and hallucinates out-of-context details).
 >
-> **Photonic Apex fixes both in two lines of classical signal processing:** first, score each square on CPU and only refine the 5 squares that actually contain missing high-frequency detail; second, throw away the low-frequency brightness/color of each refined square and keep only its fine micro-texture, adding it back onto the globally consistent 4K base canvas.
+> **Photonic Apex v2.0 cracks 8K by splitting high-frequency detail into two physical halves:**
+> 1. **Clean Geometric Edges ($u$, all 33.4 MP, 0 MB GPU):** Every sharp physical edge shares the same Fourier phase across 4K and 8K. Using the local structure-tensor normal, multi-threaded CPU strips steepen real edges into the missing 8K octave with **exact 0.0 px shift** and **0.0000 noise gain on bokeh/sky**.
+> 2. **Stochastic Micro-Texture ($v$, only 4-6 of 60 tiles):** A Dyadic Quadtree prunes tiles outside the active 4K focal canopy, refines only the top 4-6 micro-texture tiles at low upper-octave strength ($s_2 \approx 0.15$ so macro objects cannot drift), and injects solely the tight `r = 6 px` high-frequency residual onto the locked global canvas.
 
 ---
 
 ## 2. System Architecture & Zero-Pickle Security Boundary
 
-Photonic Apex decouples neural execution from mathematical control across two clean memory domains:
-
-- **Control & Signal Domain (Python, 0.0 MB GPU VRAM):** Pure `NumPy` + `Pillow` handles adaptive routing, Spectral-Deficit tile scoring, Burt-Adelson bandpass compositing, Structure-Tensor SPA-v3 optics, 2D FFT / Visual Sheaf $H^1$ auditing, Feynman-Kac particle selection, and canonical SHA-256 receipt sealing.
-- **Native Compute Domain (`sd-server` / `sd-cli` C++ worker):** Runs isolated Vulkan (`KHR_coopmat`), CUDA, Metal, or CPU diffusion via upstream `stable-diffusion.cpp` under a mutex-guarded GPU arbiter (`arbiter.py`) and kill-on-close process isolation (`security.py`).
-- **Zero-Pickle Weight Law:** Only safe tensor formats (`.safetensors`, `.gguf`, `.onnx`) are permitted. Pickle-serialized checkpoints (`.ckpt`, `.pt`, `.pth`, `.pkl`, `.bin`) are rejected unconditionally before any file load, eliminating arbitrary code execution on weight deserialization.
-
----
-
-## 3. Mathematical Primitives
-
-### 3.1 Proposition 1: Spectral-Deficit Sparse 4K Tiling
-
-Let $I_{\text{4K}} \in [0, 1]^{H \times W \times 3}$ be the Stage 2 globally consistent 4K base produced by lifting a 1024px Stage 1 composition lock ($960 \times 544$ for 16:9 UHD) through a $4\times$ neural super-resolution model (`4x-UltraSharp.safetensors`). Partition the canvas into $T$ overlapping tiles $\{\Omega_k\}_{k=0}^{T-1}$ of side $S = 1024$ and overlap $O = 256$ (stride $S - O = 768$; for $3840 \times 2160$, this yields $5 \times 3 = 15$ tiles).
-
-For each tile $k$, convert to Rec. 709 luminance $Y_k = 0.2126 R + 0.7152 G + 0.0722 B$ and downsample to a $128 \times 128$ probe grid $\tilde{Y}_k$:
-1. **Sobel Edge Density ($E_{\text{edge},k}$):** Compute discrete gradient magnitude $G_k = \sqrt{(\partial_x \tilde{Y}_k)^2 + (\partial_y \tilde{Y}_k)^2}$ and take the mean gradient energy clipped to $[0, 1]$.
-2. **Fourier Spectral Deficit ($\Delta_{\text{FFT},k}$):** Natural sharp photographs follow an approximate power-law radial power spectral density $P(f) \propto 1/f^\beta$ with $\beta \approx 2$ (Field, 1987). Neural $4\times$ upscaling restores crisp edges at mid-frequencies while leaving a measurable deficit in the outer high-frequency annulus. Computing the radial 2D FFT power spectrum $P_k(r) = |\mathcal{F}(\tilde{Y}_k \odot W_{\text{hann}})|^2$, we measure mid-band energy $E_{\text{mid},k}$ ($0.14 r_{\max} \le r < 0.45 r_{\max}$) and high-band energy $E_{\text{high},k}$ ($0.45 r_{\max} \le r \le 0.92 r_{\max}$):
-
-$$\Delta_{\text{FFT},k} = \text{clip}\!\left(\frac{E_{\text{mid},k}}{E_{\text{high},k} + \epsilon},\; 0,\; 3.0\right)$$
-
-3. **Combined Focal Salience ($D_k$):** To prevent flat uniform tiles (where both $E_{\text{mid}}$ and $E_{\text{high}}$ are tiny) from spuriously scoring high on a ratio, multiply by a smooth edge gate:
-
-$$D_k = E_{\text{edge},k} \cdot \left(0.65 + 0.35\,\Delta_{\text{FFT},k}\right)$$
-
-**Proposition 1 (Sparse Compute Bound).** Selecting only the top-$K$ tiles $\mathcal{S}_K = \operatorname{TopK}(\{D_k\}_{k=0}^{T-1}, K)$ satisfying $D_k \ge \tau_{\min}$ reduces Stage 3 4K diffusion compute by:
-
-$$\eta_{\text{saved}} = 1 - \frac{|\mathcal{S}_K|}{T}$$
-
-while leaving every smooth sky, shadow, and shallow-DOF bokeh region untouched at its exact Stage 2 neural base. For $T = 15$ tiles at $3840 \times 2160$ and $K = 5$, $\eta_{\text{saved}} = 10/15 = \mathbf{66.7\%}$.
+Photonic Apex enforces a strict two-domain architecture:
+- **Python Mathematical Control Plane (`0.0 MB` GPU VRAM):** Pure `NumPy` + `Pillow` handles adaptive routing, Spectral-Deficit 4K and Dyadic 8K Quadtree scoring, multi-threaded strip Riesz extrapolation + wavelet lift, Burt-Adelson 2-octave bandpass compositing, SPA-v3 optics, Visual Sheaf $H^1$ / Nyquist auditing, and canonical SHA-256 sealing.
+- **Native Compute Plane (`sd-server` / `sd-cli`):** Runs upstream `stable-diffusion.cpp` over Vulkan `KHR_coopmat`, CUDA, Metal, or CPU inside an isolated mutex-guarded Dual-Hot arbiter (`arbiter.py`) with kill-on-close job objects.
+- **Zero-Pickle Weight Law:** Strictly allows `.safetensors`, `.gguf`, and `.onnx`; unconditionally rejects `.ckpt`, `.pt`, `.pth`, `.pkl`, and `.bin`.
 
 ---
 
-### 3.2 Proposition 2: Burt-Adelson Bandpass Zero-Seam Fusion
+## 3. Formal Signal Primitives and Guarantees
 
-> **Intuition Box:** If you copy an entire refined tile onto a 4K canvas, you copy both its **macro lighting** (low frequencies) and its **micro texture** (high frequencies). The macro lighting is where exposure drift lives. By subtracting a blurred copy of each tile from itself, we keep 100% of the crisp micro-texture and 0% of the exposure drift.
+### 3.1 Proposition 1: Spectral-Deficit Sparse 4K Tiling ($D(x,y)$)
 
-Following the multiresolution spline framework of Burt & Adelson (1983), decompose each refined tile $I_{\text{tile},k}$ on $\Omega_k$ into a low-frequency illumination band and a zero-mean high-frequency detail residual using a separable Gaussian low-pass filter $G_\sigma$:
+Given Stage 2 4K neural base $I_{\text{4K}}$ (`3840 x 2160`, $T = 15$ overlapping `1024 px` tiles at stride `768`), each tile $k$ is scored on a $128 \times 128$ Rec. 709 luminance probe via Sobel gradient density $E_{\text{edge},k}$ and radial 2D FFT spectral deficit $\Delta_{\text{FFT},k}$ relative to natural $1/f^\beta$ image power laws (Field, 1987):
 
-$$L_{\text{tile},k} = G_\sigma * I_{\text{tile},k}, \qquad H_{\text{tile},k} = I_{\text{tile},k} - L_{\text{tile},k}$$
+$$\Delta_{\text{FFT},k} = \text{clip}\!\left(\sqrt{\frac{E_{\text{expected},k}}{P_{\text{high},k} + \epsilon}},\; 0.5,\; 2.5\right), \qquad D_k = E_{\text{edge},k} \cdot (0.55 + 0.45 \min(2.0, \Delta_{\text{FFT},k})) \cdot w_{\text{center},k}$$
 
-Construct a 2D separable raised-cosine (Hann) feather mask $M_k(x, y) = w_x(x)\,w_y(y)$ over $\Omega_k$ with ramp width $r = O/2$:
+Selecting top-$K$ tiles $\mathcal{S}_K$ above the edge floor saves $\eta_{\text{saved}} = 1 - |\mathcal{S}_K|/T$ of Stage 3 diffusion compute (**66.7%** for $K=5, T=15$) while leaving flat sky and bokeh untouched.
 
-$$w(t) = \frac{1}{2}\left(1 - \cos\!\left(\pi \frac{t}{r}\right)\right) \quad \text{for } t \in [0, r]$$
+### 3.2 Proposition 2: Burt-Adelson Bandpass Zero-Seam Fusion (Octaves 1 & 2)
 
-and fuse solely the highlight-protected high-frequency residual onto the global 4K canvas $I_{\text{4K}}$:
+Following Burt & Adelson (1983), split each refined tile $I_{\text{tile},k}$ via separable Gaussian smoothing $G_\sigma$ into illumination $L_{\text{tile},k} = G_\sigma * I_{\text{tile},k}$ and zero-mean detail $H_{\text{tile},k} = I_{\text{tile},k} - L_{\text{tile},k}$, compositing exclusively the highlight-protected residual weighted by a zero-edge $C^1$ raised-cosine Hann mask $M_k(x,y)$:
 
-$$I_{\text{fused}}(x, y) = I_{\text{4K}}(x, y) + \frac{\sum_{k \in \mathcal{S}_K} M_k(x, y)\,\psi(I_{\text{4K}})\,H_{\text{tile},k}(x, y)}{\max\!\left(1,\; \sum_{k \in \mathcal{S}_K} M_k(x, y)\right)}$$
+$$I_{\text{fused}}(x, y) = I_{\text{base}}(x, y) + \frac{\sum_{k \in \mathcal{S}_K} M_k(x, y)\,\psi(I_{\text{base}})\,\big(H_{\text{tile},k}(x, y) - H_{\text{base},k}(x, y)\big)}{\max\!\left(1,\; \sum_{k \in \mathcal{S}_K} M_k(x, y)\right)}$$
 
-where $\psi(I_{\text{4K}}) \in [0, 1]$ smoothly rolls off detail injection near clipped specular highlights to prevent highlight ringing.
-
-**Proposition 2 (Low-Frequency Invariance and $C^1$ Boundary Continuity).**
-1. *Zero DC Exposure Drift:* Suppose tile $k$ experiences an arbitrary uniform exposure or color shift $I'_{\text{tile},k} = I_{\text{tile},k} + \Delta\mu$ with constant $\Delta\mu \in \mathbb{R}^3$. Because $G_\sigma * \Delta\mu = \Delta\mu$ identically, the high-frequency residual satisfies:
-$$H'_{\text{tile},k} = (I_{\text{tile},k} + \Delta\mu) - (G_\sigma * I_{\text{tile},k} + \Delta\mu) = H_{\text{tile},k}$$
-Thus constant photometric shifts across independently denoised tiles cancel algebraically before compositing, whereas raw RGB Hann blending leaks $M_k(x, y)\,\Delta\mu$ directly into the canvas.
-2. *$C^1$ Seam Vanishing:* At every interior tile boundary $t \in \{0, S\}$, both the Hann mask and its normal derivative vanish:
-$$w(0) = 0, \qquad w'(0) = \frac{\pi}{2r}\sin(0) = 0$$
-Consequently, sparse focal tiles merge into unrefined neighbors with continuous value and continuous first derivative ($C^1$), driving seam-discontinuity energy $H^1_{\text{seam}} \to 0$.
-
----
+**Algebraic DC Invariance & $C^1$ Continuity:** For any uniform tile brightness or color-temperature shift $I'_{\text{tile},k} = I_{\text{tile},k} + \Delta\mu$, Gaussian linearity gives $G_\sigma * (I_{\text{tile},k} + \Delta\mu) = L_{\text{tile},k} + \Delta\mu$, so $H'_{\text{tile},k} = H_{\text{tile},k}$ identically. At every tile border $t \in \{0, S\}$, $w(0) = 0$ and $w'(0) = 0$, guaranteeing $C^1$ boundary continuity ($H^1_{\text{seam}} \to 0$).
 
 ### 3.3 Proposition 3: Anisotropic Structure-Tensor Coherence Gating (SPA-v3)
 
-> **Intuition Box:** Classical unsharp masking sharpens everything equally, turning smooth cheeks, twilight skies, and creamy lens bokeh into grainy digital noise. The 2D structure tensor acts like a mathematical compass at every pixel: when gradients point in random directions (bokeh or flat sky), coherence is near 0 and sharpening shuts off completely; when gradients line up along a real physical edge (eyelashes, rock ridges, brushed metal), coherence approaches 1 and crisp micro-contrast activates along the edge.
+From the smoothed $2\times 2$ structure tensor $J_\sigma = G_\sigma * (\nabla Y \nabla Y^\top)$ (Förstner & Gülch, 1987; Weickert, 1998) with closed-form eigenvalues $\lambda_1 \ge \lambda_2 \ge 0$, define coherence $C = ((\lambda_1 - \lambda_2)/(\lambda_1 + \lambda_2 + \epsilon))^2$ and edge energy gate $E = \lambda_1 / (\lambda_1 + \tau_e)$. Scaling local micro-contrast by $\alpha\,C(x,y)\,E(x,y)\,\phi(Y)$ guarantees exact smooth-bokeh invariance ($C \to 0 \implies \Delta Y_{\text{bokeh}} = 0.0000$) while crisply enhancing physical edges ($C \to 1$).
 
-Following Weickert (1998), compute spatial luminance gradients $(I_x, I_y) = \nabla Y$ and form the Gaussian-smoothed $2 \times 2$ symmetric positive-semidefinite structure tensor at each pixel:
+### 3.4 Proposition 4: Visual Sheaf $H^1$, Nyquist Period-2 Isolation, and Feynman-Kac SMC
 
-$$J_\sigma(x, y) = G_\sigma * \begin{pmatrix} I_x^2 & I_x I_y \\ I_x I_y & I_y^2 \end{pmatrix} = \begin{pmatrix} J_{xx} & J_{xy} \\ J_{xy} & J_{yy} \end{pmatrix}$$
+Every frame is audited on CPU (`< 15 ms`) via a $4\times 4$ patch 5D section coboundary norm $H^1_{\text{vis}}$, exact $(-1)^{x+y}$ period-2 Nyquist checkerboard demodulation, and optional Feynman-Kac Boltzmann importance resampling $w_k \propto \exp(\beta R_k)$ over early rectified-flow previews (Singhal et al., ICML 2025).
 
-Its exact closed-form eigenvalues are computed in vectorized NumPy with zero iterative loops:
+### 3.5 Proposition 5: 8K Cartoon + Texture ($u + v$) Decomposition & Dyadic Quadtree
 
-$$\lambda_{1,2} = \frac{J_{xx} + J_{yy} \pm \sqrt{(J_{xx} - J_{yy})^2 + 4 J_{xy}^2}}{2}, \qquad \lambda_1 \ge \lambda_2 \ge 0$$
+To crack 8K (`7680 x 4352`, `33.42 MP`, `60` tiles) without OOMs or context starvation, Photonic Apex v2.0 unifies four mechanisms:
 
-Define the dimensionless **anisotropy coherence field** $C(x, y) \in [0, 1]$ and edge-energy gate $E(x, y) \in [0, 1]$:
-
-$$C(x, y) = \left(\frac{\lambda_1 - \lambda_2}{\lambda_1 + \lambda_2 + \epsilon}\right)^2, \qquad E(x, y) = \frac{\lambda_1}{\lambda_1 + \tau_e}$$
-
-The SPA-v3 luminance update applies local micro-contrast detail $\Delta Y_{\text{detail}} = Y - G_{\rho} * Y$ strictly weighted by $C(x,y)\,E(x,y)$ and a highlight-rolloff envelope $\phi(Y)$:
-
-$$Y_{\text{out}} = \text{clip}\!\left(Y + \alpha\,C(x, y)\,E(x, y)\,\phi(Y)\,\Delta Y_{\text{detail}},\; 0,\; 1\right)$$
-
-**Proposition 3 (Exact Smooth-Bokeh Invariance).** On any constant, linear-ramp, or isotropic smooth bokeh region where $\lambda_1 \approx \lambda_2 \ll \tau_e$, both $C(x, y) \to 0$ and $E(x, y) \to 0$, guaranteeing $|\Delta Y_{\text{bokeh}}| \to 0$ with zero noise amplification. On coherent physical edges ($\lambda_1 \gg \lambda_2$), $C(x, y) \to 1$ and $E(x, y) \to 1$, recovering full edge micro-contrast cleanly.
-
----
-
-### 3.4 Proposition 4: Visual Sheaf $H^1$, Nyquist Aliasing Isolation, and Feynman-Kac Steering
-
-Every rendered frame is audited on CPU (< 15 ms, 0.0 MB VRAM) via three deterministic diagnostics (`visual_critic.py` and `feynman_kac.py`):
-
-1. **Spatial Visual Sheaf $H^1$ Coboundary Energy:** Divide the frame into a $4 \times 4$ patch lattice with 5D local sections $s_{r,c} = [\bar R, \bar G, \bar B, 4\bar g_x, 4\bar g_y] \in \mathbb{R}^5$ encoding local color temperature and illumination gradient. The mean coboundary norm across adjacent grid edges:
-$$H^1_{\text{vis}} = \frac{1}{|\mathcal{E}|}\sum_{(u,v) \in \mathcal{E}} \|s_u - s_v\|_2$$
-detects abrupt lighting discontinuities and cross-tile seam tension (`H1_seam`).
-2. **Exact Nyquist Period-2 Checkerboard Isolation:** Demodulates local $8 \times 8$ blocks against the exact period-2 parity kernel $(-1)^{x+y}$ and compares the outer Nyquist corner $(\pm\pi, \pm\pi)$ against the surrounding high-frequency annulus. This isolates packed-latent checkerboard artifacts with zero false alarms on architectural grids or woven textures.
-3. **Feynman-Kac Sequential Monte Carlo (SMC) Steering (Singhal et al., ICML 2025):** Generates $K$ Weyl-decorrelated initial noise seeds, scores early 2-step rectified-flow trajectory curvature $\kappa_k = \|x_0^{(k,2)} - x_0^{(k,1)}\|_2 / (\|x_0^{(k,1)}\|_2 + \epsilon)$ inside a Gibbs potential $R_k$, and computes Boltzmann importance weights $w_k \propto \exp(\beta R_k)$ and Effective Sample Size $\text{ESS} = (\sum_k w_k^2)^{-1}$ to promote the strongest trajectory without retraining any weights.
+1. **Streaming Phase-Locked Riesz / Shock-Harmonic Extrapolation ($u$, 0 MB GPU):** Partition the 33.4 MP canvas into overlapping horizontal strips (`height = 256`, `pad = 16`, `126.56 MB` peak working strip across 8 CPU threads). Compute the principal structure-tensor normal $\mathbf{n} = (\cos\theta, \sin\theta)$ with $\theta = \frac{1}{2}\operatorname{atan2}(2 J_{xy}, J_{xx} - J_{yy})$ and oriented second directional derivative $\partial_{\mathbf{n}}^2 Y = n_x^2 I_{xx} + 2 n_x n_y I_{xy} + n_y^2 I_{yy}$. Synthesize bounded upper-octave shock harmonics (Osher & Rudin, 1990; Morrone & Owens, 1987):
+$$S(x, y) = -\tanh\!\big(22\,\partial_{\mathbf{n}}^2 Y\big)\,\tanh\!\big(\gamma\,|\nabla Y|\big), \qquad \Delta Y_u = \alpha\,C\,E\,\phi(Y)\,\big(S - G_2 * S\big)$$
+Because $\partial_{\mathbf{n}}^2 Y = 0$ identically at any symmetric edge inflection point, edge-center phase shift is **exact `0.0 px`**, smooth bokeh stays **`0.0000`** ($C \to 0$), and bounded $\tanh$ prevents Gibbs ringing (`0.0000` overshoot) while restoring `41.7x` upper-octave energy (`1.6827x` edge steepening).
+2. **Self-Similar Wavelet Micro-Texture Lift ($v_{\text{CPU}}$, 0 MB GPU):** Following Heeger & Bergen (1995) and Portilla & Simoncelli (2000), tangent-aligned detail $\partial_{\mathbf{t}} Y = -n_y I_x + n_x I_y$ modulated by local mid-band variance $\sqrt{\sigma_{\text{tex}}^2}$ and gated by a strict variance floor lifts fine organic micro-grain across all 33.4 MP while keeping smooth sky/bokeh untouched.
+3. **Dyadic 60-Tile Quadtree Pruning + Upper-Octave SDE Lock ($v_{\text{GPU}}$):** Prunes all 8K child tiles outside the active Octave-1 4K focal canopy (`31-34` tiles pruned immediately) and refines only the top $K_2 = 4\text{--}6$ stochastic micro-texture tiles out of `60` (**90.0%-93.3% GPU saved**). Capping denoising strength to $s_2 \in [0.14, 0.16]$ restricts reverse-SDE edits strictly to upper spatial frequencies (Liu et al., 2023), eliminating 8K context-starvation hallucinations.
+4. **Orthogonal 2-Octave Bandpass Pyramid ($I_{\text{8K}} = L_0 + B_1 + B_2$):** Octave 2 uses tight `lowpass_radius = 6 px` (`6x` frequency-separated from Octave 1) allocated strictly inside the tight bounding box of the active tiles (`49-77 MB` active ROI RAM instead of duplicating the 33.4 MP canvas).
 
 ---
 
 ## 4. Bare-Metal Empirical Verification (ASUS ROG Flow Z13)
 
-All measurements below were recorded live on an ASUS ROG Flow Z13 (AMD Ryzen AI MAX+ 395, Radeon 8060S, Vulkan `KHR_coopmat` `stable-diffusion.cpp` build master-1299, `Z-Image-Turbo 6B Q8_0`, 0.0 MB Python GPU VRAM). Every metric is backed by a SHA-256-sealed JSON receipt committed in `assets/showcase/`.
+All images, timings, and benchmarks below were recorded live on an **ASUS ROG Flow Z13** (AMD Ryzen AI MAX+ 395, Radeon 8060S, Vulkan `KHR_coopmat` master-1299, Python GPU VRAM = `0.0 MB`), sealed in [`assets/showcase/showcase_manifest.json`](../assets/showcase/showcase_manifest.json) (SHA-256 `b89681ebd936c897`). Note that all three 8K speed-ladder runs executed on **18% DC battery power** (power-capped APU wattage); AC 200W Turbo provides additional wall-time headroom.
 
-### 4.1 Live End-to-End Image Synthesis Benchmarks
+### 4.1 Live End-to-End 2K / 4K / 8K Showcase & Three-Tier 8K Speed Ladder
 
-| Showcase Render | Pipeline Profile | Resolution | Wall Time | CPU Quality $Q$ | Global / Focal Sharpness | Visual Sheaf $H^1$ | Nyquist Aliasing | Native SHA-256 Prefix |
-|---|---|---:|---:|---:|---:|---:|---|---|
-| **Photonic Observatory** | **Sparse 4K (`apex_4k`)** | **3840 x 2176** | 134.72 s* | **0.929** | 0.852 / **1.000** | 0.2094 | `False` (2.72) | `a233f7dcec1899cd` |
-| **Optical Engineer Portrait** | 2K Hero (`apex_hero_2k`) | 2048 x 1536 | 67.98 s | **0.938** | 0.895 / **0.983** | 0.3050 | `False` (1.37) | `c7ef4c29a079de54` |
-| **Sapphire Photonic Core** | 2K Hero (`apex_hero_2k`) | 2048 x 2048 | 82.15 s | **0.989** | **1.000** / **1.000** | 0.2000 | `False` (3.55) | `9a97ef76a4c01176` |
+| Live Bare-Metal Render | Preset / Profile | Native Size | Wall Time (Z13) | GPU Tiles Refined (Saved) | Quality $Q$ | Sharp / Focal | Visual Sheaf $H^1$ | Aliasing | Native SHA-256 |
+|---|---|---:|---:|---|---:|---:|---:|---|---|
+| **Photonic Citadel (8K Hero)** | `8k` (`apex_8k`, 6B Dual-Octave) | **7680 x 4352** (33.42 MP) | `507.42 s` (cold, 18% DC) | **6 / 60 (90.0%)** | **0.938** | 0.863 / **0.989** | 0.2571 | `False` | `174c50de23de` |
+| **Photonic Citadel (Turbo-8K)** | `turbo-8k` (6B -> 4B Q4 Dual-Hot) | **7680 x 4352** (33.42 MP) | **`230.14 s`** (warm, 18% DC, **2.20x**) | **4 / 60 (93.3%)** | **0.957** | 0.908 / **0.999** | 0.2225 | `False` | `8e63d1d540e8` |
+| **Photonic Citadel (Flash-8K)** | `flash-8k` (4B Q4 + Riesz/Wavelet) | **7680 x 4352** (33.42 MP) | **`106.83 s`** (warm, 18% DC, **4.75x**) | **0 / 60 (100.0%)** | **0.979** | 0.973 / **1.000** | 0.2757 | `False` | `1464dfa0af64` |
+| **Photonic Observatory (4K)** | `4k` (`apex_4k`, 6B Sparse 4K) | `3840 x 2176` (8.36 MP) | `134.72 s` (cold) | **5 / 15 (66.7%)** | **0.929** | 0.852 / **1.000** | 0.2094 | `False` | `a233f7dcec18` |
+| **Optical Engineer Portrait** | `2k` (`apex_hero_2k`, SPA-v3) | `2048 x 1536` | `67.98 s` | Full + 2x Neural SR | **0.938** | 0.895 / **0.983** | 0.3050 | `False` | `c7ef4c29a079` |
+| **Sapphire Photonic Core** | `2k` (`apex_hero_2k`, Macro) | `2048 x 2048` | `82.15 s` | Full + 2x Neural SR | **0.989** | **1.000** / **1.000** | 0.2000 | `False` | `9a97ef76a4c0` |
 
-*Note: Shot 1 (`134.72 s`) includes cold Vulkan server boot, Stage 1 1024px lock (`res_2s` + `bong_tangent`), Stage 2 Vulkan `4x-UltraSharp` lift, Stage 3 Sparse 4K refinement (**46.43 s** for 5/15 tiles, skipping 10 sky/fjord tiles, **66.7% GPU saved**, live `low_freq_drift = 0.00124`, `H1_seam = 0.0450`, `seamless_verified = True`), and Stage 4 Anamorphic SPA-v3 optics.*
+### 4.2 Controlled Offline 4K & 8K Ablations (`papex bench-4k` & `papex bench-8k`, 0.0 MB VRAM)
 
-### 4.2 Reproducible 0-MB-VRAM Sparse 4K Math Benchmark (`papex bench-4k`)
-
-Running `papex bench-4k` directly on the Photonic Observatory hero composition at `3840 x 2160` (`tile_size=1024`, `overlap=256`, `max_focal_tiles=5`, synthetic per-tile exposure shift $\Delta\mu = +0.14$, receipt SHA `038663d3bb343e05`):
-
-| Verification Metric | Photonic Apex (Sparse + Bandpass + SPA-v3) | Raw RGB Hann Baseline | Measured Advantage |
+| Controlled Ablation Metric (`+0.14` Tile Exposure Stress) | 4K (`3840 x 2160`, SHA `038663d3`) | 8K (`7680 x 4320`, SHA `c24c15d5`) | Verified Outcome |
 |---|---:|---:|---|
-| 4K Tiles Refined / Total | **5 / 15** (T6, T7, T11, T12, T13) | 15 / 15 | **66.7% GPU compute saved** |
-| Flat Sky / Bokeh Tiles Skipped | **10** (T0-T5, T8-T10, T14) | 0 | Preserves smooth bokeh untouched |
-| Low-Frequency Exposure Drift ($\Delta\mu=+0.14$) | **0.00079** | 0.03084 | **39.0x lower photometric drift** |
-| Visual Sheaf Seam Energy ($H^1_{\text{seam}}$) | **0.0351** (`seamless = True`) | Visible border step | Seamless $C^1$ boundary fusion |
-| SPA-v3 Smooth-Bokeh Noise Delta | **0.0000** | Unbounded unsharp gain | Exact smooth-region protection |
-| SPA-v3 Edge Micro-Contrast Gain | **1.0078x** | Global halo risk | Edge-locked micro-contrast |
-| Python Process GPU VRAM | **0.0 MB** | N/A | Strict GPU isolation |
+| Tiles Refined / Total Grid | **5 / 15** | **6 / 60** (`34` pruned by 4K canopy) | **66.7%** (4K) / **90.0%** (8K) GPU saved |
+| Bandpass Low-Frequency Exposure Drift | **`0.00079`** | **`0.000296`** | **39.0x** (4K) / **239.7x** (8K) lower drift |
+| Raw RGB Hann Baseline Exposure Drift | `0.03084` | `0.070945` | Severe cross-tile brightness leakage |
+| Visual Sheaf Boundary Seam Energy ($H^1_{\text{seam}}$) | `0.0351` (`True`) | `0.0952` (`True`) | Seamless $C^1$ border vanishing |
+| Phase-Locked Riesz Edge Shift / Overshoot | N/A | **`0.0 px`** / **`0.0000`** | Exact zero phase shift & zero ringing |
+| Phase-Locked Riesz Steepening / Upper-Octave Gain | N/A | **`1.6827x`** / **`41.712x`** | True upper-octave restoration (`0.0 MB` GPU) |
+| Smooth-Bokeh Noise Delta (SPA-v3 / Riesz) | **`0.0000`** | **`0.0000`** | Exact flat-bokeh protection |
+| Peak Working Strip / ROI Buffer (Python VRAM = `0.0 MB`) | Full 4K | **`126.56 MB`** strip / **`76.12 MB`** ROI | Multi-threaded 8-core streaming (`9.91 s` for 33.2 MP) |
 
 ---
 
-## 5. Honest Scope, Attribution, and Non-Claims
+## 5. Honest Scope, Attribution, and References
 
-Photonic Apex builds openly on established signal-processing and diffusion foundations rather than claiming classical math as novel invention:
-- **Bandpass Multiresolution Compositing** builds directly on Burt & Adelson (1983).
-- **Anisotropic Structure-Tensor Coherence** builds directly on Förstner & Gülch (1987) and Weickert (1998).
-- **Natural $1/f^\beta$ Image Statistics** build on Field (1987).
-- **Feynman-Kac SMC Steering** implements training-free inference-time steering following Singhal et al. (ICML 2025).
-- **Native Diffusion Acceleration** (`Vulkan KHR_coopmat`, `res_2s`, `bong_tangent`, `Spectrum` / `TaylorSeer` / `Cache-DiT`) is powered by upstream `stable-diffusion.cpp`.
+Photonic Apex builds transparently on established signal processing and open diffusion runtimes rather than claiming classical math as new invention. Every classical and modern foundation is explicitly credited below, and all claims are strictly bounded in [`docs/CLAIMS_AND_SCOPE.md`](../docs/CLAIMS_AND_SCOPE.md).
 
-**What Photonic Apex does not claim:**
-- `papex refine` and `papex bench-4k` run 100% offline on CPU with zero neural weights; live text-to-image (`papex render`) requires the native `sd-server` binary and at least one installed `.safetensors` or `.gguf` model pack.
-- CPU Visual Critic metrics measure mathematical signal integrity (sharpness, $H^1$ coherence, seam continuity, Nyquist aliasing); they do not substitute for human aesthetic review or vision-language semantic factuality checks.
-- Canonical SHA-256 receipts prove file integrity and reproducible telemetry; they are not cryptographic copyright watermarks or content-authenticity signatures.
-
----
-
-## References
-
-1. P. J. Burt and E. H. Adelson, *"A Multiresolution Spline with Application to Image Mosaics,"* ACM Transactions on Graphics (TOG), vol. 2, no. 4, pp. 217-236, 1983.
-2. D. J. Field, *"Relations between the statistics of natural images and the response properties of cortical cells,"* Journal of the Optical Society of America A, vol. 4, no. 12, pp. 2379-2394, 1987.
+1. P. J. Burt and E. H. Adelson, *"A Multiresolution Spline with Application to Image Mosaics,"* ACM TOG, vol. 2, no. 4, pp. 217-236, 1983.
+2. D. J. Field, *"Relations between the statistics of natural images and the response properties of cortical cells,"* J. Opt. Soc. Am. A, vol. 4, no. 12, pp. 2379-2394, 1987.
 3. W. Förstner and E. Gülch, *"A Fast Operator for Detection and Precise Location of Distinct Points, Corners and Centres of Circular Features,"* ISPRS Intercommission Workshop, 1987.
-4. J. Weickert, *"Anisotropic Diffusion in Image Processing,"* Teubner-Verlag, Stuttgart, 1998.
-5. R. Singhal, Z. Horvitz, R. Teehan, M. Ren, Z. Yu, K. McKeown, and R. Ranganath, *"A General Framework for Inference-time Scaling and Steering of Diffusion Models,"* ICML, 2025.
-6. `leejet/stable-diffusion.cpp`, *"Diffusion model inference in pure C/C++,"* GitHub repository (`Vulkan`, `CUDA`, `Metal`, `ROCm`, `res_2s`, `bong_tangent`, `Spectrum`), 2024-2026.
+4. M. C. Morrone and R. A. Owens, *"Feature detection from local energy,"* Pattern Recognition Letters, vol. 6, no. 5, pp. 303-313, 1987.
+5. S. G. Mallat, *"A Theory for Multiresolution Signal Decomposition: The Wavelet Representation,"* IEEE TPAMI, vol. 11, no. 7, pp. 674-693, 1989.
+6. S. Osher and L. I. Rudin, *"Feature-Oriented Image Enhancement Using Shock Filters,"* SIAM J. Numer. Anal., vol. 27, no. 4, pp. 919-940, 1990.
+7. D. J. Heeger and J. R. Bergen, *"Pyramid-Based Texture Analysis/Synthesis,"* Proc. ACM SIGGRAPH, pp. 229-238, 1995.
+8. J. Weickert, *"Anisotropic Diffusion in Image Processing,"* Teubner-Verlag, Stuttgart, 1998.
+9. J. Portilla and E. P. Simoncelli, *"A Parametric Texture Model Based on Joint Statistics of Complex Wavelet Coefficients,"* IJCV, vol. 40, no. 1, pp. 49-70, 2000.
+10. M. Felsberg and G. Sommer, *"The Monogenic Signal,"* IEEE Trans. Signal Processing, vol. 49, no. 12, pp. 3136-3144, 2001.
+11. Y. Meyer, *"Oscillating Patterns in Image Processing and Nonlinear Evolution Equations,"* AMS University Lecture Series, vol. 22, 2001.
+12. X. Liu, C. Gong, and Q. Liu, *"Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow,"* ICLR, 2023.
+13. R. Singhal et al., *"A General Framework for Inference-time Scaling and Steering of Diffusion Models,"* ICML, 2025.
+14. `leejet/stable-diffusion.cpp`, *"Diffusion model inference in pure C/C++,"* GitHub repository, 2024-2026.

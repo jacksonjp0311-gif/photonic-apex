@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from photonic_apex import __version__
+from photonic_apex.apex_8k import benchmark_sparse_8k_math
 from photonic_apex.canvasdrift import benchmark_sparse_4k_math
 from photonic_apex.models import MODEL_PACKS, ModelRegistry, default_data_root
 from photonic_apex.optics import OPTICS_PRESETS, apply_optics_image, load_rgb_f32
@@ -182,11 +183,40 @@ def cmd_bench_4k(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_bench_8k(args: argparse.Namespace) -> int:
+    src = Path(args.image)
+    if not src.is_file():
+        print(f"Error: image file not found: {src}", file=sys.stderr)
+        return 2
+    doc = benchmark_sparse_8k_math(
+        src,
+        target_width=int(args.width),
+        target_height=int(args.height),
+        tile_size=int(args.tile_size),
+        overlap=int(args.overlap),
+        max_focal_tiles=int(args.max_focal_tiles),
+        exposure_stress_offset=float(args.exposure_offset),
+    )
+    _emit_outputs(doc, args, seal=True)
+    return 0
+
+
 def cmd_render(args: argparse.Namespace) -> int:
     t0 = time.perf_counter()
     eng = ImagineEngine()
     preset = str(args.preset or "1k").strip().lower()
-    route_profile = "apex_4k" if preset in ("4k", "apex4k", "ultra4k") else ("apex_2k" if preset in ("2k", "hd2k") else "turbo")
+    if preset in ("flash-8k", "flash_8k"):
+        route_profile = "flash_8k"
+    elif preset in ("turbo-8k", "turbo_8k", "fast8k"):
+        route_profile = "turbo_8k"
+    elif preset in ("8k", "apex8k", "ultra8k"):
+        route_profile = "apex_8k"
+    elif preset in ("4k", "apex4k", "ultra4k"):
+        route_profile = "apex_4k"
+    elif preset in ("2k", "hd2k"):
+        route_profile = "apex_2k"
+    else:
+        route_profile = "turbo"
 
     req: dict[str, Any] = {
         "mode": "image",
@@ -195,7 +225,10 @@ def cmd_render(args: argparse.Namespace) -> int:
         "aspect": args.aspect,
         "style": args.style,
         "route_profile": route_profile,
-        "apex_4k": route_profile == "apex_4k",
+        "apex_4k": route_profile in ("apex_4k", "apex_8k", "turbo_8k", "flash_8k"),
+        "apex_8k": route_profile in ("apex_8k", "turbo_8k", "flash_8k"),
+        "turbo_8k": route_profile == "turbo_8k",
+        "flash_8k": route_profile == "flash_8k",
         "optics_preset": args.optics,
         "live_preview": False,
         "use_director": False,
@@ -249,6 +282,7 @@ def cmd_render(args: argparse.Namespace) -> int:
         "height": int(rgb.shape[0]) if rgb is not None else int(asset.get("height") or 0),
         "elapsed_s": round(time.perf_counter() - t0, 2),
         "canvasdrift": cd_ev or asset.get("canvasdrift") or {},
+        "apex_8k": asset.get("apex_8k") or {},
         "critic": {
             "quality_score": critic.get("quality_score"),
             "sharpness_score": critic.get("sharpness", critic.get("sharpness_score")),
@@ -391,10 +425,21 @@ def build_parser() -> argparse.ArgumentParser:
     _add_output_flags(sp_b4k)
     sp_b4k.set_defaults(func=cmd_bench_4k)
 
-    sp_ren = sub.add_parser("render", help="Render a 1K, 2K, or Sparse 4K Photonic Apex image via native sd-server")
+    sp_b8k = sub.add_parser("bench-8k", help="Run 0-MB-VRAM 8K Dyadic Quadtree + Phase-Locked Riesz + Octave-2 Bandpass benchmark")
+    sp_b8k.add_argument("image", help="Input image path to benchmark at 8K (33.2 MP)")
+    sp_b8k.add_argument("--width", type=int, default=7680, help="Target 8K canvas width (default 7680)")
+    sp_b8k.add_argument("--height", type=int, default=4320, help="Target 8K canvas height (default 4320)")
+    sp_b8k.add_argument("--tile-size", type=int, default=1024, help="Refinement tile size (default 1024)")
+    sp_b8k.add_argument("--overlap", type=int, default=256, help="Tile overlap pixels (default 256)")
+    sp_b8k.add_argument("--max-focal-tiles", type=int, default=6, help="Max top micro-foveal tiles to refine out of 60 (default 6)")
+    sp_b8k.add_argument("--exposure-offset", type=float, default=0.14, help="Synthetic tile exposure drift stress offset")
+    _add_output_flags(sp_b8k)
+    sp_b8k.set_defaults(func=cmd_bench_8k)
+
+    sp_ren = sub.add_parser("render", help="Render a 1K, 2K, Sparse 4K, or Dyadic 8K Photonic Apex image via native sd-server")
     sp_ren.add_argument("prompt", help="Text prompt to render")
     sp_ren.add_argument("--negative", default="", help="Optional negative prompt")
-    sp_ren.add_argument("--preset", default="1k", choices=["1k", "2k", "4k"], help="Resolution / refinement tier")
+    sp_ren.add_argument("--preset", default="1k", choices=["1k", "2k", "4k", "8k", "turbo-8k", "flash-8k"], help="Resolution / refinement tier")
     sp_ren.add_argument("--aspect", default="16:9", choices=sorted(ASPECT_PRESETS.keys()), help="Aspect ratio preset")
     sp_ren.add_argument("--style", default="auto", choices=sorted(STYLE_PRESETS.keys()), help="Optional cinematography style")
     sp_ren.add_argument("--optics", default="cinema_35mm", choices=sorted(OPTICS_PRESETS.keys()), help="Optical lens preset")

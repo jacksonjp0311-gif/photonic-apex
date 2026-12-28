@@ -19,7 +19,7 @@
   <rect x="0" y="36" width="1200" height="14" fill="#060d1e"/>
   <line x1="0" y1="50" x2="1200" y2="50" stroke="url(#hdrBar)" stroke-width="1.5"/>
 
-  <text x="24" y="31" fill="#f8fafc" font-size="15.5" font-weight="800">Photonic Apex End-to-End Architecture</text>
+  <text x="24" y="31" fill="#f8fafc" font-size="15.5" font-weight="800">Photonic Apex v2.0 End-to-End Architecture (1K / 2K / 4K / 8K)</text>
   <text x="1176" y="31" text-anchor="end" fill="#94a3b8" font-size="11" font-family="Consolas,monospace">DROP-IN MODULAR PIPELINE // ZERO PYTORCH // ZERO PICKLE</text>
 
   <!-- COLUMN 1: Interfaces & Security -->
@@ -29,7 +29,7 @@
 
     <rect x="14" y="42" width="216" height="48" rx="7" fill="#0f1d38" stroke="#38bdf8" stroke-opacity="0.5"/>
     <text x="26" y="62" fill="#f8fafc" font-size="12" font-weight="700">Unified CLI (papex)</text>
-    <text x="26" y="80" fill="#94a3b8" font-size="10" font-family="Consolas,monospace">render | refine | bench-4k | serve</text>
+    <text x="26" y="80" fill="#94a3b8" font-size="9.5" font-family="Consolas,monospace">render | refine | bench-4k / 8k</text>
 
     <rect x="14" y="102" width="216" height="48" rx="7" fill="#0f1d38" stroke="#38bdf8" stroke-opacity="0.5"/>
     <text x="26" y="122" fill="#f8fafc" font-size="12" font-weight="700">Studio Web UI &amp; Python API</text>
@@ -56,7 +56,7 @@
     <rect x="14" y="42" width="232" height="66" rx="7" fill="#0f1d38" stroke="#38bdf8" stroke-opacity="0.5"/>
     <text x="26" y="62" fill="#f8fafc" font-size="12" font-weight="700">Adaptive Intent Router</text>
     <text x="26" y="79" fill="#94a3b8" font-size="10" font-family="Consolas,monospace">router.py + visual_bandit.py</text>
-    <text x="26" y="96" fill="#7dd3fc" font-size="10" font-family="Consolas,monospace">1K / 2K / Sparse 4K / Edit / Video</text>
+    <text x="26" y="96" fill="#7dd3fc" font-size="10" font-family="Consolas,monospace">1K / 2K / 4K / 8K / Edit / Video</text>
 
     <rect x="14" y="120" width="232" height="76" rx="7" fill="#0f1d38" stroke="#00f5c4" stroke-opacity="0.55"/>
     <text x="26" y="140" fill="#f8fafc" font-size="12" font-weight="700">Dual-Hot Native GPU Arbiter</text>
@@ -77,20 +77,20 @@
   <!-- COLUMN 3: 4-Stage Photonic Apex 4K Core -->
   <g transform="translate(590, 70)">
     <rect width="302" height="296" rx="10" fill="#091529" stroke="#00f5c4" stroke-opacity="0.65" stroke-width="1.5"/>
-    <text x="16" y="26" fill="#00f5c4" font-size="11" font-weight="800" font-family="Consolas,monospace">03 // PHOTONIC APEX 4K ENGINE</text>
+    <text x="16" y="26" fill="#00f5c4" font-size="11" font-weight="800" font-family="Consolas,monospace">03 // PHOTONIC APEX 4K / 8K ENGINE</text>
 
     <rect x="14" y="40" width="274" height="52" rx="7" fill="#0d1e38" stroke="#38bdf8" stroke-opacity="0.6"/>
-    <text x="26" y="59" fill="#e0f2fe" font-size="11.5" font-weight="800">Stage 1: 1024px Composition Lock</text>
-    <text x="26" y="77" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">res_2s + bong_tangent + Spectrum cache</text>
+    <text x="26" y="59" fill="#e0f2fe" font-size="11.5" font-weight="800">Octave 0+1: 1K Lock -&gt; Sparse 4K</text>
+    <text x="26" y="77" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">4x-UltraSharp + 5/15 Bandpass (67% saved)</text>
 
-    <rect x="14" y="102" width="274" height="50" rx="7" fill="#0d1e38" stroke="#38bdf8" stroke-opacity="0.6"/>
-    <text x="26" y="121" fill="#e0f2fe" font-size="11.5" font-weight="800">Stage 2: 4x Neural Base Lift</text>
-    <text x="26" y="139" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">4x-UltraSharp / Real-ESRGAN (3840x2160)</text>
+    <rect x="14" y="102" width="274" height="50" rx="7" fill="#042f2e" stroke="#00f5c4" stroke-width="1.2"/>
+    <text x="26" y="121" fill="#ecfeff" font-size="11.5" font-weight="800">Octave 2 (u): Phase-Locked Riesz 8K</text>
+    <text x="26" y="139" fill="#5eead4" font-size="9.8" font-family="Consolas,monospace">MT strips (126MB, 0.0px shift, 33MP)</text>
 
     <rect x="14" y="162" width="274" height="56" rx="7" fill="#042f2e" stroke="#00f5c4" stroke-width="1.3"/>
-    <text x="26" y="181" fill="#ecfeff" font-size="11.5" font-weight="800">Stage 3: Sparse D(x,y) + Bandpass</text>
-    <text x="26" y="198" fill="#5eead4" font-size="9.8" font-family="Consolas,monospace">canvasdrift.py: skip flat bokeh tiles</text>
-    <text x="26" y="212" fill="#99f6e4" font-size="9.5" font-family="Consolas,monospace">L_base + M_hann * H_tile (0 drift)</text>
+    <text x="26" y="181" fill="#ecfeff" font-size="11.5" font-weight="800">Octave 2 (v): Dyadic 6/60 Quadtree</text>
+    <text x="26" y="198" fill="#5eead4" font-size="9.8" font-family="Consolas,monospace">apex_8k.py: 90% GPU saved | s2=0.15 lock</text>
+    <text x="26" y="212" fill="#99f6e4" font-size="9.5" font-family="Consolas,monospace">Orthogonal r=6px Bandpass (H1_seam -&gt; 0)</text>
 
     <rect x="14" y="228" width="274" height="54" rx="7" fill="#17143b" stroke="#818cf8" stroke-width="1.3"/>
     <text x="26" y="247" fill="#ede9fe" font-size="11.5" font-weight="800">Stage 4: Structure-Tensor SPA-v3</text>
@@ -120,7 +120,7 @@
 
     <rect x="14" y="216" width="226" height="66" rx="7" fill="#0f1d38" stroke="#38bdf8" stroke-opacity="0.55"/>
     <text x="26" y="236" fill="#e0f2fe" font-size="12" font-weight="700">Verified Outputs</text>
-    <text x="26" y="253" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">4K PNG / WebP Master</text>
-    <text x="26" y="269" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">SVG Tile Salience Proof Card</text>
+    <text x="26" y="253" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">4K / 8K PNG &amp; 1:1 Zoom Loupe</text>
+    <text x="26" y="269" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">15-Tile 4K &amp; 60-Tile 8K SVG Cards</text>
   </g>
 </svg>

@@ -1,9 +1,16 @@
-"""photonic-apex: Zero-PyTorch, zero-pickle local 2K/4K diffusion, sparse tiling, and optics engine."""
+"""photonic-apex: Zero-PyTorch, zero-pickle local 1K/2K/4K/8K diffusion, sparse tiling, and optics engine."""
 
 from __future__ import annotations
 
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
+from photonic_apex.apex_8k import (
+    benchmark_sparse_8k_math,
+    blend_octave2_bandpass_streaming_8k,
+    compute_dyadic_8k_quadtree,
+    phase_locked_riesz_extrapolate_8k_rgb,
+    run_photonic_apex_8k,
+)
 from photonic_apex.canvasdrift import (
     benchmark_sparse_4k_math,
     blend_tiles_hann,
@@ -66,10 +73,13 @@ __all__ = [
     "apply_optics_image",
     "apply_optics_rgb",
     "benchmark_sparse_4k_math",
+    "benchmark_sparse_8k_math",
+    "blend_octave2_bandpass_streaming_8k",
     "blend_tiles_hann",
     "blend_tiles_laplacian_bandpass",
     "boltzmann_resample_particles",
     "canonical_sha256",
+    "compute_dyadic_8k_quadtree",
     "compute_tile_salience_scores",
     "compute_trajectory_curvature",
     "default_data_root",
@@ -82,7 +92,9 @@ __all__ = [
     "make_hann_feather_mask",
     "make_tile_grid",
     "phase_locked_detail_transfer_rgb",
+    "phase_locked_riesz_extrapolate_8k_rgb",
     "run_canvasdrift_tiling",
+    "run_photonic_apex_8k",
     "safe_resolve_under",
     "save_rgb_f32",
     "seal_receipt",

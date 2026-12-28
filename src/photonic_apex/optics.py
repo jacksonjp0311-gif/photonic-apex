@@ -451,7 +451,8 @@ def save_rgb_f32(rgb_f32: np.ndarray, path: str | Path, *, quality: int = 92) ->
     elif ext in (".jpg", ".jpeg"):
         im.save(out_p, format="JPEG", quality=int(quality))
     else:
-        im.save(out_p, format="PNG", compress_level=3)
+        n_px = int(u8.shape[0]) * int(u8.shape[1])
+        im.save(out_p, format="PNG", compress_level=1 if n_px >= 16_000_000 else 3)
     return out_p
 
 

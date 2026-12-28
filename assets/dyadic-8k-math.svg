@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" font-family="Segoe UI,Inter,system-ui,-apple-system,sans-serif">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#040814"/>
+      <stop offset="100%" stop-color="#0b152b"/>
+    </linearGradient>
+    <linearGradient id="accent8" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f5c4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <marker id="a8c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="a8t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00f5c4"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="370" rx="14" fill="url(#bg8)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="48" rx="14" fill="#060e1f"/>
+  <rect x="0" y="34" width="1200" height="14" fill="#060e1f"/>
+  <line x1="0" y1="48" x2="1200" y2="48" stroke="url(#accent8)" stroke-width="1.5"/>
+
+  <text x="24" y="30" fill="#f8fafc" font-size="15.5" font-weight="800">How Photonic Apex Cracks 8K (33.4 MP): Cartoon + Texture (u + v) Split</text>
+  <text x="1176" y="30" text-anchor="end" fill="#5eead4" font-size="11" font-family="Consolas,monospace">90.0% GPU SAVED // 0.0 PX PHASE SHIFT</text>
+
+  <!-- PANEL 1: Dyadic 3-Octave Quadtree -->
+  <g transform="translate(22, 66)">
+    <rect width="372" height="284" rx="10" fill="#0a1222" stroke="#1e3a5f" stroke-width="1.2"/>
+    <rect x="14" y="14" width="24" height="22" rx="5" fill="#042f2e" stroke="#00f5c4"/>
+    <text x="26" y="29" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="800" font-family="Consolas,monospace">01</text>
+    <text x="48" y="29" fill="#f8fafc" font-size="13.5" font-weight="800">Dyadic 60-Tile Quadtree Pruning</text>
+
+    <!-- 3 Octave Cascade boxes -->
+    <rect x="16" y="54" width="84" height="74" rx="6" fill="#0f1d35" stroke="#38bdf8" stroke-opacity="0.7"/>
+    <text x="58" y="75" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="800">Octave 0</text>
+    <text x="58" y="92" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-family="Consolas,monospace">1K Lock</text>
+    <text x="58" y="109" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Consolas,monospace">100% FOV</text>
+
+    <line x1="100" y1="91" x2="120" y2="91" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#a8c)"/>
+
+    <rect x="124" y="54" width="102" height="74" rx="6" fill="#0f1d35" stroke="#00f5c4" stroke-opacity="0.7"/>
+    <text x="175" y="75" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="800">Octave 1 (4K)</text>
+    <text x="175" y="92" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-family="Consolas,monospace">5 / 15 tiles</text>
+    <text x="175" y="109" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Consolas,monospace">66.7% saved</text>
+
+    <line x1="226" y1="91" x2="246" y2="91" stroke="#00f5c4" stroke-width="1.6" marker-end="url(#a8t)"/>
+
+    <rect x="250" y="54" width="106" height="74" rx="6" fill="#042f2e" stroke="#00f5c4" stroke-width="1.6"/>
+    <text x="303" y="75" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="800">Octave 2 (8K)</text>
+    <text x="303" y="92" text-anchor="middle" fill="#ecfeff" font-size="10.5" font-weight="800" font-family="Consolas,monospace">6 / 60 tiles</text>
+    <text x="303" y="109" text-anchor="middle" fill="#99f6e4" font-size="9" font-family="Consolas,monospace">90.0% saved</text>
+
+    <rect x="16" y="148" width="340" height="58" rx="7" fill="#04101f" stroke="#0e7490" stroke-opacity="0.6"/>
+    <text x="26" y="169" fill="#5eead4" font-size="11" font-weight="700" font-family="Consolas,monospace">Prune children outside 4K parent canopy</text>
+    <text x="26" y="191" fill="#94a3b8" font-size="10.2" font-family="Consolas,monospace">Rank survivors by stochastic texture (v)</text>
+
+    <text x="16" y="232" fill="#cbd5e1" font-size="11.2">Skips 54 of 60 smooth/sky tiles automatically.</text>
+    <text x="16" y="250" fill="#cbd5e1" font-size="11.2">Turns a 60-tile 20-minute crawl into 6 focal</text>
+    <text x="16" y="268" fill="#5eead4" font-size="11.2" font-weight="700">micro-fovea tiles (~90% GPU compute saved).</text>
+  </g>
+
+  <!-- PANEL 2: Phase-Locked Riesz Extrapolation (Component u) -->
+  <g transform="translate(414, 66)">
+    <rect width="372" height="284" rx="10" fill="#0a1222" stroke="#1e3a5f" stroke-width="1.2"/>
+    <rect x="14" y="14" width="24" height="22" rx="5" fill="#082f49" stroke="#38bdf8"/>
+    <text x="26" y="29" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800" font-family="Consolas,monospace">02</text>
+    <text x="48" y="29" fill="#f8fafc" font-size="13.5" font-weight="800">Phase-Locked Riesz 8K Edges (u)</text>
+
+    <!-- Blurred vs Steepened Step Edge Visual -->
+    <rect x="16" y="52" width="340" height="84" rx="7" fill="#050d1c" stroke="#1e3a5f"/>
+    <!-- Zero crossing guide -->
+    <line x1="186" y1="60" x2="186" y2="128" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,3"/>
+    <!-- Blurred 4K->8K curve (slate/blue) -->
+    <path d="M 36 116 C 120 116, 150 96, 186 94 C 222 92, 252 70, 336 70" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <!-- Steepened Phase-Locked 8K curve (cyan) -->
+    <path d="M 36 116 C 156 116, 174 106, 186 94 C 198 82, 216 70, 336 70" fill="none" stroke="#00f5c4" stroke-width="2.6"/>
+    <circle cx="186" cy="94" r="4" fill="#fbbf24"/>
+    <text x="42" y="74" fill="#94a3b8" font-size="9.5" font-family="Consolas,monospace">-- 4K lifted (soft)</text>
+    <text x="42" y="90" fill="#5eead4" font-size="9.5" font-weight="700" font-family="Consolas,monospace">-- Riesz 8K (0.0px shift)</text>
+    <text x="248" y="122" fill="#fde68a" font-size="9.2" font-family="Consolas,monospace">Zero-crossing locked</text>
+
+    <rect x="16" y="148" width="340" height="58" rx="7" fill="#04101f" stroke="#38bdf8" stroke-opacity="0.55"/>
+    <text x="26" y="169" fill="#7dd3fc" font-size="10.4" font-weight="700" font-family="Consolas,monospace">S = -tanh(22*d2_n Y) * tanh(g*|grad Y|)</text>
+    <text x="26" y="191" fill="#94a3b8" font-size="10" font-family="Consolas,monospace">Delta_Y = a * C * E * H_upper(S) [126 MB Strip]</text>
+
+    <text x="16" y="232" fill="#cbd5e1" font-size="11.2">Reconstructs missing 8K upper-octave edge crisp-</text>
+    <text x="16" y="250" fill="#cbd5e1" font-size="11.2">ness across all 33.4 MP on CPU (0.0 MB VRAM)</text>
+    <text x="16" y="268" fill="#7dd3fc" font-size="11.2" font-weight="700">with 0.0000 noise gain on smooth bokeh/sky.</text>
+  </g>
+
+  <!-- PANEL 3: Orthogonal 2-Octave Bandpass + Upper SDE Lock (Component v) -->
+  <g transform="translate(806, 66)">
+    <rect width="372" height="284" rx="10" fill="#0a1222" stroke="#1e3a5f" stroke-width="1.2"/>
+    <rect x="14" y="14" width="24" height="22" rx="5" fill="#1e1b4b" stroke="#818cf8"/>
+    <text x="26" y="29" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="800" font-family="Consolas,monospace">03</text>
+    <text x="48" y="29" fill="#f8fafc" font-size="13.5" font-weight="800">Orthogonal 2-Octave Bandpass (v)</text>
+
+    <!-- Frequency Spectrum Bands -->
+    <rect x="16" y="52" width="104" height="76" rx="6" fill="#0f1d35" stroke="#64748b"/>
+    <text x="68" y="74" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="700">L_0 (Global)</text>
+    <text x="68" y="92" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Consolas,monospace">Color / Light</text>
+    <text x="68" y="110" text-anchor="middle" fill="#5eead4" font-size="9" font-family="Consolas,monospace">100% Locked</text>
+
+    <rect x="134" y="52" width="104" height="76" rx="6" fill="#082f49" stroke="#38bdf8"/>
+    <text x="186" y="74" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700">B_1 (4K)</text>
+    <text x="186" y="92" text-anchor="middle" fill="#e0f2fe" font-size="9.5" font-family="Consolas,monospace">sigma1 = 36px</text>
+    <text x="186" y="110" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="Consolas,monospace">Meso Detail</text>
+
+    <rect x="252" y="52" width="104" height="76" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="304" y="74" text-anchor="middle" fill="#c7d2fe" font-size="10.5" font-weight="800">B_2 (8K)</text>
+    <text x="304" y="92" text-anchor="middle" fill="#ede9fe" font-size="9.5" font-family="Consolas,monospace">sigma2 = 6px</text>
+    <text x="304" y="110" text-anchor="middle" fill="#00f5c4" font-size="9" font-family="Consolas,monospace">s2=0.15 Lock</text>
+
+    <rect x="16" y="148" width="340" height="58" rx="7" fill="#04101f" stroke="#818cf8" stroke-opacity="0.55"/>
+    <text x="26" y="169" fill="#c7d2fe" font-size="11" font-weight="700" font-family="Consolas,monospace">I_8K = L_0 + M_1*B_1 + M_2*B_2(r=6px)</text>
+    <text x="26" y="191" fill="#94a3b8" font-size="10.2" font-family="Consolas,monospace">6x scale separation | Active-ROI fusion</text>
+
+    <text x="16" y="232" fill="#cbd5e1" font-size="11.2">Capping Octave-2 SDE strength (s2=0.15) kills</text>
+    <text x="16" y="250" fill="#cbd5e1" font-size="11.2">8K context-starvation hallucinations while tight</text>
+    <text x="16" y="268" fill="#c7d2fe" font-size="11.2" font-weight="700">6px bandpass eliminates seams across 60 cells.</text>
+  </g>
+</svg>

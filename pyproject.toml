@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "photonic-apex"
-version = "1.0.0"
-description = "Zero-PyTorch, zero-pickle local 2K/4K diffusion, sparse spectral-deficit tiling, Burt-Adelson bandpass zero-seam fusion, and structure-tensor optical engine for humans and AI agents."
+version = "2.0.0"
+description = "Zero-PyTorch, zero-pickle local 1K/2K/4K/8K diffusion, dyadic quadtree sparse tiling, phase-locked Riesz extrapolation, Burt-Adelson bandpass zero-seam fusion, and structure-tensor optical engine for humans and AI agents."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -15,6 +15,7 @@ authors = [
 keywords = [
   "diffusion",
   "4k-upscaling",
+  "8k-upscaling",
   "stable-diffusion-cpp",
   "vulkan",
   "sparse-tiling",
