@@ -76,16 +76,27 @@ def format_brief(doc: dict[str, Any]) -> str:
 
     if "bench_8k" in schema:
         sal = doc.get("sparse_salience") or {}
-        bp = doc.get("laplacian_bandpass") or {}
+        bp = doc.get("hodge_helmholtz_fusion") or doc.get("laplacian_bandpass") or {}
         rw = doc.get("raw_hann_baseline") or {}
         rz = doc.get("riesz_8k_extrapolation") or {}
-        lines = [
-            f"photonic-apex bench-8k | {doc.get('source_image')} ({doc.get('width')}x{doc.get('height')}, {doc.get('megapixels')} MP)",
-            f"dyadic_quadtree_8k: {sal.get('tiles_refined')}/{sal.get('tiles_total')} tiles refined (pruned {sal.get('tiles_pruned_by_parent_4k')} outside 4K canopy, GPU compute saved: {sal.get('compute_saved_pct')}%)",
-            f"riesz_8k_extrapolation: phase_shift={rz.get('edge_center_phase_shift_px')} px | upper_octave_gain={rz.get('upper_octave_energy_gain_x')}x | bokeh_delta={rz.get('smooth_bokeh_delta')} | peak_strip={rz.get('peak_strip_buffer_mb')} MB",
-            f"octave2_bandpass: low_freq_drift={bp.get('low_freq_drift')} vs raw_hann={rw.get('low_freq_drift')} ({rw.get('drift_reduction_x')}x lower) | H1_seam={bp.get('seam_h1_energy')} (seamless={bp.get('seamless_verified')})",
-            f"total_cpu_ms={doc.get('total_cpu_ms')} | python_gpu_vram_mb=0.0",
-        ]
+        sp = doc.get("spectral_energy_law") or {}
+        is_v3 = "submodular" in str(sal.get("mode", "")) or "hodge" in str(bp.get("fusion_mode", ""))
+        if is_v3:
+            lines = [
+                f"photonic-apex bench-8k v3.0 | {doc.get('source_image')} ({doc.get('width')}x{doc.get('height')}, {doc.get('megapixels')} MP)",
+                f"submodular_sat_foveation: {sal.get('tiles_refined')}/{sal.get('tiles_total')} floating hotspots | detail_mass={sal.get('info_mass_captured_pct')}% ({sal.get('mass_gain_vs_grid_x')}x vs grid) | GPU saved: {sal.get('compute_saved_pct')}% ({sal.get('elapsed_ms')} ms)",
+                f"hodge_helmholtz_dec: curl={bp.get('curl_2form_before')} -> {bp.get('curl_2form_after')} ({bp.get('curl_dissipated_pct')}% dissipated) | energy_retained={bp.get('integrable_energy_retained_pct')}% | drift={bp.get('low_freq_drift')} vs raw={rw.get('low_freq_drift')} ({rw.get('drift_reduction_x')}x lower)",
+                f"sparse_y_monogenic: {rz.get('elapsed_ms')} ms ({rz.get('blocks_skipped_pct')}% bokeh blocks skipped) | phase_shift={rz.get('edge_center_phase_shift_px')} px | gibbs={rz.get('gibbs_overshoot')} | beta={sp.get('beta_slope', '-')}",
+                f"total_cpu_ms={doc.get('total_cpu_ms')} | python_gpu_vram_mb=0.0",
+            ]
+        else:
+            lines = [
+                f"photonic-apex bench-8k | {doc.get('source_image')} ({doc.get('width')}x{doc.get('height')}, {doc.get('megapixels')} MP)",
+                f"dyadic_quadtree_8k: {sal.get('tiles_refined')}/{sal.get('tiles_total')} tiles refined (pruned {sal.get('tiles_pruned_by_parent_4k')} outside 4K canopy, GPU compute saved: {sal.get('compute_saved_pct')}%)",
+                f"riesz_8k_extrapolation: phase_shift={rz.get('edge_center_phase_shift_px')} px | upper_octave_gain={rz.get('upper_octave_energy_gain_x')}x | bokeh_delta={rz.get('smooth_bokeh_delta')} | peak_strip={rz.get('peak_strip_buffer_mb')} MB",
+                f"octave2_bandpass: low_freq_drift={bp.get('low_freq_drift')} vs raw_hann={rw.get('low_freq_drift')} ({rw.get('drift_reduction_x')}x lower) | H1_seam={bp.get('seam_h1_energy')} (seamless={bp.get('seamless_verified')})",
+                f"total_cpu_ms={doc.get('total_cpu_ms')} | python_gpu_vram_mb=0.0",
+            ]
         if sha:
             lines.append(f"sha256: {sha}...")
         return "\n".join(lines)
@@ -154,14 +165,19 @@ def generate_photonic_card_svg(doc: dict[str, Any]) -> str:
     h_img = int(doc.get("height") or 2160)
 
     sal = doc.get("sparse_salience") or doc.get("apex_8k") or doc.get("canvasdrift") or {}
-    bp = doc.get("laplacian_bandpass") or (doc.get("apex_8k") or doc.get("canvasdrift") or {}).get("seam_audit") or {}
+    bp = doc.get("hodge_helmholtz_fusion") or doc.get("laplacian_bandpass") or (doc.get("apex_8k") or doc.get("canvasdrift") or {}).get("seam_audit") or {}
     rw = doc.get("raw_hann_baseline") or {}
     spa = doc.get("spa_v3_optics") or doc.get("optics") or {}
     rz = doc.get("riesz_8k_extrapolation") or (doc.get("apex_8k") or {}).get("riesz_extrapolation") or {}
     cr = doc.get("critic") or doc.get("critic_after") or {}
+    is_v3_ec = "submodular" in str(sal.get("mode", "")) or "hodge" in str(bp.get("fusion_mode", ""))
 
     if "bench_8k" in schema or bool(doc.get("apex_8k")):
-        title = f"Dyadic 8K Photonic Apex ({w_img}x{h_img}, {round((w_img * h_img) / 1_000_000.0, 1)} MP)"
+        title = (
+            f"Energy Control 8K v3.0 ({w_img}x{h_img}, {round((w_img * h_img) / 1_000_000.0, 1)} MP)"
+            if is_v3_ec
+            else f"Dyadic 8K Photonic Apex ({w_img}x{h_img}, {round((w_img * h_img) / 1_000_000.0, 1)} MP)"
+        )
         badge = f"8K GPU SAVED: {sal.get('compute_saved_pct', 0)}%"
         badge_bg, badge_fg = ("#065f46", "#6ee7b7")
     elif "bench_4k" in schema:
@@ -217,15 +233,23 @@ def generate_photonic_card_svg(doc: dict[str, Any]) -> str:
     if tile_scores:
         is_8k_grid = len(tile_scores) >= 30 or "bench_8k" in schema
         panel_title = (
-            "A. Dyadic 8K Quadtree Map (60-Tile Foveation)"
-            if is_8k_grid
-            else "A. Spectral-Deficit Sparse 4K Tile Map D(x, y)"
+            "A. Submodular SAT Grid-Free Foveation Map (8K)"
+            if is_v3_ec
+            else (
+                "A. Dyadic 8K Quadtree Map (60-Tile Foveation)"
+                if is_8k_grid
+                else "A. Spectral-Deficit Sparse 4K Tile Map D(x, y)"
+            )
         )
         svg.append(f'  <text x="42" y="128" fill="#e2e8f0" font-size="13.5" font-weight="700">{panel_title}</text>')
+        sub_hdr = (
+            f'Locked {sal.get("tiles_refined", 0)} floating hotspots | Mass {sal.get("info_mass_captured_pct", "-")}% '
+            f'({sal.get("mass_gain_vs_grid_x", "-")}x vs grid) | Saved {sal.get("compute_saved_pct", 0)}% GPU'
+            if is_v3_ec
+            else f'Refined {sal.get("tiles_refined", 0)}/{sal.get("tiles_total", 0)} focal tiles (cyan) | Skipped {sal.get("tiles_skipped_bokeh", 0)} smooth tiles (slate)'
+        )
         svg.append(
-            f'  <text x="42" y="148" fill="#94a3b8" font-size="10.5" font-family="Consolas,monospace">'
-            f'Refined {sal.get("tiles_refined", 0)}/{sal.get("tiles_total", 0)} focal tiles (cyan) | '
-            f'Skipped {sal.get("tiles_skipped_bokeh", 0)} smooth tiles (slate)</text>'
+            f'  <text x="42" y="148" fill="#94a3b8" font-size="10.5" font-family="Consolas,monospace">{_html.escape(sub_hdr)}</text>'
         )
         # Map canvas coordinates into 540x268 viewport at (48, 168)
         vp_x, vp_y, vp_w, vp_h = 48.0, 168.0, 540.0, 268.0
@@ -234,6 +258,14 @@ def generate_photonic_card_svg(doc: dict[str, Any]) -> str:
         ox = vp_x + (vp_w - cw) * 0.5
         oy = vp_y + (vp_h - ch) * 0.5
         svg.append(f'  <rect x="{ox:.1f}" y="{oy:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="4" fill="#020617" stroke="#334155" stroke-width="1.2"/>')
+        # For v3.0 Submodular SAT Grid-Free view, draw a faint 10x6 reference lattice behind floating windows
+        if is_v3_ec:
+            for gx_i in range(1, 10):
+                gx_p = ox + (cw * gx_i / 10.0)
+                svg.append(f'  <line x1="{gx_p:.1f}" y1="{oy:.1f}" x2="{gx_p:.1f}" y2="{oy + ch:.1f}" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>')
+            for gy_i in range(1, 6):
+                gy_p = oy + (ch * gy_i / 6.0)
+                svg.append(f'  <line x1="{ox:.1f}" y1="{gy_p:.1f}" x2="{ox + cw:.1f}" y2="{gy_p:.1f}" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>')
         # Optional Octave-1 4K parent canopy outline for 8K Quadtree visualization
         for pb in sal.get("parent_4k_boxes") or []:
             px0, py0, px1, py1 = pb
@@ -260,16 +292,21 @@ def generate_photonic_card_svg(doc: dict[str, Any]) -> str:
             sw = "1.8" if is_sel else "0.65"
             svg.append(f'  <rect x="{tx:.1f}" y="{ty:.1f}" width="{tw_r:.1f}" height="{th_r:.1f}" rx="3" fill="{fill}" fill-opacity="{op}" stroke="{stroke}" stroke-width="{sw}"/>')
             if is_sel or not is_8k_grid:
-                fsize = "8.5" if is_8k_grid else "9.5"
+                fsize = "9.0" if is_v3_ec else ("8.5" if is_8k_grid else "9.5")
+                lbl_t = f'W{idx + 1}*' if is_v3_ec else f'T{idx}{"*" if is_sel else ""}'
                 svg.append(
                     f'  <text x="{tx + tw_r * 0.5:.1f}" y="{ty + th_r * 0.5 + 3.0:.1f}" text-anchor="middle" '
                     f'fill="{"#ecfeff" if is_sel else "#64748b"}" font-size="{fsize}" font-weight="700" font-family="Consolas,monospace">'
-                    f'T{idx}{"*" if is_sel else ""}</text>'
+                    f'{lbl_t}</text>'
                 )
         foot_note = (
-            "* Focal 8K tile (Octave-2 Bandpass + res_2s); dashed = 4K parent canopy; all 33MP Riesz-locked"
-            if is_8k_grid
-            else "* Focal tile refined with res_2s + Spectrum + Burt-Adelson Bandpass"
+            "* Floating Submodular SAT hotspot (Hodge-Helmholtz curl-free); faint lattice = legacy 60-tile grid"
+            if is_v3_ec
+            else (
+                "* Focal 8K tile (Octave-2 Bandpass + res_2s); dashed = 4K parent canopy; all 33MP Riesz-locked"
+                if is_8k_grid
+                else "* Focal tile refined with res_2s + Spectrum + Burt-Adelson Bandpass"
+            )
         )
         svg.append(f'  <text x="48" y="458" fill="#5eead4" font-size="9.6" font-family="Consolas,monospace">{foot_note}</text>')
     else:
@@ -294,7 +331,16 @@ def generate_photonic_card_svg(doc: dict[str, Any]) -> str:
             svg.append(f'  <rect x="42" y="{yy + 10}" width="{bw * 1.75:.1f}" height="14" rx="4" fill="url(#cyanViolet)"/>')
 
     # Right panel: Telemetry & Verification Breakdown
-    if "bench_8k" in schema or bool(rz):
+    if is_v3_ec:
+        rows = [
+            f"8K Resolution       : {w_img} x {h_img} ({round((w_img * h_img) / 1_000_000.0, 2)} MP)",
+            f"Submodular O(1) SAT : {sal.get('info_mass_captured_pct', '-')}% mass ({sal.get('mass_gain_vs_grid_x', '-')}x vs grid, {sal.get('elapsed_ms', '-')} ms)",
+            f"Hodge 2-Form Curl   : {bp.get('curl_2form_before', '-')} -> {bp.get('curl_2form_after', '-')} ({bp.get('curl_dissipated_pct', '-')}% gone)",
+            f"Integrable Energy   : {bp.get('integrable_energy_retained_pct', '-')}% retained | Drift {rw.get('drift_reduction_x', '-')}x lower",
+            f"Sparse-Y Monogenic  : {rz.get('elapsed_ms', '-')} ms ({rz.get('blocks_skipped_pct', '-')}% skip) | shift={rz.get('edge_center_phase_shift_px', 0.0)}px",
+            f"Sheaf H1 / VRAM     : H1={bp.get('seam_h1_energy', '-')} (Seamless={bp.get('seamless_verified', '-')}) | VRAM 0.0 MB",
+        ]
+    elif "bench_8k" in schema or bool(rz):
         rows = [
             f"8K Resolution       : {w_img} x {h_img} ({round((w_img * h_img) / 1_000_000.0, 2)} MP)",
             f"Dyadic Quadtree     : {sal.get('tiles_refined', '-')} / {sal.get('tiles_total', '-')} tiles (Saved {sal.get('compute_saved_pct', 0)}% GPU)",
@@ -316,9 +362,9 @@ def generate_photonic_card_svg(doc: dict[str, Any]) -> str:
         '  <rect x="634" y="100" width="542" height="378" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.2"/>',
         '  <text x="652" y="128" fill="#e2e8f0" font-size="13.5" font-weight="700">B. Photonic Apex Mathematical Telemetry</text>',
         '  <rect x="652" y="146" width="506" height="72" rx="8" fill="#042f2e" fill-opacity="0.45" stroke="#00f5c4" stroke-opacity="0.35"/>',
-        '  <text x="666" y="169" fill="#5eead4" font-size="11.8" font-weight="800">Zero-PyTorch | Zero-Pickle | Burt-Adelson Bandpass + SPA-v3</text>',
-        '  <text x="666" y="191" fill="#e2e8f0" font-size="10.4">Low-frequency illumination locked to global canvas; high-frequency</text>',
-        '  <text x="666" y="208" fill="#94a3b8" font-size="10.4">micro-texture injected only inside focal tiles with H1_seam -&gt; 0.</text>',
+        f'  <text x="666" y="169" fill="#5eead4" font-size="11.5" font-weight="800">{"Zero-PyTorch | Variational Energy Control + DEC Hodge-Helmholtz" if is_v3_ec else "Zero-PyTorch | Zero-Pickle | Burt-Adelson Bandpass + SPA-v3"}</text>',
+        f'  <text x="666" y="191" fill="#e2e8f0" font-size="10.4">{"Submodular O(1) SAT floating hotspots + Screened-Poisson DST-I projection" if is_v3_ec else "Low-frequency illumination locked to global canvas; high-frequency"}</text>',
+        f'  <text x="666" y="208" fill="#94a3b8" font-size="10.4">{"annihilates 2-form seam curl (d^2 = 0) while keeping smooth bokeh silent." if is_v3_ec else "micro-texture injected only inside focal tiles with H1_seam -&gt; 0."}</text>',
     ])
     for i, line in enumerate(rows):
         yy = 250 + i * 36

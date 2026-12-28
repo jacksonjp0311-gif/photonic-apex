@@ -127,7 +127,8 @@ def test_cli_bench_8k_receipt_and_60_tile_quadtree_svg_card(capsys) -> None:
         assert float(data["raw_hann_baseline"]["drift_reduction_x"]) > 10.0
         assert data["riesz_8k_extrapolation"]["phase_locked_verified"] is True
         ET.parse(out_svg)
-        assert "Dyadic 8K Quadtree Map" in out_svg.read_text(encoding="utf-8")
+        svg_txt = out_svg.read_text(encoding="utf-8")
+        assert ("Submodular SAT Grid-Free Foveation Map" in svg_txt) or ("Dyadic 8K Quadtree Map" in svg_txt)
 
 
 def test_run_photonic_apex_8k_live_wire_contract_with_mock_sd_server() -> None:

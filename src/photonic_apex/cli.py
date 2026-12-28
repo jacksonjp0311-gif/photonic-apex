@@ -207,6 +207,8 @@ def cmd_render(args: argparse.Namespace) -> int:
     preset = str(args.preset or "1k").strip().lower()
     if preset in ("flash-8k", "flash_8k"):
         route_profile = "flash_8k"
+    elif preset in ("atlas-8k", "atlas_8k"):
+        route_profile = "atlas_8k"
     elif preset in ("turbo-8k", "turbo_8k", "fast8k"):
         route_profile = "turbo_8k"
     elif preset in ("8k", "apex8k", "ultra8k"):
@@ -225,10 +227,11 @@ def cmd_render(args: argparse.Namespace) -> int:
         "aspect": args.aspect,
         "style": args.style,
         "route_profile": route_profile,
-        "apex_4k": route_profile in ("apex_4k", "apex_8k", "turbo_8k", "flash_8k"),
-        "apex_8k": route_profile in ("apex_8k", "turbo_8k", "flash_8k"),
+        "apex_4k": route_profile in ("apex_4k", "apex_8k", "turbo_8k", "flash_8k", "atlas_8k"),
+        "apex_8k": route_profile in ("apex_8k", "turbo_8k", "flash_8k", "atlas_8k"),
         "turbo_8k": route_profile == "turbo_8k",
         "flash_8k": route_profile == "flash_8k",
+        "atlas_8k": route_profile == "atlas_8k",
         "optics_preset": args.optics,
         "live_preview": False,
         "use_director": False,
@@ -267,10 +270,21 @@ def cmd_render(args: argparse.Namespace) -> int:
         out_img.parent.mkdir(parents=True, exist_ok=True)
         out_img.write_bytes(media_path.read_bytes())
 
-    rgb = load_rgb_f32(out_img) if out_img.is_file() else None
-    critic = analyze_visual_rgb(rgb) if rgb is not None else (asset.get("visual_critic") or {})
+    # Zero-redecode reuse: if pipeline already computed critic & SHA in RAM, avoid re-decoding 58 MB 8K PNG!
+    existing_critic = asset.get("visual_critic") if isinstance(asset.get("visual_critic"), dict) else None
+    if existing_critic and int(asset.get("width") or 0) > 0 and str(asset.get("sha256") or ""):
+        critic = existing_critic
+        out_w = int(asset["width"])
+        out_h = int(asset["height"])
+        out_sha = str(asset["sha256"])
+    else:
+        rgb = load_rgb_f32(out_img) if out_img.is_file() else None
+        critic = analyze_visual_rgb(rgb) if rgb is not None else (existing_critic or {})
+        out_w = int(rgb.shape[1]) if rgb is not None else int(asset.get("width") or 0)
+        out_h = int(rgb.shape[0]) if rgb is not None else int(asset.get("height") or 0)
+        out_sha = sha256_file(out_img) if out_img.is_file() else str(asset.get("sha256") or "")
     doc: dict[str, Any] = {
-        "schema_version": "photonic_apex.render.v1",
+        "schema_version": "photonic_apex.render.v3",
         "prompt": args.prompt,
         "preset": preset,
         "route_profile": route_profile,
@@ -278,18 +292,19 @@ def cmd_render(args: argparse.Namespace) -> int:
         "seed": asset.get("seed", args.seed),
         "optics_preset": args.optics,
         "output_image": str(out_img),
-        "width": int(rgb.shape[1]) if rgb is not None else int(asset.get("width") or 0),
-        "height": int(rgb.shape[0]) if rgb is not None else int(asset.get("height") or 0),
+        "width": out_w,
+        "height": out_h,
         "elapsed_s": round(time.perf_counter() - t0, 2),
         "canvasdrift": cd_ev or asset.get("canvasdrift") or {},
         "apex_8k": asset.get("apex_8k") or {},
         "critic": {
             "quality_score": critic.get("quality_score"),
             "sharpness_score": critic.get("sharpness", critic.get("sharpness_score")),
+            "focal_sharpness": critic.get("focal_sharpness"),
             "sheaf_h1_vis": critic.get("sheaf_h1_vis"),
             "smell_verdict": critic.get("smell_verdict"),
         },
-        "output_sha256": sha256_file(out_img) if out_img.is_file() else str(asset.get("sha256") or ""),
+        "output_sha256": out_sha,
     }
     _emit_outputs(doc, args, seal=True)
     return 0
@@ -425,7 +440,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_output_flags(sp_b4k)
     sp_b4k.set_defaults(func=cmd_bench_4k)
 
-    sp_b8k = sub.add_parser("bench-8k", help="Run 0-MB-VRAM 8K Dyadic Quadtree + Phase-Locked Riesz + Octave-2 Bandpass benchmark")
+    sp_b8k = sub.add_parser("bench-8k", help="Run 0-MB-VRAM v3.0 Energy Control 8K benchmark (Submodular SAT + Hodge-Helmholtz + Sparse-Y Monogenic)")
     sp_b8k.add_argument("image", help="Input image path to benchmark at 8K (33.2 MP)")
     sp_b8k.add_argument("--width", type=int, default=7680, help="Target 8K canvas width (default 7680)")
     sp_b8k.add_argument("--height", type=int, default=4320, help="Target 8K canvas height (default 4320)")
@@ -436,10 +451,10 @@ def build_parser() -> argparse.ArgumentParser:
     _add_output_flags(sp_b8k)
     sp_b8k.set_defaults(func=cmd_bench_8k)
 
-    sp_ren = sub.add_parser("render", help="Render a 1K, 2K, Sparse 4K, or Dyadic 8K Photonic Apex image via native sd-server")
+    sp_ren = sub.add_parser("render", help="Render a 1K, 2K, Sparse 4K, or Variational Energy Control 8K image via native sd-server")
     sp_ren.add_argument("prompt", help="Text prompt to render")
     sp_ren.add_argument("--negative", default="", help="Optional negative prompt")
-    sp_ren.add_argument("--preset", default="1k", choices=["1k", "2k", "4k", "8k", "turbo-8k", "flash-8k"], help="Resolution / refinement tier")
+    sp_ren.add_argument("--preset", default="1k", choices=["1k", "2k", "4k", "8k", "atlas-8k", "turbo-8k", "flash-8k"], help="Resolution / refinement tier")
     sp_ren.add_argument("--aspect", default="16:9", choices=sorted(ASPECT_PRESETS.keys()), help="Aspect ratio preset")
     sp_ren.add_argument("--style", default="auto", choices=sorted(STYLE_PRESETS.keys()), help="Optional cinematography style")
     sp_ren.add_argument("--optics", default="cinema_35mm", choices=sorted(OPTICS_PRESETS.keys()), help="Optical lens preset")

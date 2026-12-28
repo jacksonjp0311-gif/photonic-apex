@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "photonic-apex"
-version = "2.0.0"
-description = "Zero-PyTorch, zero-pickle local 1K/2K/4K/8K diffusion, dyadic quadtree sparse tiling, phase-locked Riesz extrapolation, Burt-Adelson bandpass zero-seam fusion, and structure-tensor optical engine for humans and AI agents."
+version = "3.0.0"
+description = "Zero-PyTorch, zero-pickle Variational Visual Energy Control 8K/4K/2K/1K diffusion engine with Submodular SAT grid-free foveation, exact DEC Hodge-Helmholtz curl-free fusion, and Luminance-Only Sparse-Y Monogenic 8K lift."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -14,14 +14,14 @@ authors = [
 ]
 keywords = [
   "diffusion",
-  "4k-upscaling",
   "8k-upscaling",
+  "4k-upscaling",
+  "hodge-helmholtz",
+  "screened-poisson",
+  "submodular-foveation",
+  "discrete-exterior-calculus",
   "stable-diffusion-cpp",
   "vulkan",
-  "sparse-tiling",
-  "laplacian-pyramid",
-  "structure-tensor",
-  "image-generation",
   "zero-pytorch",
   "zero-pickle",
   "ai-agents",
@@ -44,8 +44,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+fast = [
+  "scipy>=1.11.0",
+]
 dev = [
   "pytest>=8.0",
+  "scipy>=1.11.0",
 ]
 
 [project.urls]

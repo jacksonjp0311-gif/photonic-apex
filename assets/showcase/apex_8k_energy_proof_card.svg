@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Segoe UI,Inter,system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bgHdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="55%" stop-color="#0d172c"/>
+      <stop offset="100%" stop-color="#132242"/>
+    </linearGradient>
+    <linearGradient id="cyanViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f5c4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" rx="14" fill="#060a14" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="82" rx="14" fill="url(#bgHdr)"/>
+  <rect x="0" y="68" width="1200" height="14" fill="url(#bgHdr)"/>
+  <line x1="0" y1="82" x2="1200" y2="82" stroke="url(#cyanViolet)" stroke-width="1.5"/>
+  <rect x="24" y="16" width="142" height="22" rx="6" fill="#042f2e" stroke="#00f5c4" stroke-width="1"/>
+  <text x="95" y="31" text-anchor="middle" fill="#5eead4" font-size="10.8" font-weight="800" letter-spacing="0.08em">PHOTONIC APEX</text>
+  <text x="180" y="33" fill="#f8fafc" font-size="16" font-weight="800">Energy Control 8K v3.0 (7680x4320, 33.2 MP)</text>
+  <text x="24" y="62" fill="#94a3b8" font-size="11" font-family="Consolas,monospace">Schema: photonic_apex.bench_8k.v3 | Resolution: 7680x4320 | Python VRAM: 0.0 MB | SHA 30969c49c968fc82</text>
+  <rect x="920" y="20" width="256" height="36" rx="8" fill="#065f46" stroke="#6ee7b7" stroke-opacity="0.35"/>
+  <text x="1048" y="42" text-anchor="middle" fill="#6ee7b7" font-size="11.5" font-weight="800">8K GPU SAVED: 90.0%</text>
+  <rect x="24" y="100" width="590" height="378" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="42" y="128" fill="#e2e8f0" font-size="13.5" font-weight="700">A. Submodular SAT Grid-Free Foveation Map (8K)</text>
+  <text x="42" y="148" fill="#94a3b8" font-size="10.5" font-family="Consolas,monospace">Locked 6 floating hotspots | Mass 69.18% (1.163x vs grid) | Saved 90.0% GPU</text>
+  <rect x="79.8" y="168.0" width="476.4" height="268.0" rx="4" fill="#020617" stroke="#334155" stroke-width="1.2"/>
+  <line x1="127.4" y1="168.0" x2="127.4" y2="436.0" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="175.1" y1="168.0" x2="175.1" y2="436.0" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="222.7" y1="168.0" x2="222.7" y2="436.0" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="270.4" y1="168.0" x2="270.4" y2="436.0" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="318.0" y1="168.0" x2="318.0" y2="436.0" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="365.6" y1="168.0" x2="365.6" y2="436.0" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="413.3" y1="168.0" x2="413.3" y2="436.0" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="460.9" y1="168.0" x2="460.9" y2="436.0" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="508.6" y1="168.0" x2="508.6" y2="436.0" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="79.8" y1="212.7" x2="556.2" y2="212.7" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="79.8" y1="257.3" x2="556.2" y2="257.3" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="79.8" y1="302.0" x2="556.2" y2="302.0" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="79.8" y1="346.7" x2="556.2" y2="346.7" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <line x1="79.8" y1="391.3" x2="556.2" y2="391.3" stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3,3"/>
+  <rect x="430.7" y="248.9" width="60.5" height="60.5" rx="3" fill="#0891b2" fill-opacity="0.87" stroke="#00f5c4" stroke-width="1.8"/>
+  <text x="460.9" y="282.2" text-anchor="middle" fill="#ecfeff" font-size="9.0" font-weight="700" font-family="Consolas,monospace">W1*</text>
+  <rect x="385.0" y="211.2" width="60.5" height="60.5" rx="3" fill="#0891b2" fill-opacity="0.64" stroke="#00f5c4" stroke-width="1.8"/>
+  <text x="415.3" y="244.5" text-anchor="middle" fill="#ecfeff" font-size="9.0" font-weight="700" font-family="Consolas,monospace">W2*</text>
+  <rect x="287.7" y="175.5" width="60.5" height="60.5" rx="3" fill="#0891b2" fill-opacity="0.59" stroke="#00f5c4" stroke-width="1.8"/>
+  <text x="318.0" y="208.7" text-anchor="middle" fill="#ecfeff" font-size="9.0" font-weight="700" font-family="Consolas,monospace">W3*</text>
+  <rect x="323.5" y="302.5" width="60.5" height="60.5" rx="3" fill="#0891b2" fill-opacity="0.55" stroke="#00f5c4" stroke-width="1.8"/>
+  <text x="353.7" y="335.8" text-anchor="middle" fill="#ecfeff" font-size="9.0" font-weight="700" font-family="Consolas,monospace">W4*</text>
+  <rect x="458.5" y="258.8" width="60.5" height="60.5" rx="3" fill="#0891b2" fill-opacity="0.55" stroke="#00f5c4" stroke-width="1.8"/>
+  <text x="488.7" y="292.1" text-anchor="middle" fill="#ecfeff" font-size="9.0" font-weight="700" font-family="Consolas,monospace">W5*</text>
+  <rect x="387.0" y="312.4" width="60.5" height="60.5" rx="3" fill="#0891b2" fill-opacity="0.52" stroke="#00f5c4" stroke-width="1.8"/>
+  <text x="417.3" y="345.7" text-anchor="middle" fill="#ecfeff" font-size="9.0" font-weight="700" font-family="Consolas,monospace">W6*</text>
+  <text x="48" y="458" fill="#5eead4" font-size="9.6" font-family="Consolas,monospace">* Floating Submodular SAT hotspot (Hodge-Helmholtz curl-free); faint lattice = legacy 60-tile grid</text>
+  <rect x="634" y="100" width="542" height="378" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="652" y="128" fill="#e2e8f0" font-size="13.5" font-weight="700">B. Photonic Apex Mathematical Telemetry</text>
+  <rect x="652" y="146" width="506" height="72" rx="8" fill="#042f2e" fill-opacity="0.45" stroke="#00f5c4" stroke-opacity="0.35"/>
+  <text x="666" y="169" fill="#5eead4" font-size="11.5" font-weight="800">Zero-PyTorch | Variational Energy Control + DEC Hodge-Helmholtz</text>
+  <text x="666" y="191" fill="#e2e8f0" font-size="10.4">Submodular O(1) SAT floating hotspots + Screened-Poisson DST-I projection</text>
+  <text x="666" y="208" fill="#94a3b8" font-size="10.4">annihilates 2-form seam curl (d^2 = 0) while keeping smooth bokeh silent.</text>
+  <rect x="652" y="234" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="251" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">8K Resolution       : 7680 x 4320 (33.18 MP)</text>
+  <rect x="652" y="270" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="287" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">Submodular O(1) SAT : 69.18% mass (1.163x vs grid, 95.45 ms)</text>
+  <rect x="652" y="306" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="323" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">Hodge 2-Form Curl   : 1.945e-05 -&gt; 8.225e-11 (99.9996% gone)</text>
+  <rect x="652" y="342" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="359" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">Integrable Energy   : 95.43% retained | Drift 222.4x lower</text>
+  <rect x="652" y="378" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="395" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">Sparse-Y Monogenic  : 2333.7 ms (37.1% skip) | shift=0.0px</text>
+  <rect x="652" y="414" width="506" height="26" rx="5" fill="#1e293b" fill-opacity="0.55"/>
+  <text x="662" y="431" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">Sheaf H1 / VRAM     : H1=0.0019 (Seamless=True) | VRAM 0.0 MB</text>
+  <text x="24" y="502" fill="#64748b" font-size="10.5" font-family="Consolas,monospace">photonic-apex v3.0.0 | Pure NumPy + Pillow + sd.cpp | 0.0 MB Python GPU VRAM</text>
+  <text x="1176" y="502" text-anchor="end" fill="#64748b" font-size="10.5" font-family="Consolas,monospace">SHA-256 Seal: 30969c49c968fc82</text>
+</svg>

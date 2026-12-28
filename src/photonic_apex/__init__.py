@@ -1,8 +1,8 @@
-"""photonic-apex: Zero-PyTorch, zero-pickle local 1K/2K/4K/8K diffusion, sparse tiling, and optics engine."""
+"""photonic-apex: Zero-PyTorch, zero-pickle Variational Visual Energy Control 8K/4K/2K/1K engine."""
 
 from __future__ import annotations
 
-__version__ = "2.0.0"
+__version__ = "3.0.0"
 
 from photonic_apex.apex_8k import (
     benchmark_sparse_8k_math,
@@ -10,6 +10,17 @@ from photonic_apex.apex_8k import (
     compute_dyadic_8k_quadtree,
     phase_locked_riesz_extrapolate_8k_rgb,
     run_photonic_apex_8k,
+)
+from photonic_apex.energy_control import (
+    benchmark_energy_control_8k,
+    blend_hodge_helmholtz_streaming_8k,
+    compute_info_energy_density,
+    compute_submodular_sat_foveation,
+    measure_spectral_energy_law,
+    monogenic_sparse_y_lift_8k,
+    pack_foveal_quad_atlas,
+    solve_hodge_helmholtz_tile,
+    unpack_foveal_quad_atlas,
 )
 from photonic_apex.canvasdrift import (
     benchmark_sparse_4k_math,
@@ -72,14 +83,18 @@ __all__ = [
     "anisotropic_structure_tensor_spa_v3",
     "apply_optics_image",
     "apply_optics_rgb",
+    "benchmark_energy_control_8k",
     "benchmark_sparse_4k_math",
     "benchmark_sparse_8k_math",
+    "blend_hodge_helmholtz_streaming_8k",
     "blend_octave2_bandpass_streaming_8k",
     "blend_tiles_hann",
     "blend_tiles_laplacian_bandpass",
     "boltzmann_resample_particles",
     "canonical_sha256",
     "compute_dyadic_8k_quadtree",
+    "compute_info_energy_density",
+    "compute_submodular_sat_foveation",
     "compute_tile_salience_scores",
     "compute_trajectory_curvature",
     "default_data_root",
@@ -91,6 +106,9 @@ __all__ = [
     "load_rgb_f32",
     "make_hann_feather_mask",
     "make_tile_grid",
+    "measure_spectral_energy_law",
+    "monogenic_sparse_y_lift_8k",
+    "pack_foveal_quad_atlas",
     "phase_locked_detail_transfer_rgb",
     "phase_locked_riesz_extrapolate_8k_rgb",
     "run_canvasdrift_tiling",
@@ -99,7 +117,9 @@ __all__ = [
     "save_rgb_f32",
     "seal_receipt",
     "sha256_file",
+    "solve_hodge_helmholtz_tile",
     "spectral_prior_align_rgb",
+    "unpack_foveal_quad_atlas",
     "validate_safe_weight_path",
     "verify_receipt_dict",
     "verify_receipt_file",

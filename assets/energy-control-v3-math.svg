@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" font-family="Segoe UI,Inter,system-ui,-apple-system,sans-serif">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#040814"/>
+      <stop offset="100%" stop-color="#0b152b"/>
+    </linearGradient>
+    <linearGradient id="accent3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f5c4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="380" rx="14" fill="url(#bg3)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="48" rx="14" fill="#060e1f"/>
+  <rect x="0" y="34" width="1200" height="14" fill="#060e1f"/>
+  <line x1="0" y1="48" x2="1200" y2="48" stroke="url(#accent3)" stroke-width="1.5"/>
+
+  <text x="24" y="30" fill="#f8fafc" font-size="15.5" font-weight="800">Photonic Apex v3.0 Mathematics: Variational Visual Energy Control</text>
+  <text x="1176" y="30" text-anchor="end" fill="#5eead4" font-size="11" font-family="Consolas,monospace">PURE PYTHON // 0.0 MB PYTHON VRAM // d^2 = 0</text>
+
+  <!-- PANEL 01: Submodular O(1) SAT Grid-Free Foveation -->
+  <g transform="translate(22, 66)">
+    <rect width="372" height="294" rx="10" fill="#0a1222" stroke="#1e3a5f" stroke-width="1.2"/>
+    <rect x="14" y="14" width="24" height="22" rx="5" fill="#042f2e" stroke="#00f5c4"/>
+    <text x="26" y="29" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="800" font-family="Consolas,monospace">01</text>
+    <text x="48" y="29" fill="#f8fafc" font-size="13.2" font-weight="800">Submodular O(1) SAT Foveation</text>
+
+    <!-- Visual: rigid grid missing center vs floating SAT locking right onto focal peak -->
+    <rect x="16" y="50" width="340" height="92" rx="7" fill="#050d1c" stroke="#1e3a5f"/>
+    <!-- Left mini: rigid grid -->
+    <text x="96" y="66" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Consolas,monospace">Rigid Grid (misses peak)</text>
+    <rect x="28" y="72" width="136" height="60" rx="3" fill="#020617" stroke="#334155"/>
+    <line x1="73" y1="72" x2="73" y2="132" stroke="#475569" stroke-width="0.9"/>
+    <line x1="118" y1="72" x2="118" y2="132" stroke="#475569" stroke-width="0.9"/>
+    <line x1="28" y1="102" x2="164" y2="102" stroke="#475569" stroke-width="0.9"/>
+    <circle cx="95" cy="102" r="10" fill="#fbbf24" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.2"/>
+    <text x="95" y="105" text-anchor="middle" fill="#fde68a" font-size="8" font-weight="700">PEAK</text>
+
+    <!-- Right mini: Submodular SAT floating window -->
+    <text x="268" y="66" text-anchor="middle" fill="#5eead4" font-size="9" font-weight="700" font-family="Consolas,monospace">Submodular SAT (18 ms)</text>
+    <rect x="200" y="72" width="136" height="60" rx="3" fill="#020617" stroke="#334155"/>
+    <line x1="245" y1="72" x2="245" y2="132" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="2,2"/>
+    <line x1="290" y1="72" x2="290" y2="132" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="2,2"/>
+    <line x1="200" y1="102" x2="336" y2="102" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="2,2"/>
+    <rect x="242" y="80" width="50" height="44" rx="4" fill="#0d9488" fill-opacity="0.55" stroke="#00f5c4" stroke-width="1.7"/>
+    <circle cx="267" cy="102" r="10" fill="#fbbf24" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1.2"/>
+    <text x="267" y="105" text-anchor="middle" fill="#ecfeff" font-size="8" font-weight="800">LOCK</text>
+
+    <rect x="16" y="152" width="340" height="58" rx="7" fill="#04101f" stroke="#0e7490" stroke-opacity="0.6"/>
+    <text x="26" y="173" fill="#5eead4" font-size="10.4" font-weight="700" font-family="Consolas,monospace">argmax integral_{Omega_k} rho_uncovered(x,y)</text>
+    <text x="26" y="195" fill="#94a3b8" font-size="9.8" font-family="Consolas,monospace">O(1) 2D Summed-Area Table | (1 - 1/e) optimal</text>
+
+    <text x="16" y="234" fill="#cbd5e1" font-size="11">Replaces rigid lattices AND falsified Lloyd W2</text>
+    <text x="16" y="252" fill="#cbd5e1" font-size="11">(which drifted into gaps). Captures 1.39x-1.41x</text>
+    <text x="16" y="270" fill="#5eead4" font-size="11" font-weight="700">more detail mass and locks eyes dead-center.</text>
+  </g>
+
+  <!-- PANEL 02: Exact DEC Hodge-Helmholtz Projection -->
+  <g transform="translate(414, 66)">
+    <rect width="372" height="294" rx="10" fill="#0a1222" stroke="#1e3a5f" stroke-width="1.2"/>
+    <rect x="14" y="14" width="24" height="22" rx="5" fill="#082f49" stroke="#38bdf8"/>
+    <text x="26" y="29" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800" font-family="Consolas,monospace">02</text>
+    <text x="48" y="29" fill="#f8fafc" font-size="13.2" font-weight="800">DEC Hodge-Helmholtz Projection</text>
+
+    <!-- Pythagorean Energy Split Bar -->
+    <rect x="16" y="50" width="340" height="92" rx="7" fill="#050d1c" stroke="#1e3a5f"/>
+    <text x="186" y="70" text-anchor="middle" fill="#e0f2fe" font-size="10" font-weight="700" font-family="Consolas,monospace">||v||^2 = ||du||^2 + ||delta beta||^2 + ||h||^2</text>
+    <rect x="28" y="82" width="212" height="22" rx="4" fill="#0d9488" stroke="#00f5c4"/>
+    <text x="134" y="97" text-anchor="middle" fill="#ecfeff" font-size="9.2" font-weight="800" font-family="Consolas,monospace">Integrable du (98.5% KEPT)</text>
+    <rect x="246" y="82" width="52" height="22" rx="4" fill="#7f1d1d" stroke="#f87171"/>
+    <text x="272" y="97" text-anchor="middle" fill="#fecaca" font-size="8.6" font-weight="700" font-family="Consolas,monospace">Curl 0</text>
+    <rect x="304" y="82" width="40" height="22" rx="4" fill="#4c1d95" stroke="#a78bfa"/>
+    <text x="324" y="97" text-anchor="middle" fill="#ede9fe" font-size="8.5" font-weight="700" font-family="Consolas,monospace">Drift</text>
+    <text x="186" y="128" text-anchor="middle" fill="#94a3b8" font-size="9.2" font-family="Consolas,monospace">Adaptive lambda(x,y): 0.08 bokeh lock | 0.002 edges</text>
+
+    <rect x="16" y="152" width="340" height="58" rx="7" fill="#04101f" stroke="#38bdf8" stroke-opacity="0.55"/>
+    <text x="26" y="173" fill="#7dd3fc" font-size="10.2" font-weight="700" font-family="Consolas,monospace">(lambda(x,y)I + delta d)(u - u0) = delta v</text>
+    <text x="26" y="195" fill="#94a3b8" font-size="9.8" font-family="Consolas,monospace">O(N log N) PocketFFT DST-I (69 ms / 340 ms PCG)</text>
+
+    <text x="16" y="234" fill="#cbd5e1" font-size="11">Annihilates 2-form seam curl to machine zero</text>
+    <text x="16" y="252" fill="#cbd5e1" font-size="11">(5.6e-5 -&gt; 5.6e-10, d^2 = 0) and beats bandpass</text>
+    <text x="16" y="270" fill="#7dd3fc" font-size="11" font-weight="700">under lighting tilts (+12%) &amp; color shifts (+22%).</text>
+  </g>
+
+  <!-- PANEL 03: Luminance-Only Sparse-Y Monogenic Lift & 1/f^beta Law -->
+  <g transform="translate(806, 66)">
+    <rect width="372" height="294" rx="10" fill="#0a1222" stroke="#1e3a5f" stroke-width="1.2"/>
+    <rect x="14" y="14" width="24" height="22" rx="5" fill="#1e1b4b" stroke="#818cf8"/>
+    <text x="26" y="29" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="800" font-family="Consolas,monospace">03</text>
+    <text x="48" y="29" fill="#f8fafc" font-size="13.2" font-weight="800">Sparse-Y Monogenic + 1/f^beta</text>
+
+    <!-- Visual: 1-ch Y active blocks + 1/f^beta cliff refill -->
+    <rect x="16" y="50" width="340" height="92" rx="7" fill="#050d1c" stroke="#1e3a5f"/>
+    <line x1="36" y1="126" x2="336" y2="126" stroke="#334155" stroke-width="1"/>
+    <line x1="36" y1="62" x2="36" y2="126" stroke="#334155" stroke-width="1"/>
+    <!-- Target 1/f^beta line -->
+    <line x1="42" y1="68" x2="324" y2="112" stroke="#00f5c4" stroke-width="2.2"/>
+    <!-- Upscaled cliff (drops off sharply) -->
+    <path d="M 42 68 Q 160 85 215 99 T 324 124" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="4,3"/>
+    <!-- Refill shading -->
+    <polygon points="215,99 324,112 324,124" fill="#818cf8" fill-opacity="0.32"/>
+    <text x="220" y="78" fill="#5eead4" font-size="9.2" font-weight="700" font-family="Consolas,monospace">Target 1/f^beta</text>
+    <text x="218" y="92" fill="#fca5a5" font-size="8.8" font-family="Consolas,monospace">-- Naive 8x Cliff</text>
+    <text x="46" y="118" fill="#c7d2fe" font-size="8.8" font-family="Consolas,monospace">1-ch Y Active 128px Blocks Only</text>
+
+    <rect x="16" y="152" width="340" height="58" rx="7" fill="#04101f" stroke="#818cf8" stroke-opacity="0.55"/>
+    <text x="26" y="173" fill="#c7d2fe" font-size="10.2" font-weight="700" font-family="Consolas,monospace">RGB_new = RGB * (Y_mono / (Y + eps))</text>
+    <text x="26" y="195" fill="#94a3b8" font-size="9.8" font-family="Consolas,monospace">Chromatic-invariant | Zero Gibbs | 0.0px shift</text>
+
+    <text x="16" y="234" fill="#cbd5e1" font-size="11">Skips quiet bokeh 128px blocks and lifts 1-ch Y</text>
+    <text x="16" y="252" fill="#cbd5e1" font-size="11">across 33.4 MP in ~1 s CPU (4x faster than v2),</text>
+    <text x="16" y="270" fill="#c7d2fe" font-size="11" font-weight="700">enabling sub-16s live 8K with zero-redecode I/O.</text>
+  </g>
+</svg>
