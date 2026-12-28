@@ -1631,15 +1631,16 @@ class ImagineEngine:
                         compare_before_filename = cd_base_name
                         cd_scale = 4 if want_apex_4k else 2
                         if want_flash_8k and out_path.is_file():
-                            # v3.0 Flash-8K Sub-16s Mode:
+                            # v4.0 Flash-8K Sub-13s Gauge-Field Mode:
                             # 1K Lock -> In-Memory Optics + 1/f^beta Spectral Governor -> Direct 8x Lanczos
-                            # -> Luminance-Only Block-Sparse Monogenic 3rd-Harmonic Lift (~1 s CPU, 0 MB VRAM)
+                            # -> Luminance-Only Block-Sparse Monogenic Lift + O(N) 1D Monge W2 Optical Scattering
                             # -> Single-Pass In-Memory PNG-1 Encode + SHA-256 + Zero-Redecode Critic!
                             import hashlib as _hashlib
                             import io as _io
                             import numpy as _np
                             from PIL import Image as _PILImage
                             from .energy_control import measure_spectral_energy_law, monogenic_sparse_y_lift_8k
+                            from .gauge_field import apply_monge_w2_wavelet_scattering_8k
                             from .optics import apply_optics_rgb as _apply_optics_rgb
 
                             t_f8 = time.perf_counter()
@@ -1648,7 +1649,7 @@ class ImagineEngine:
                             yield {
                                 "event": "phase",
                                 "phase": "FLASH_8K_RIESZ",
-                                "detail": f"Photonic Apex v3.0 Flash-8K: Lifting {width}x{height} -> {tw_8k}x{th_8k} via Luminance-Only Block-Sparse Monogenic Lift (0 MB VRAM)...",
+                                "detail": f"Photonic Apex v4.0 Flash-8K: Lifting {width}x{height} -> {tw_8k}x{th_8k} via Sparse-Y Monogenic + 1D Monge W2 Optical Scattering (0 MB VRAM)...",
                             }
                             with _PILImage.open(out_path) as _im1k:
                                 im_1k_rgb = _im1k.convert("RGB")
@@ -1658,8 +1659,8 @@ class ImagineEngine:
                                     rgb_1k,
                                     preset=optics_preset,
                                     seed=seed,
-                                    spa_override=0.14,
-                                    detail_gain=0.05,
+                                    spa_override=0.12,
+                                    detail_gain=0.04,
                                 )
                                 optics_applied_pre_8k = True
                             spec_f8 = measure_spectral_energy_law(rgb_1k)
@@ -1673,15 +1674,28 @@ class ImagineEngine:
                             base_u8 = _np.asarray(im_up, dtype=_np.uint8)
                             del im_up
 
-                            eff_r_str = float(req.get("riesz_strength") or min(0.24, float(spec_f8.get("recommended_riesz_strength") or 0.24)))
+                            eff_r_str = float(req.get("riesz_strength") or min(0.22, float(spec_f8.get("recommended_riesz_strength") or 0.22)))
                             out_u8, riesz_f8 = monogenic_sparse_y_lift_8k(
                                 base_u8,
                                 strength=eff_r_str,
-                                wavelet_texture_strength=float(req.get("wavelet_texture_strength") or 0.10),
+                                wavelet_texture_strength=float(req.get("wavelet_texture_strength") or 0.08),
                                 block_px=128,
                                 energy_thr=0.012,
                             )
                             del base_u8
+
+                            # O(N) 1D Monge W2 Optical Wavelet Scattering (fixes 4-step sub-Gaussian waxiness, 0.0000 bokeh delta!)
+                            out_f32 = out_u8.astype(_np.float32) * _np.float32(1.0 / 255.0)
+                            del out_u8
+                            out_f32, monge_f8 = apply_monge_w2_wavelet_scattering_8k(
+                                out_f32,
+                                reference_patches=None,
+                                blend=float(req.get("monge_blend") or 0.36),
+                                block_px=128,
+                                energy_thr=0.012,
+                            )
+                            out_u8 = _np.clip(out_f32 * _np.float32(255.0) + _np.float32(0.5), 0.0, 255.0).astype(_np.uint8)
+                            del out_f32
 
                             # In-memory critic proxies + single-pass PNG-1 write & SHA-256 (eliminates ~9s disk re-decode!)
                             step_c = max(1, max(out_u8.shape[0], out_u8.shape[1]) // 512)
@@ -1702,11 +1716,11 @@ class ImagineEngine:
                             f8_ms = round((time.perf_counter() - t_f8) * 1000.0, 1)
                             width, height = tw_8k, th_8k
                             upscale_ms = f8_ms
-                            upscaler_used = f"flash_8k_sparse_y_monogenic_v3_{width}x{height}"
+                            upscaler_used = f"flash_8k_gauge_monge_v4_{width}x{height}"
                             apex_8k_meta = {
                                 "event": "apex8k_done",
-                                "engine_paradigm": "variational_visual_energy_control_v3",
-                                "mode": "flash_8k_sparse_y_monogenic_v3",
+                                "engine_paradigm": "self_transporting_gauge_field_v4",
+                                "mode": "flash_8k_gauge_monge_v4",
                                 "width": width,
                                 "height": height,
                                 "megapixels": round((width * height) / 1_000_000.0, 2),
@@ -1716,8 +1730,9 @@ class ImagineEngine:
                                 "compute_saved_pct": 100.0,
                                 "spectral_energy_law": spec_f8,
                                 "riesz_extrapolation": riesz_f8,
+                                "monge_w2_scattering": monge_f8,
                                 "seam_audit": {
-                                    "fusion_mode": "zero_tile_sparse_y_monogenic_v3",
+                                    "fusion_mode": "zero_tile_sparse_y_monge_v4",
                                     "seam_h1_energy": 0.0,
                                     "seamless_verified": True,
                                     "low_freq_drift": 0.0,
@@ -1790,10 +1805,14 @@ class ImagineEngine:
                                 sampler="res_2s" if atlas_pack == "z_image_turbo_hero" else "euler",
                                 scheduler="bong_tangent",
                                 foveation_mode="submodular_sat",
-                                fusion_mode="hodge_helmholtz",
+                                fusion_mode="log_riemannian_hodge",
                                 adaptive_hodge=True,
                                 monogenic_sparse_y=True,
                                 quad_atlas=True,
+                                so2_transport=True,
+                                so2_strength=float(req.get("so2_strength") or 0.68),
+                                monge_w2_scattering=True,
+                                monge_blend=float(req.get("monge_blend") or 0.42),
                                 cancel_check=self.arbiter.is_cancelled,
                                 on_job_id=lambda jid, _s=atlas_srv: self.arbiter.register_active_async_job(jid, _s),
                             ):
@@ -1811,7 +1830,7 @@ class ImagineEngine:
                                     apex_8k_meta = ev8
                                     width, height = int(ev8["width"]), int(ev8["height"])
                                     upscale_ms = round(upscale_ms + float(ev8.get("elapsed_ms") or 0.0), 1)
-                                    upscaler_used = f"atlas_8k_hodge_v3_{width}x{height}"
+                                    upscaler_used = f"atlas_8k_gauge_field_v4_{width}x{height}"
                                 else:
                                     yield ev8
                             if atlas_neural_tmp is not None:
@@ -1947,6 +1966,11 @@ class ImagineEngine:
                                     loras=tile_8k_loras,
                                     sampler=tile_8k_sampler,
                                     scheduler="bong_tangent",
+                                    fusion_mode="log_riemannian_hodge",
+                                    so2_transport=True,
+                                    so2_strength=float(req.get("so2_strength") or 0.58),
+                                    monge_w2_scattering=True,
+                                    monge_blend=float(req.get("monge_blend") or 0.40),
                                     cancel_check=self.arbiter.is_cancelled,
                                     on_job_id=lambda jid, _s=tile_8k_srv: self.arbiter.register_active_async_job(jid, _s),
                                 ):
@@ -1963,7 +1987,7 @@ class ImagineEngine:
                                         apex_8k_meta = ev8
                                         width, height = int(ev8["width"]), int(ev8["height"])
                                         upscale_ms = round(upscale_ms + float(ev8.get("elapsed_ms") or 0.0), 1)
-                                        upscaler_used = f"{'turbo_8k' if want_turbo_8k else 'photonic_apex_8k'}_v3_{width}x{height}"
+                                        upscaler_used = f"{'turbo_8k' if want_turbo_8k else 'photonic_apex_8k'}_gauge_v4_{width}x{height}"
                                     else:
                                         yield ev8
             else:

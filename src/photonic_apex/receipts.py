@@ -80,8 +80,20 @@ def format_brief(doc: dict[str, Any]) -> str:
         rw = doc.get("raw_hann_baseline") or {}
         rz = doc.get("riesz_8k_extrapolation") or {}
         sp = doc.get("spectral_energy_law") or {}
-        is_v3 = "submodular" in str(sal.get("mode", "")) or "hodge" in str(bp.get("fusion_mode", ""))
-        if is_v3:
+        lr = doc.get("log_riemannian_proof") or {}
+        so2 = doc.get("so2_sheaf_transport") or {}
+        mw2 = doc.get("monge_w2_scattering") or {}
+        is_v4 = "gauge_field" in str(doc.get("engine_paradigm", "")) or bool(lr)
+        is_v3 = is_v4 or "submodular" in str(sal.get("mode", "")) or "hodge" in str(bp.get("fusion_mode", ""))
+        if is_v4:
+            lines = [
+                f"photonic-apex bench-8k v4.0 | {doc.get('source_image')} ({doc.get('width')}x{doc.get('height')}, {doc.get('megapixels')} MP)",
+                f"submodular_sat_foveation: {sal.get('tiles_refined')}/{sal.get('tiles_total')} floating hotspots | detail_mass={sal.get('info_mass_captured_pct')}% ({sal.get('mass_gain_vs_grid_x')}x vs grid) | GPU saved: {sal.get('compute_saved_pct')}% ({sal.get('elapsed_ms')} ms)",
+                f"log_riemannian_hodge: curl={bp.get('curl_2form_before')} -> {bp.get('curl_2form_after')} ({bp.get('curl_dissipated_pct')}% gone) | wb_rmse={lr.get('wb_rmse_reduction_x')}x better | sil_bleed={lr.get('silhouette_bleed_reduction_x')}x less | drift={bp.get('low_freq_drift')} vs raw={rw.get('low_freq_drift')} ({rw.get('drift_reduction_x')}x lower)",
+                f"so2_sheaf_transport: {so2.get('blocks_transported')}/{so2.get('blocks_total')} blocks ({so2.get('matched_patch_pct')}% matched, cos={so2.get('mean_cosine_sim')}, {so2.get('elapsed_ms')} ms) | monge_w2: W1 {mw2.get('w1_reduction_x')}x closer ({mw2.get('elapsed_ms')} ms)",
+                f"sparse_y_monogenic: {rz.get('elapsed_ms')} ms ({rz.get('blocks_skipped_pct')}% bokeh skip) | phase_shift={rz.get('edge_center_phase_shift_px')} px | gibbs={rz.get('gibbs_overshoot')} | total_cpu_ms={doc.get('total_cpu_ms')} | VRAM=0.0 MB",
+            ]
+        elif is_v3:
             lines = [
                 f"photonic-apex bench-8k v3.0 | {doc.get('source_image')} ({doc.get('width')}x{doc.get('height')}, {doc.get('megapixels')} MP)",
                 f"submodular_sat_foveation: {sal.get('tiles_refined')}/{sal.get('tiles_total')} floating hotspots | detail_mass={sal.get('info_mass_captured_pct')}% ({sal.get('mass_gain_vs_grid_x')}x vs grid) | GPU saved: {sal.get('compute_saved_pct')}% ({sal.get('elapsed_ms')} ms)",
@@ -169,14 +181,22 @@ def generate_photonic_card_svg(doc: dict[str, Any]) -> str:
     rw = doc.get("raw_hann_baseline") or {}
     spa = doc.get("spa_v3_optics") or doc.get("optics") or {}
     rz = doc.get("riesz_8k_extrapolation") or (doc.get("apex_8k") or {}).get("riesz_extrapolation") or {}
+    lr = doc.get("log_riemannian_proof") or {}
+    so2 = doc.get("so2_sheaf_transport") or (doc.get("apex_8k") or {}).get("so2_sheaf_transport") or {}
+    mw2 = doc.get("monge_w2_scattering") or (doc.get("apex_8k") or {}).get("monge_w2_scattering") or {}
     cr = doc.get("critic") or doc.get("critic_after") or {}
-    is_v3_ec = "submodular" in str(sal.get("mode", "")) or "hodge" in str(bp.get("fusion_mode", ""))
+    is_v4_gf = "gauge_field" in str(doc.get("engine_paradigm", "")) or "log_radiance" in str(bp.get("fusion_mode", "")) or bool(lr)
+    is_v3_ec = is_v4_gf or "submodular" in str(sal.get("mode", "")) or "hodge" in str(bp.get("fusion_mode", ""))
 
     if "bench_8k" in schema or bool(doc.get("apex_8k")):
         title = (
-            f"Energy Control 8K v3.0 ({w_img}x{h_img}, {round((w_img * h_img) / 1_000_000.0, 1)} MP)"
-            if is_v3_ec
-            else f"Dyadic 8K Photonic Apex ({w_img}x{h_img}, {round((w_img * h_img) / 1_000_000.0, 1)} MP)"
+            f"Gauge-Field 8K v4.0 ({w_img}x{h_img}, {round((w_img * h_img) / 1_000_000.0, 1)} MP)"
+            if is_v4_gf
+            else (
+                f"Energy Control 8K v3.0 ({w_img}x{h_img}, {round((w_img * h_img) / 1_000_000.0, 1)} MP)"
+                if is_v3_ec
+                else f"Dyadic 8K Photonic Apex ({w_img}x{h_img}, {round((w_img * h_img) / 1_000_000.0, 1)} MP)"
+            )
         )
         badge = f"8K GPU SAVED: {sal.get('compute_saved_pct', 0)}%"
         badge_bg, badge_fg = ("#065f46", "#6ee7b7")
@@ -331,7 +351,16 @@ def generate_photonic_card_svg(doc: dict[str, Any]) -> str:
             svg.append(f'  <rect x="42" y="{yy + 10}" width="{bw * 1.75:.1f}" height="14" rx="4" fill="url(#cyanViolet)"/>')
 
     # Right panel: Telemetry & Verification Breakdown
-    if is_v3_ec:
+    if is_v4_gf:
+        rows = [
+            f"8K Resolution       : {w_img} x {h_img} ({round((w_img * h_img) / 1_000_000.0, 2)} MP)",
+            f"Submodular O(1) SAT : {sal.get('info_mass_captured_pct', '-')}% ({sal.get('mass_gain_vs_grid_x', '-')}x grid, {sal.get('elapsed_ms', '-')} ms)",
+            f"Log-Riemannian WB   : {lr.get('wb_rmse_reduction_x', '-')}x RMSE | Sil Bleed {lr.get('silhouette_bleed_reduction_x', '-')}x less",
+            f"2-Form Curl / Drift : {bp.get('curl_2form_after', '-')} ({bp.get('curl_dissipated_pct', '-')}%) | {rw.get('drift_reduction_x', '-')}x drift",
+            f"SO(2) Sheaf / Monge : {so2.get('matched_patch_pct', '-')}% match (cos {so2.get('mean_cosine_sim', '-')}) | W1 {mw2.get('w1_reduction_x', '-')}x",
+            f"Sheaf H1 / VRAM     : H1={bp.get('seam_h1_energy', '-')} (Seamless={bp.get('seamless_verified', '-')}) | VRAM 0.0 MB",
+        ]
+    elif is_v3_ec:
         rows = [
             f"8K Resolution       : {w_img} x {h_img} ({round((w_img * h_img) / 1_000_000.0, 2)} MP)",
             f"Submodular O(1) SAT : {sal.get('info_mass_captured_pct', '-')}% mass ({sal.get('mass_gain_vs_grid_x', '-')}x vs grid, {sal.get('elapsed_ms', '-')} ms)",
@@ -362,9 +391,9 @@ def generate_photonic_card_svg(doc: dict[str, Any]) -> str:
         '  <rect x="634" y="100" width="542" height="378" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1.2"/>',
         '  <text x="652" y="128" fill="#e2e8f0" font-size="13.5" font-weight="700">B. Photonic Apex Mathematical Telemetry</text>',
         '  <rect x="652" y="146" width="506" height="72" rx="8" fill="#042f2e" fill-opacity="0.45" stroke="#00f5c4" stroke-opacity="0.35"/>',
-        f'  <text x="666" y="169" fill="#5eead4" font-size="11.5" font-weight="800">{"Zero-PyTorch | Variational Energy Control + DEC Hodge-Helmholtz" if is_v3_ec else "Zero-PyTorch | Zero-Pickle | Burt-Adelson Bandpass + SPA-v3"}</text>',
-        f'  <text x="666" y="191" fill="#e2e8f0" font-size="10.4">{"Submodular O(1) SAT floating hotspots + Screened-Poisson DST-I projection" if is_v3_ec else "Low-frequency illumination locked to global canvas; high-frequency"}</text>',
-        f'  <text x="666" y="208" fill="#94a3b8" font-size="10.4">{"annihilates 2-form seam curl (d^2 = 0) while keeping smooth bokeh silent." if is_v3_ec else "micro-texture injected only inside focal tiles with H1_seam -&gt; 0."}</text>',
+        f'  <text x="666" y="169" fill="#5eead4" font-size="11.5" font-weight="800">{"Zero-PyTorch | Self-Transporting Gauge-Field 8K v4.0" if is_v4_gf else ("Zero-PyTorch | Variational Energy Control + DEC Hodge-Helmholtz" if is_v3_ec else "Zero-PyTorch | Zero-Pickle | Burt-Adelson Bandpass + SPA-v3")}</text>',
+        f'  <text x="666" y="191" fill="#e2e8f0" font-size="10.4">{"Log-Radiance Riemannian Hodge + SO(2) Sheaf 6B Transport + 1D Monge W2" if is_v4_gf else ("Submodular O(1) SAT floating hotspots + Screened-Poisson DST-I projection" if is_v3_ec else "Low-frequency illumination locked to global canvas; high-frequency")}</text>',
+        f'  <text x="666" y="208" fill="#94a3b8" font-size="10.4">{"Propagates 6B micro-detail canvas-wide (d^2 = 0, exact WB &amp; bokeh lock)." if is_v4_gf else ("annihilates 2-form seam curl (d^2 = 0) while keeping smooth bokeh silent." if is_v3_ec else "micro-texture injected only inside focal tiles with H1_seam -&gt; 0.")}</text>',
     ])
     for i, line in enumerate(rows):
         yy = 250 + i * 36

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "photonic-apex"
-version = "3.0.0"
-description = "Zero-PyTorch, zero-pickle Variational Visual Energy Control 8K/4K/2K/1K diffusion engine with Submodular SAT grid-free foveation, exact DEC Hodge-Helmholtz curl-free fusion, and Luminance-Only Sparse-Y Monogenic 8K lift."
+version = "4.0.0"
+description = "Zero-PyTorch, zero-pickle Self-Transporting Gauge-Field 8K/4K/2K/1K diffusion engine with Log-Radiance Riemannian Hodge-Helmholtz fusion, SO(2) Cellular-Sheaf 6B residual transport, 1D Monge W2 wavelet scattering, and Submodular SAT grid-free foveation."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

@@ -19,21 +19,21 @@
   <rect x="0" y="36" width="1200" height="14" fill="#060d1e"/>
   <line x1="0" y1="50" x2="1200" y2="50" stroke="url(#hdrBar)" stroke-width="1.5"/>
 
-  <text x="24" y="31" fill="#f8fafc" font-size="15.5" font-weight="800">Photonic Apex v3.0 Variational Visual Energy Control Architecture</text>
+  <text x="24" y="31" fill="#f8fafc" font-size="15.5" font-weight="800">Photonic Apex v4.0 Self-Transporting Gauge-Field Architecture</text>
   <text x="1176" y="31" text-anchor="end" fill="#94a3b8" font-size="11" font-family="Consolas,monospace">PURE PYTHON + NATIVE SD.CPP // ZERO PYTORCH // ZERO PICKLE</text>
 
-  <!-- COLUMN 1: Interfaces & Security -->
+  <!-- COLUMN 1: Interfaces & Trust -->
   <g transform="translate(22, 70)">
     <rect width="244" height="296" rx="10" fill="#0b1326" stroke="#1e3a5f" stroke-width="1.3"/>
-    <text x="16" y="26" fill="#5eead4" font-size="11" font-weight="800" font-family="Consolas,monospace">01 // ENTRY &amp; TRUST</text>
+    <text x="16" y="26" fill="#5eead4" font-size="11" font-weight="800" font-family="Consolas,monospace">01 // ENTRY &amp; DROP-INS</text>
 
     <rect x="14" y="42" width="216" height="48" rx="7" fill="#0f1d38" stroke="#38bdf8" stroke-opacity="0.5"/>
     <text x="26" y="62" fill="#f8fafc" font-size="12" font-weight="700">Unified CLI (papex)</text>
     <text x="26" y="80" fill="#94a3b8" font-size="9.4" font-family="Consolas,monospace">flash-8k | atlas-8k | 8k | bench-8k</text>
 
     <rect x="14" y="102" width="216" height="48" rx="7" fill="#0f1d38" stroke="#38bdf8" stroke-opacity="0.5"/>
-    <text x="26" y="122" fill="#f8fafc" font-size="12" font-weight="700">Studio Web UI &amp; Python API</text>
-    <text x="26" y="140" fill="#94a3b8" font-size="10" font-family="Consolas,monospace">http_api.py + web/studio.js (:8799)</text>
+    <text x="26" y="122" fill="#f8fafc" font-size="12" font-weight="700">ComfyUI 3-Node Pack &amp; UI</text>
+    <text x="26" y="140" fill="#94a3b8" font-size="9.6" font-family="Consolas,monospace">integrations/comfyui/ + :8799 UI</text>
 
     <rect x="14" y="162" width="216" height="48" rx="7" fill="#042f2e" stroke="#00f5c4" stroke-opacity="0.6"/>
     <text x="26" y="182" fill="#ecfeff" font-size="12" font-weight="700">AI Agent SKILL.md</text>
@@ -47,13 +47,13 @@
 
   <line x1="266" y1="218" x2="294" y2="218" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- COLUMN 2: Router, Arbiter & Spectral Governor -->
+  <!-- COLUMN 2: Native GPU Arbiter & Stage 1/2 -->
   <g transform="translate(298, 70)">
     <rect width="260" height="296" rx="10" fill="#0b1326" stroke="#1e3a5f" stroke-width="1.3"/>
-    <text x="16" y="26" fill="#7dd3fc" font-size="11" font-weight="800" font-family="Consolas,monospace">02 // ARBITER &amp; 1/f^b GOVERNOR</text>
+    <text x="16" y="26" fill="#7dd3fc" font-size="11" font-weight="800" font-family="Consolas,monospace">02 // ARBITER &amp; 1-PASS 6B</text>
 
     <rect x="14" y="42" width="232" height="66" rx="7" fill="#0f1d38" stroke="#38bdf8" stroke-opacity="0.5"/>
-    <text x="26" y="62" fill="#f8fafc" font-size="12" font-weight="700">1/f^beta Spectral Sensor</text>
+    <text x="26" y="62" fill="#f8fafc" font-size="12" font-weight="700">1/f^beta Spectral Governor</text>
     <text x="26" y="79" fill="#94a3b8" font-size="9.8" font-family="Consolas,monospace">energy_control.py (closed-loop)</text>
     <text x="26" y="96" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">Measures native slope &amp; energy cliff</text>
 
@@ -64,36 +64,34 @@
     <text x="26" y="188" fill="#cbd5e1" font-size="9.6" font-family="Consolas,monospace">Silent Win32 Job Object + 0MB Python</text>
 
     <rect x="14" y="208" width="232" height="74" rx="7" fill="#0f1d38" stroke="#818cf8" stroke-opacity="0.55"/>
-    <text x="26" y="228" fill="#f8fafc" font-size="12" font-weight="700">Stage-1 Global Lock &amp; SMC</text>
-    <text x="26" y="245" fill="#94a3b8" font-size="10" font-family="Consolas,monospace">feynman_kac.py + router.py</text>
+    <text x="26" y="228" fill="#f8fafc" font-size="12" font-weight="700">Submodular SAT + Quad-Atlas</text>
+    <text x="26" y="245" fill="#94a3b8" font-size="10" font-family="Consolas,monospace">4 native 1:1 exemplars in 1 pass</text>
     <text x="26" y="261" fill="#c7d2fe" font-size="10" font-family="Consolas,monospace">res_2s + bong_tangent + spectrum</text>
-    <text x="26" y="275" fill="#cbd5e1" font-size="9.6" font-family="Consolas,monospace">In-memory SPA-v3 cinema optics</text>
+    <text x="26" y="275" fill="#cbd5e1" font-size="9.6" font-family="Consolas,monospace">Sparse-Y Monogenic + Light-Wrap</text>
   </g>
 
   <line x1="558" y1="218" x2="586" y2="218" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- COLUMN 3: Variational Visual Energy Control 8K Core -->
+  <!-- COLUMN 3: v4.0 Gauge-Field Self-Transport Core -->
   <g transform="translate(590, 70)">
-    <rect width="302" height="296" rx="10" fill="#091529" stroke="#00f5c4" stroke-opacity="0.65" stroke-width="1.5"/>
-    <text x="16" y="26" fill="#00f5c4" font-size="11" font-weight="800" font-family="Consolas,monospace">03 // ENERGY CONTROL 8K CORE</text>
+    <rect width="302" height="296" rx="10" fill="#091529" stroke="#00f5c4" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="16" y="26" fill="#00f5c4" font-size="11" font-weight="800" font-family="Consolas,monospace">03 // GAUGE-FIELD v4.0 CORE</text>
 
-    <rect x="14" y="40" width="274" height="52" rx="7" fill="#0d1e38" stroke="#38bdf8" stroke-opacity="0.6"/>
-    <text x="26" y="59" fill="#e0f2fe" font-size="11.5" font-weight="800">Sparse-Y Monogenic Lift (~1 s CPU)</text>
-    <text x="26" y="77" fill="#7dd3fc" font-size="9.6" font-family="Consolas,monospace">1-ch Y + 128px active blocks (0 Gibbs)</text>
+    <rect x="14" y="40" width="274" height="70" rx="7" fill="#042f2e" stroke="#00f5c4" stroke-width="1.3"/>
+    <text x="26" y="60" fill="#ecfeff" font-size="11.5" font-weight="800">Log-Radiance Riemannian Hodge</text>
+    <text x="26" y="77" fill="#5eead4" font-size="9.5" font-family="Consolas,monospace">LogC pedestal log(I+0.045) + G(dY)</text>
+    <text x="26" y="93" fill="#99f6e4" font-size="9.5" font-family="Consolas,monospace">d^2=0 | 3x-4x WB Lock | 77x Less Bleed</text>
 
-    <rect x="14" y="102" width="274" height="50" rx="7" fill="#042f2e" stroke="#00f5c4" stroke-width="1.2"/>
-    <text x="26" y="121" fill="#ecfeff" font-size="11.5" font-weight="800">Submodular O(1) SAT Foveation</text>
-    <text x="26" y="139" fill="#5eead4" font-size="9.6" font-family="Consolas,monospace">18 ms grid-free hotspots (1.41x mass)</text>
+    <rect x="14" y="122" width="274" height="72" rx="7" fill="#0d1e38" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="26" y="142" fill="#e0f2fe" font-size="11.5" font-weight="800">SO(2) Sheaf 6B Self-Transport</text>
+    <text x="26" y="159" fill="#7dd3fc" font-size="9.5" font-family="Consolas,monospace">4-rot SVD-10 log-contrast dictionary</text>
+    <text x="26" y="175" fill="#bae6fd" font-size="9.5" font-family="Consolas,monospace">6B residuals -&gt; 100% of active 33 MP</text>
 
-    <rect x="14" y="162" width="274" height="56" rx="7" fill="#042f2e" stroke="#00f5c4" stroke-width="1.3"/>
-    <text x="26" y="181" fill="#ecfeff" font-size="11.5" font-weight="800">Neural Refine: Quad-Atlas or Studio</text>
-    <text x="26" y="198" fill="#5eead4" font-size="9.6" font-family="Consolas,monospace">atlas-8k: 4 hotspots in 1 GPU call</text>
-    <text x="26" y="212" fill="#99f6e4" font-size="9.5" font-family="Consolas,monospace">studio 8k: K floating 1024px windows</text>
-
-    <rect x="14" y="228" width="274" height="54" rx="7" fill="#17143b" stroke="#818cf8" stroke-width="1.3"/>
-    <text x="26" y="247" fill="#ede9fe" font-size="11.5" font-weight="800">DEC Hodge-Helmholtz Projection</text>
-    <text x="26" y="264" fill="#c7d2fe" font-size="9.6" font-family="Consolas,monospace">Adaptive lambda(x,y) DST-I PCG (0 MB)</text>
-    <text x="26" y="277" fill="#a5b4fc" font-size="9.5" font-family="Consolas,monospace">Curl -&gt; 1e-10 (d^2=0) | 98.5% energy</text>
+    <rect x="14" y="206" width="274" height="76" rx="7" fill="#17143b" stroke="#818cf8" stroke-width="1.3"/>
+    <text x="26" y="226" fill="#ede9fe" font-size="11.5" font-weight="800">O(N) 1D Monge W2 Scattering</text>
+    <text x="26" y="243" fill="#c7d2fe" font-size="9.5" font-family="Consolas,monospace">1024-bin exact quantile LUT (&lt;0.9 s)</text>
+    <text x="26" y="259" fill="#a5b4fc" font-size="9.5" font-family="Consolas,monospace">Locks optical tails | 0.0000 bokeh</text>
+    <text x="26" y="273" fill="#94a3b8" font-size="9.2" font-family="Consolas,monospace">Active in flash-8k, atlas-8k &amp; 8k</text>
   </g>
 
   <line x1="892" y1="218" x2="920" y2="218" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
@@ -113,11 +111,11 @@
     <text x="26" y="152" fill="#ecfeff" font-size="12" font-weight="700">Canonical SHA-256 Seal</text>
     <text x="26" y="169" fill="#94a3b8" font-size="10" font-family="Consolas,monospace">Hashed in RAM before write</text>
     <text x="26" y="185" fill="#5eead4" font-size="9.8" font-family="Consolas,monospace">papex verify-receipt &lt;json&gt;</text>
-    <text x="26" y="198" fill="#cbd5e1" font-size="9.5" font-family="Consolas,monospace">Tamper-evident energy receipt</text>
+    <text x="26" y="198" fill="#cbd5e1" font-size="9.5" font-family="Consolas,monospace">Tamper-evident gauge receipt</text>
 
     <rect x="14" y="216" width="226" height="66" rx="7" fill="#0f1d38" stroke="#38bdf8" stroke-opacity="0.55"/>
     <text x="26" y="236" fill="#e0f2fe" font-size="12" font-weight="700">Verified 8K Outputs</text>
-    <text x="26" y="253" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">7680x4352 PNG-1 &amp; 1:1 Loupe</text>
-    <text x="26" y="269" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">Submodular SAT Proof SVG Cards</text>
+    <text x="26" y="253" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">7680x4352 PNG-1 &amp; 1:1 Loupes</text>
+    <text x="26" y="269" fill="#7dd3fc" font-size="9.8" font-family="Consolas,monospace">Gauge-Field Proof SVG Cards</text>
   </g>
 </svg>

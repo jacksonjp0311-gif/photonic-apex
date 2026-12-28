@@ -1,8 +1,8 @@
-"""photonic-apex: Zero-PyTorch, zero-pickle Variational Visual Energy Control 8K/4K/2K/1K engine."""
+"""photonic-apex: Zero-PyTorch, zero-pickle Self-Transporting Gauge-Field 8K/4K/2K/1K engine."""
 
 from __future__ import annotations
 
-__version__ = "3.0.0"
+__version__ = "4.0.0"
 
 from photonic_apex.apex_8k import (
     benchmark_sparse_8k_math,
@@ -21,6 +21,14 @@ from photonic_apex.energy_control import (
     pack_foveal_quad_atlas,
     solve_hodge_helmholtz_tile,
     unpack_foveal_quad_atlas,
+)
+from photonic_apex.gauge_field import (
+    apply_monge_w2_wavelet_scattering_8k,
+    benchmark_gauge_field_8k,
+    blend_log_riemannian_hodge_streaming_8k,
+    build_so2_exemplar_dictionary,
+    solve_log_radiance_riemannian_hodge_tile,
+    transport_so2_neural_residuals_8k,
 )
 from photonic_apex.canvasdrift import (
     benchmark_sparse_4k_math,
@@ -81,16 +89,20 @@ __all__ = [
     "analyze_and_route",
     "analyze_visual_rgb",
     "anisotropic_structure_tensor_spa_v3",
+    "apply_monge_w2_wavelet_scattering_8k",
     "apply_optics_image",
     "apply_optics_rgb",
     "benchmark_energy_control_8k",
+    "benchmark_gauge_field_8k",
     "benchmark_sparse_4k_math",
     "benchmark_sparse_8k_math",
     "blend_hodge_helmholtz_streaming_8k",
+    "blend_log_riemannian_hodge_streaming_8k",
     "blend_octave2_bandpass_streaming_8k",
     "blend_tiles_hann",
     "blend_tiles_laplacian_bandpass",
     "boltzmann_resample_particles",
+    "build_so2_exemplar_dictionary",
     "canonical_sha256",
     "compute_dyadic_8k_quadtree",
     "compute_info_energy_density",
@@ -118,7 +130,9 @@ __all__ = [
     "seal_receipt",
     "sha256_file",
     "solve_hodge_helmholtz_tile",
+    "solve_log_radiance_riemannian_hodge_tile",
     "spectral_prior_align_rgb",
+    "transport_so2_neural_residuals_8k",
     "unpack_foveal_quad_atlas",
     "validate_safe_weight_path",
     "verify_receipt_dict",

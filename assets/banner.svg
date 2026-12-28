@@ -6,12 +6,12 @@
       <stop offset="100%" stop-color="#0d1b36"/>
     </linearGradient>
     <radialGradient id="prismGlow" cx="24%" cy="52%" r="36%">
-      <stop offset="0%" stop-color="#00f5c4" stop-opacity="0.32"/>
-      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#00f5c4" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="rightGlow" cx="84%" cy="22%" r="34%">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.24"/>
+    <radialGradient id="rightGlow" cx="84%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
@@ -41,11 +41,11 @@
       <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.14"/>
     </linearGradient>
     <linearGradient id="prismFaceA" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.50"/>
       <stop offset="100%" stop-color="#0f172a" stop-opacity="0.88"/>
     </linearGradient>
     <linearGradient id="prismFaceB" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#00f5c4" stop-opacity="0.40"/>
+      <stop offset="0%" stop-color="#00f5c4" stop-opacity="0.44"/>
       <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.82"/>
     </linearGradient>
     <linearGradient id="topBar" x1="0" y1="0" x2="1" y2="0">
@@ -65,8 +65,8 @@
   <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="15.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
   <rect x="0" y="0" width="1200" height="3.5" rx="2" fill="url(#topBar)"/>
 
-  <text x="26" y="30" fill="#5eead4" font-size="10.5" font-weight="700" font-family="Consolas,monospace" letter-spacing="0.12em">VARIATIONAL ENERGY ENGINE // v3.0.0 // 33.4 MP 8K</text>
-  <text x="1174" y="30" text-anchor="end" fill="#64748b" font-size="10.5" font-family="Consolas,monospace" letter-spacing="0.06em">(lambda(x,y) + delta d)(u - u_0) = delta v // d^2 = 0</text>
+  <text x="26" y="30" fill="#5eead4" font-size="10.5" font-weight="700" font-family="Consolas,monospace" letter-spacing="0.12em">SELF-TRANSPORTING GAUGE-FIELD ENGINE // v4.0.0 // 33.4 MP 8K</text>
+  <text x="1174" y="30" text-anchor="end" fill="#64748b" font-size="10.4" font-family="Consolas,monospace" letter-spacing="0.05em">d(log(g*I)) = d(log I) // SO(2) SHEAF // W2 MONGE</text>
 
   <path d="M 18 46 L 18 18 L 46 18" fill="none" stroke="#00f5c4" stroke-width="1.4" stroke-opacity="0.55"/>
   <path d="M 1182 46 L 1182 18 L 1154 18" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-opacity="0.55"/>
@@ -92,45 +92,45 @@
   <polygon points="148,168 232,154 236,192" fill="#e0f2fe" fill-opacity="0.16"/>
   <circle cx="184" cy="174" r="4.5" fill="#00f5c4"/>
 
-  <!-- Grid-Free Submodular SAT Energy Reticle (faint rigid lattice behind floating hotspots) -->
+  <!-- Self-Transporting Gauge-Field Reticle: 4 Hotspots radiating SO(2) Sheaf transport rays canvas-wide -->
   <g transform="translate(338, 88)">
     <rect x="-8" y="-10" width="194" height="174" rx="10" fill="#050b18" fill-opacity="0.92" stroke="#1e3a5f" stroke-width="1.3"/>
     <rect x="6" y="6" width="166" height="112" rx="5" fill="#020617" stroke="#334155" stroke-width="1"/>
-    <!-- Faint dashed legacy rigid grid -->
-    <line x1="34" y1="6" x2="34" y2="118" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="3,3"/>
-    <line x1="62" y1="6" x2="62" y2="118" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="3,3"/>
-    <line x1="90" y1="6" x2="90" y2="118" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="3,3"/>
-    <line x1="118" y1="6" x2="118" y2="118" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="3,3"/>
-    <line x1="146" y1="6" x2="146" y2="118" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="3,3"/>
-    <line x1="6" y1="34" x2="172" y2="34" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="3,3"/>
-    <line x1="6" y1="62" x2="172" y2="62" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="3,3"/>
-    <line x1="6" y1="90" x2="172" y2="90" stroke="#1e293b" stroke-width="0.7" stroke-dasharray="3,3"/>
-    <!-- Subtle energy contours -->
-    <ellipse cx="88" cy="58" rx="46" ry="34" fill="#00f5c4" fill-opacity="0.09" stroke="#00f5c4" stroke-opacity="0.25" stroke-width="0.9"/>
-    <ellipse cx="88" cy="58" rx="24" ry="18" fill="#38bdf8" fill-opacity="0.14"/>
-    <!-- Floating off-grid Submodular SAT hotspot windows locking onto energy peaks -->
-    <rect x="64" y="24" width="38" height="32" rx="4" fill="#0d9488" fill-opacity="0.62" stroke="#00f5c4" stroke-width="1.8"/>
-    <text x="83" y="44" text-anchor="middle" fill="#ecfeff" font-size="8.8" font-weight="800" font-family="Consolas,monospace">W1*</text>
-    <rect x="98" y="38" width="36" height="32" rx="4" fill="#0284c7" fill-opacity="0.58" stroke="#38bdf8" stroke-width="1.7"/>
-    <text x="116" y="58" text-anchor="middle" fill="#e0f2fe" font-size="8.8" font-weight="800" font-family="Consolas,monospace">W2*</text>
-    <rect x="42" y="58" width="38" height="32" rx="4" fill="#4f46e5" fill-opacity="0.55" stroke="#818cf8" stroke-width="1.7"/>
-    <text x="61" y="78" text-anchor="middle" fill="#e0e7ff" font-size="8.8" font-weight="800" font-family="Consolas,monospace">W3*</text>
-    <rect x="84" y="74" width="38" height="32" rx="4" fill="#0891b2" fill-opacity="0.55" stroke="#00f5c4" stroke-width="1.6"/>
-    <text x="103" y="94" text-anchor="middle" fill="#ecfeff" font-size="8.8" font-weight="800" font-family="Consolas,monospace">W4*</text>
+    <!-- Transport rays propagating from hotspots onto surrounding canvas -->
+    <line x1="82" y1="40" x2="26" y2="26" stroke="#00f5c4" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <line x1="116" y1="54" x2="156" y2="28" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <line x1="60" y1="74" x2="22" y2="100" stroke="#818cf8" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <line x1="102" y1="90" x2="154" y2="102" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="3,2"/>
+    <circle cx="26" cy="26" r="3" fill="#00f5c4" fill-opacity="0.8"/>
+    <circle cx="156" cy="28" r="3" fill="#38bdf8" fill-opacity="0.8"/>
+    <circle cx="22" cy="100" r="3" fill="#818cf8" fill-opacity="0.8"/>
+    <circle cx="154" cy="102" r="3" fill="#fbbf24" fill-opacity="0.8"/>
 
-    <text x="89" y="138" text-anchor="middle" fill="#5eead4" font-size="9.2" font-weight="800" font-family="Consolas,monospace">SUBMODULAR SAT + HODGE</text>
-    <text x="89" y="152" text-anchor="middle" fill="#94a3b8" font-size="8.4" font-family="Consolas,monospace">GRID-FREE // CURL -&gt; 0</text>
+    <!-- Riemannian energy contour -->
+    <ellipse cx="88" cy="60" rx="58" ry="42" fill="#00f5c4" fill-opacity="0.08" stroke="#00f5c4" stroke-opacity="0.3" stroke-width="0.9"/>
+    <!-- Floating Submodular SAT exemplar hotspots -->
+    <rect x="64" y="24" width="38" height="32" rx="4" fill="#0d9488" fill-opacity="0.66" stroke="#00f5c4" stroke-width="1.8"/>
+    <text x="83" y="44" text-anchor="middle" fill="#ecfeff" font-size="8.8" font-weight="800" font-family="Consolas,monospace">6B-1</text>
+    <rect x="98" y="38" width="36" height="32" rx="4" fill="#0284c7" fill-opacity="0.62" stroke="#38bdf8" stroke-width="1.7"/>
+    <text x="116" y="58" text-anchor="middle" fill="#e0f2fe" font-size="8.8" font-weight="800" font-family="Consolas,monospace">6B-2</text>
+    <rect x="42" y="58" width="38" height="32" rx="4" fill="#4f46e5" fill-opacity="0.60" stroke="#818cf8" stroke-width="1.7"/>
+    <text x="61" y="78" text-anchor="middle" fill="#e0e7ff" font-size="8.8" font-weight="800" font-family="Consolas,monospace">6B-3</text>
+    <rect x="84" y="74" width="38" height="32" rx="4" fill="#0891b2" fill-opacity="0.60" stroke="#00f5c4" stroke-width="1.6"/>
+    <text x="103" y="94" text-anchor="middle" fill="#ecfeff" font-size="8.8" font-weight="800" font-family="Consolas,monospace">6B-4</text>
+
+    <text x="89" y="138" text-anchor="middle" fill="#5eead4" font-size="9.0" font-weight="800" font-family="Consolas,monospace">GAUGE-FIELD TRANSPORT</text>
+    <text x="89" y="152" text-anchor="middle" fill="#94a3b8" font-size="8.3" font-family="Consolas,monospace">1 PASS -&gt; 100% OF 33.4 MP</text>
   </g>
 
   <!-- RIGHT CONTENT -->
   <g transform="translate(556, 70)">
-    <rect x="0" y="0" width="308" height="24" rx="12" fill="#042f2e" stroke="#00f5c4" stroke-width="1"/>
-    <text x="154" y="16" text-anchor="middle" fill="#5eead4" font-size="10.2" font-weight="800" letter-spacing="0.09em">VARIATIONAL VISUAL ENERGY CONTROL</text>
+    <rect x="0" y="0" width="332" height="24" rx="12" fill="#042f2e" stroke="#00f5c4" stroke-width="1"/>
+    <text x="166" y="16" text-anchor="middle" fill="#5eead4" font-size="10.2" font-weight="800" letter-spacing="0.09em">SELF-TRANSPORTING GAUGE-FIELD 8K v4.0</text>
 
     <text x="0" y="86" fill="url(#titleGrad)" font-size="60" font-weight="900" letter-spacing="-0.025em">photonic-apex</text>
 
-    <text x="2" y="119" fill="#e2e8f0" font-size="16.8" font-weight="600">Sub-16s 8K Neural Diffusion &amp; Variational Energy Engine</text>
-    <text x="2" y="144" fill="#94a3b8" font-size="12.2" font-family="Consolas,monospace">Submodular SAT | DEC Hodge-Helmholtz | Sparse-Y Monogenic | 1/f^b</text>
+    <text x="2" y="119" fill="#e2e8f0" font-size="16.4" font-weight="600">Canvas-Wide 6B Neural 8K from 1 GPU Pass (Zero PyTorch)</text>
+    <text x="2" y="144" fill="#94a3b8" font-size="11.8" font-family="Consolas,monospace">Log-Riemannian Hodge | SO(2) Sheaf Transport | 1D Monge W2 | SAT</text>
 
     <g transform="translate(0, 166)">
       <rect x="0" y="0" width="136" height="30" rx="7" fill="#0b152a" stroke="#00f5c4" stroke-opacity="0.5"/>
@@ -143,18 +143,18 @@
       <text x="375" y="19" text-anchor="middle" fill="#c7d2fe" font-size="11.5" font-weight="700" font-family="Consolas,monospace">0.0 MB Python VRAM</text>
 
       <rect x="470" y="0" width="144" height="30" rx="7" fill="#0b152a" stroke="#fbbf24" stroke-opacity="0.5"/>
-      <text x="542" y="19" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700" font-family="Consolas,monospace">33.4 MP 8K v3</text>
+      <text x="542" y="19" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700" font-family="Consolas,monospace">33.4 MP 8K v4</text>
     </g>
 
     <g transform="translate(0, 206)">
-      <rect x="0" y="0" width="194" height="28" rx="7" fill="#061224" stroke="#1e3a5f"/>
-      <text x="97" y="18" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Consolas,monospace">CLI + Web UI + SKILL.md</text>
+      <rect x="0" y="0" width="214" height="28" rx="7" fill="#061224" stroke="#1e3a5f"/>
+      <text x="107" y="18" text-anchor="middle" fill="#cbd5e1" font-size="10.8" font-family="Consolas,monospace">CLI + Web UI + ComfyUI + SKILL</text>
 
-      <rect x="206" y="0" width="218" height="28" rx="7" fill="#061224" stroke="#1e3a5f"/>
-      <text x="315" y="18" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Consolas,monospace">Vulkan / CUDA / Metal / CPU</text>
+      <rect x="226" y="0" width="202" height="28" rx="7" fill="#061224" stroke="#1e3a5f"/>
+      <text x="327" y="18" text-anchor="middle" fill="#cbd5e1" font-size="10.8" font-family="Consolas,monospace">Vulkan / CUDA / Metal / CPU</text>
 
-      <rect x="436" y="0" width="178" height="28" rx="7" fill="#061224" stroke="#1e3a5f"/>
-      <text x="525" y="18" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Consolas,monospace">SHA-256 Receipts | MIT</text>
+      <rect x="440" y="0" width="174" height="28" rx="7" fill="#061224" stroke="#1e3a5f"/>
+      <text x="527" y="18" text-anchor="middle" fill="#cbd5e1" font-size="10.8" font-family="Consolas,monospace">SHA-256 Receipts | MIT</text>
     </g>
   </g>
 </svg>

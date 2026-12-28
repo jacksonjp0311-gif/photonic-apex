@@ -1,6 +1,6 @@
 {
-  "schema_version": "photonic_apex.bench_8k.v3",
-  "engine_paradigm": "variational_visual_energy_control_v3",
+  "schema_version": "photonic_apex.bench_8k.v4",
+  "engine_paradigm": "self_transporting_gauge_field_v4",
   "source_image": "assets/showcase/apex_01_cybernetic_muse_8k.webp",
   "width": 7680,
   "height": 4320,
@@ -9,10 +9,10 @@
   "overlap": 256,
   "exposure_stress_offset": 0.14,
   "spectral_energy_law": {
-    "beta_slope": 2.9261,
-    "mid_log_energy": 5.342,
-    "high_log_energy": 2.973,
-    "spectral_deficit_nats": -0.2758,
+    "beta_slope": 2.9138,
+    "mid_log_energy": 5.351,
+    "high_log_energy": 2.966,
+    "spectral_deficit_nats": -0.2488,
     "recommended_riesz_strength": 0.277
   },
   "sparse_salience": {
@@ -27,8 +27,8 @@
           6656,
           2304
         ],
-        "marginal_energy_pct": 28.6,
-        "salience": 0.017694,
+        "marginal_energy_pct": 29.15,
+        "salience": 0.017881,
         "in_parent_canopy": true
       },
       {
@@ -40,8 +40,8 @@
           5920,
           1696
         ],
-        "marginal_energy_pct": 12.91,
-        "salience": 0.007984,
+        "marginal_energy_pct": 13.43,
+        "salience": 0.008241,
         "in_parent_canopy": true
       },
       {
@@ -53,8 +53,8 @@
           4352,
           1120
         ],
-        "marginal_energy_pct": 9.32,
-        "salience": 0.005763,
+        "marginal_energy_pct": 9.13,
+        "salience": 0.005599,
         "in_parent_canopy": true
       },
       {
@@ -66,34 +66,34 @@
           4928,
           3168
         ],
-        "marginal_energy_pct": 7.05,
-        "salience": 0.004362,
+        "marginal_energy_pct": 7.03,
+        "salience": 0.004315,
         "in_parent_canopy": true
       },
       {
         "rank": 5,
         "index": 4,
         "box": [
-          6080,
-          1440,
-          7104,
-          2464
+          6432,
+          864,
+          7456,
+          1888
         ],
-        "marginal_energy_pct": 6.64,
-        "salience": 0.004106,
+        "marginal_energy_pct": 6.93,
+        "salience": 0.004252,
         "in_parent_canopy": true
       },
       {
         "rank": 6,
         "index": 5,
         "box": [
-          4928,
+          5280,
           2304,
-          5952,
+          6304,
           3328
         ],
-        "marginal_energy_pct": 4.66,
-        "salience": 0.002885,
+        "marginal_energy_pct": 5.36,
+        "salience": 0.003288,
         "in_parent_canopy": true
       }
     ],
@@ -115,8 +115,8 @@
           6656,
           2304
         ],
-        "marginal_energy_pct": 28.6,
-        "salience": 0.017694,
+        "marginal_energy_pct": 29.15,
+        "salience": 0.017881,
         "in_parent_canopy": true
       },
       {
@@ -128,8 +128,8 @@
           5920,
           1696
         ],
-        "marginal_energy_pct": 12.91,
-        "salience": 0.007984,
+        "marginal_energy_pct": 13.43,
+        "salience": 0.008241,
         "in_parent_canopy": true
       },
       {
@@ -141,8 +141,8 @@
           4352,
           1120
         ],
-        "marginal_energy_pct": 9.32,
-        "salience": 0.005763,
+        "marginal_energy_pct": 9.13,
+        "salience": 0.005599,
         "in_parent_canopy": true
       },
       {
@@ -154,34 +154,34 @@
           4928,
           3168
         ],
-        "marginal_energy_pct": 7.05,
-        "salience": 0.004362,
+        "marginal_energy_pct": 7.03,
+        "salience": 0.004315,
         "in_parent_canopy": true
       },
       {
         "rank": 5,
         "index": 4,
         "box": [
-          6080,
-          1440,
-          7104,
-          2464
+          6432,
+          864,
+          7456,
+          1888
         ],
-        "marginal_energy_pct": 6.64,
-        "salience": 0.004106,
+        "marginal_energy_pct": 6.93,
+        "salience": 0.004252,
         "in_parent_canopy": true
       },
       {
         "rank": 6,
         "index": 5,
         "box": [
-          4928,
+          5280,
           2304,
-          5952,
+          6304,
           3328
         ],
-        "marginal_energy_pct": 4.66,
-        "salience": 0.002885,
+        "marginal_energy_pct": 5.36,
+        "salience": 0.003288,
         "in_parent_canopy": true
       }
     ],
@@ -189,12 +189,12 @@
     "tiles_refined": 6,
     "tiles_skipped_bokeh": 54,
     "compute_saved_pct": 90.0,
-    "canvas_area_refined_pct": 17.1,
-    "info_mass_captured_pct": 69.18,
-    "grid_baseline_mass_pct": 59.48,
-    "mass_gain_vs_grid_x": 1.163,
-    "wasted_bokeh_pct": 62.25,
-    "elapsed_ms": 95.45
+    "canvas_area_refined_pct": 18.19,
+    "info_mass_captured_pct": 71.03,
+    "grid_baseline_mass_pct": 60.39,
+    "mass_gain_vs_grid_x": 1.176,
+    "wasted_bokeh_pct": 61.99,
+    "elapsed_ms": 197.47
   },
   "riesz_8k_extrapolation": {
     "mode": "monogenic_sparse_y_8k_v3",
@@ -202,15 +202,15 @@
     "height": 4320,
     "megapixels": 33.18,
     "strength": 0.277,
-    "wavelet_texture_strength": 0.18,
+    "wavelet_texture_strength": 0.14,
     "block_px": 128,
-    "active_blocks": 1284,
+    "active_blocks": 1156,
     "total_blocks": 2040,
-    "blocks_skipped_pct": 37.1,
+    "blocks_skipped_pct": 43.3,
     "cpu_workers": 8,
     "peak_strip_buffer_mb": 8.0,
-    "active_edge_pct": 2.73,
-    "elapsed_ms": 2333.7,
+    "active_edge_pct": 2.68,
+    "elapsed_ms": 3405.8,
     "edge_center_phase_shift_px": 0.0,
     "edge_steepening_ratio": 1.1613,
     "upper_octave_energy_gain_x": 2.433,
@@ -219,47 +219,96 @@
     "phase_locked_verified": true
   },
   "hodge_helmholtz_fusion": {
-    "seam_ratio": 1.27,
-    "seam_h1_energy": 0.0019,
+    "seam_ratio": 1.26,
+    "seam_h1_energy": 0.0,
     "seamless_verified": true,
-    "seam_h1_raw": 0.0675,
-    "seam_h1_base": 0.0656,
+    "seam_h1_raw": 0.0651,
+    "seam_h1_base": 0.0663,
     "tile_count": 6,
-    "fusion_mode": "hodge_helmholtz_dec_v3",
-    "solver_backend": "scipy_pocketfft_dst1_adaptive_pcg2",
+    "fusion_mode": "log_radiance_riemannian_hodge_v4",
+    "solver_backend": "scipy_pocketfft_dst1_log_riemannian_pcg3",
+    "log_radiance_gauge": true,
+    "riemannian_edge_stopping": true,
     "adaptive_field": true,
-    "low_freq_drift": 0.000184,
-    "curl_2form_before": 1.945e-05,
-    "curl_2form_after": 8.225e-11,
-    "curl_dissipated_pct": 99.9996,
-    "integrable_energy_retained_pct": 95.43,
-    "active_bbox_mb": 186.22,
-    "elapsed_ms": 4233.7
+    "low_freq_drift": 0.000235,
+    "curl_2form_before": 8.196e-05,
+    "curl_2form_after": 5.601e-10,
+    "curl_dissipated_pct": 99.9993,
+    "integrable_energy_retained_pct": 93.81,
+    "mean_face_conductance": 0.9807,
+    "active_bbox_mb": 203.58,
+    "elapsed_ms": 11354.6
   },
   "laplacian_bandpass": {
-    "seam_ratio": 1.27,
-    "seam_h1_energy": 0.0019,
+    "seam_ratio": 1.26,
+    "seam_h1_energy": 0.0,
     "seamless_verified": true,
-    "seam_h1_raw": 0.0675,
-    "seam_h1_base": 0.0656,
+    "seam_h1_raw": 0.0651,
+    "seam_h1_base": 0.0663,
     "tile_count": 6,
-    "fusion_mode": "hodge_helmholtz_dec_v3",
-    "solver_backend": "scipy_pocketfft_dst1_adaptive_pcg2",
+    "fusion_mode": "log_radiance_riemannian_hodge_v4",
+    "solver_backend": "scipy_pocketfft_dst1_log_riemannian_pcg3",
+    "log_radiance_gauge": true,
+    "riemannian_edge_stopping": true,
     "adaptive_field": true,
-    "low_freq_drift": 0.000184,
-    "curl_2form_before": 1.945e-05,
-    "curl_2form_after": 8.225e-11,
-    "curl_dissipated_pct": 99.9996,
-    "integrable_energy_retained_pct": 95.43,
-    "active_bbox_mb": 186.22,
-    "elapsed_ms": 4233.7
+    "low_freq_drift": 0.000235,
+    "curl_2form_before": 8.196e-05,
+    "curl_2form_after": 5.601e-10,
+    "curl_dissipated_pct": 99.9993,
+    "integrable_energy_retained_pct": 93.81,
+    "mean_face_conductance": 0.9807,
+    "active_bbox_mb": 203.58,
+    "elapsed_ms": 11354.6
+  },
+  "log_riemannian_proof": {
+    "wb_stress_gain": [
+      1.28,
+      1.15,
+      0.9
+    ],
+    "linear_hodge_rmse": 0.00943,
+    "log_riemannian_rmse": 0.0031,
+    "wb_rmse_reduction_x": 3.05,
+    "silhouette_bleed_iso": 0.01799,
+    "silhouette_bleed_riemannian": 0.00023,
+    "silhouette_bleed_reduction_x": 76.98,
+    "curl_2form_after": 6.551e-10,
+    "curl_dissipated_pct": 99.9993
+  },
+  "so2_sheaf_transport": {
+    "mode": "so2_sheaf_transport_v4",
+    "applied": true,
+    "patch_size": 7,
+    "svd_rank": 10,
+    "atom_count": 768,
+    "dictionary_build_ms": 383.9,
+    "blocks_transported": 954,
+    "blocks_active": 1109,
+    "blocks_total": 2040,
+    "blocks_skipped_pct": 45.6,
+    "matched_patch_pct": 73.65,
+    "mean_cosine_sim": 0.9344,
+    "elapsed_ms": 4362.6
+  },
+  "monge_w2_scattering": {
+    "mode": "monge_w2_wavelet_scattering_v4",
+    "reference_mode": "scene_6b_hotspots",
+    "blocks_active": 1109,
+    "blocks_total": 2040,
+    "blocks_skipped_pct": 45.6,
+    "kurtosis_before": 2.6,
+    "kurtosis_after": 2.49,
+    "w1_distance_before": 0.000264,
+    "w1_distance_after": 1e-05,
+    "w1_reduction_x": 27.56,
+    "elapsed_ms": 1401.9
   },
   "raw_hann_baseline": {
-    "low_freq_drift": 0.040917,
-    "drift_reduction_x": 222.4
+    "low_freq_drift": 0.02408,
+    "drift_reduction_x": 102.5
   },
   "python_gpu_vram_mb": 0.0,
-  "total_cpu_ms": 9039.7,
-  "timestamp_utc": "2026-12-28T15:06:43.575624+00:00",
-  "sha256": "30969c49c968fc82b615c81ae8d12a217a00a05fb1e8c4ad7a83af4ae461b068"
+  "total_cpu_ms": 25579.8,
+  "timestamp_utc": "2026-12-28T21:17:53.861296+00:00",
+  "sha256": "466f4792d657d18aacfa3f48edf3643301ac5391c2448ec27c755531b7022f50"
 }

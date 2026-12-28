@@ -395,13 +395,23 @@ class ResidentSDServer:
         last_step_key = (-1, -1, "")
         last_prev_key = (-1, -1)
         deadline = t0 + float(timeout_s)
+        transient_timeouts = 0
         try:
             while time.perf_counter() < deadline:
                 if cancel_check and cancel_check():
                     self.cancel_job(job_id)
                     yield {"event": "cancelled", "job_id": job_id}
                     return
-                pj = self._api_json("GET", f"/sdcpp/v1/jobs/{job_id}", timeout_s=15.0)
+                try:
+                    pj = self._api_json("GET", f"/sdcpp/v1/jobs/{job_id}", timeout_s=30.0)
+                    transient_timeouts = 0
+                except (TimeoutError, urllib.error.URLError, OSError) as poll_exc:
+                    transient_timeouts += 1
+                    # Native Vulkan flush bursts on large 1024px tiles can briefly stall HTTP accept
+                    if (not self.is_running()) or transient_timeouts >= 4 or time.perf_counter() >= deadline:
+                        raise poll_exc
+                    time.sleep(0.5)
+                    continue
                 status = str(pj.get("status") or "")
                 prog = pj.get("progress") or {}
                 stage = str(prog.get("stage") or status or "sampling")
