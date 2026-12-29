@@ -284,7 +284,7 @@ def cmd_render(args: argparse.Namespace) -> int:
         out_h = int(rgb.shape[0]) if rgb is not None else int(asset.get("height") or 0)
         out_sha = sha256_file(out_img) if out_img.is_file() else str(asset.get("sha256") or "")
     doc: dict[str, Any] = {
-        "schema_version": "photonic_apex.render.v4",
+        "schema_version": "photonic_apex.render.v4_1",
         "prompt": args.prompt,
         "preset": preset,
         "route_profile": route_profile,
@@ -440,7 +440,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_output_flags(sp_b4k)
     sp_b4k.set_defaults(func=cmd_bench_4k)
 
-    sp_b8k = sub.add_parser("bench-8k", help="Run 0-MB-VRAM v4.0 Self-Transporting Gauge-Field 8K benchmark (Log-Riemannian Hodge + SO(2) Sheaf + Monge W2)")
+    sp_b8k = sub.add_parser("bench-8k", help="Run 0-MB-VRAM v4.1 Dual-Pythagorean Hyperbolic Gauge-Field 8K benchmark (Helmert Log-Hodge + H^3 Interferometer + Bow-Tie Monge W2)")
     sp_b8k.add_argument("image", help="Input image path to benchmark at 8K (33.2 MP)")
     sp_b8k.add_argument("--width", type=int, default=7680, help="Target 8K canvas width (default 7680)")
     sp_b8k.add_argument("--height", type=int, default=4320, help="Target 8K canvas height (default 4320)")
@@ -451,7 +451,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_output_flags(sp_b8k)
     sp_b8k.set_defaults(func=cmd_bench_8k)
 
-    sp_ren = sub.add_parser("render", help="Render a 1K, 2K, Sparse 4K, or Self-Transporting Gauge-Field 8K image via native sd-server")
+    sp_ren = sub.add_parser("render", help="Render a 1K, 2K, Sparse 4K, or Dual-Pythagorean Hyperbolic Gauge-Field 8K image via native sd-server")
     sp_ren.add_argument("prompt", help="Text prompt to render")
     sp_ren.add_argument("--negative", default="", help="Optional negative prompt")
     sp_ren.add_argument("--preset", default="1k", choices=["1k", "2k", "4k", "8k", "atlas-8k", "turbo-8k", "flash-8k"], help="Resolution / refinement tier")

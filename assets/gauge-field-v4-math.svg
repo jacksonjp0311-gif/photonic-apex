@@ -1,110 +1,105 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" font-family="Segoe UI,Inter,system-ui,-apple-system,sans-serif">
   <defs>
-    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bg41" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#040814"/>
       <stop offset="100%" stop-color="#0b152b"/>
     </linearGradient>
-    <linearGradient id="accent4" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="accent41" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#00f5c4"/>
       <stop offset="50%" stop-color="#38bdf8"/>
       <stop offset="100%" stop-color="#818cf8"/>
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="380" rx="14" fill="url(#bg4)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="1200" height="380" rx="14" fill="url(#bg41)" stroke="#1e293b" stroke-width="1.5"/>
   <rect x="0" y="0" width="1200" height="48" rx="14" fill="#060e1f"/>
   <rect x="0" y="34" width="1200" height="14" fill="#060e1f"/>
-  <line x1="0" y1="48" x2="1200" y2="48" stroke="url(#accent4)" stroke-width="1.5"/>
+  <line x1="0" y1="48" x2="1200" y2="48" stroke="url(#accent41)" stroke-width="1.5"/>
 
-  <text x="24" y="30" fill="#f8fafc" font-size="15.5" font-weight="800">Photonic Apex v4.0 Mathematics: Self-Transporting Gauge-Field 8K</text>
-  <text x="1176" y="30" text-anchor="end" fill="#5eead4" font-size="11" font-family="Consolas,monospace">PURE PYTHON // 0.0 MB PYTHON VRAM // d^2 = 0</text>
+  <text x="24" y="30" fill="#f8fafc" font-size="15.5" font-weight="800">Photonic Apex v4.1 Mathematics: Dual-Pythagorean Hyperbolic Gauge-Field 8K</text>
+  <text x="1176" y="30" text-anchor="end" fill="#5eead4" font-size="11" font-family="Consolas,monospace">PURE PYTHON // 0.0 MB VRAM // d^2 = 0</text>
 
-  <!-- PANEL 01: Log-Radiance Anisotropic Riemannian Hodge-Helmholtz -->
+  <!-- PANEL 01: Single-Pass Helmert Chromatic-Fiber Log-Riemannian Hodge -->
   <g transform="translate(22, 66)">
     <rect width="372" height="294" rx="10" fill="#0a1222" stroke="#1e3a5f" stroke-width="1.2"/>
     <rect x="14" y="14" width="24" height="22" rx="5" fill="#042f2e" stroke="#00f5c4"/>
     <text x="26" y="29" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="800" font-family="Consolas,monospace">01</text>
-    <text x="48" y="29" fill="#f8fafc" font-size="12.8" font-weight="800">Log-Radiance Riemannian Hodge</text>
+    <text x="48" y="29" fill="#f8fafc" font-size="12.5" font-weight="800">Helmert Fiber Log-Riemannian Hodge</text>
 
-    <!-- Visual: silhouette edge insulation & multiplicative WB cancellation -->
     <rect x="16" y="50" width="340" height="92" rx="7" fill="#050d1c" stroke="#1e3a5f"/>
-    <!-- Dark bg left / Bright fg right with insulating Riemannian barrier G(dY) -->
-    <rect x="28" y="64" width="144" height="64" rx="3" fill="#0f172a" stroke="#334155"/>
-    <text x="100" y="92" text-anchor="middle" fill="#94a3b8" font-size="9.2" font-family="Consolas,monospace">Dark Shadow BG</text>
-    <text x="100" y="109" text-anchor="middle" fill="#5eead4" font-size="8.8" font-weight="700" font-family="Consolas,monospace">77x LESS BLEED</text>
+    <rect x="28" y="64" width="144" height="64" rx="3" fill="#0f172a" stroke="#38bdf8"/>
+    <text x="100" y="88" text-anchor="middle" fill="#7dd3fc" font-size="9.0" font-weight="700" font-family="Consolas,monospace">Cool Shadow Fiber</text>
+    <text x="100" y="105" text-anchor="middle" fill="#5eead4" font-size="8.6" font-weight="700" font-family="Consolas,monospace">lam_C = 5.5 * lam_L</text>
+    <text x="100" y="120" text-anchor="middle" fill="#94a3b8" font-size="8.1" font-family="Consolas,monospace">76.9x Less Bleed</text>
     <line x1="176" y1="60" x2="176" y2="132" stroke="#00f5c4" stroke-width="3"/>
-    <rect x="180" y="64" width="164" height="64" rx="3" fill="#0c4a6e" fill-opacity="0.65" stroke="#38bdf8"/>
-    <text x="262" y="88" text-anchor="middle" fill="#e0f2fe" font-size="9.2" font-weight="700" font-family="Consolas,monospace">Bright Tile (g * I)</text>
-    <text x="262" y="106" text-anchor="middle" fill="#fde68a" font-size="8.6" font-family="Consolas,monospace">d(log(g*I)) = d(log I)</text>
-    <text x="262" y="121" text-anchor="middle" fill="#99f6e4" font-size="8.4" font-family="Consolas,monospace">WB gain cancels exactly</text>
+    <rect x="180" y="64" width="164" height="64" rx="3" fill="#451a03" fill-opacity="0.65" stroke="#fbbf24"/>
+    <text x="262" y="88" text-anchor="middle" fill="#fde68a" font-size="9.0" font-weight="700" font-family="Consolas,monospace">Warm Highlight Fiber</text>
+    <text x="262" y="105" text-anchor="middle" fill="#5eead4" font-size="8.6" font-weight="700" font-family="Consolas,monospace">1.81x-1.97x Mixed WB</text>
+    <text x="262" y="120" text-anchor="middle" fill="#cbd5e1" font-size="8.1" font-family="Consolas,monospace">0 ms Extra Runtime</text>
 
     <rect x="16" y="152" width="340" height="58" rx="7" fill="#04101f" stroke="#0e7490" stroke-opacity="0.6"/>
-    <text x="24" y="173" fill="#5eead4" font-size="9.7" font-weight="700" font-family="Consolas,monospace">(lam(x,y) - div(G grad)) dL = -div(G v)</text>
-    <text x="24" y="195" fill="#94a3b8" font-size="9.4" font-family="Consolas,monospace">G = 1/(1+(|dY|/tau)^2) | LogC eps=0.045</text>
+    <text x="24" y="173" fill="#5eead4" font-size="9.7" font-weight="700" font-family="Consolas,monospace">L_H = Q * log(I + 0.045)  [Q^T Q = I_3]</text>
+    <text x="24" y="195" fill="#94a3b8" font-size="9.3" font-family="Consolas,monospace">(lam_c - div(G grad)) dL_H = -div(G v_H)</text>
 
-    <text x="16" y="234" fill="#cbd5e1" font-size="11">Kelvin WB shifts vanish algebraically in log</text>
-    <text x="16" y="252" fill="#cbd5e1" font-size="11">radiance (3.05x-3.94x lower RMSE), while edge</text>
-    <text x="16" y="270" fill="#5eead4" font-size="11" font-weight="700">metric G stops halos across razor silhouettes.</text>
+    <text x="16" y="234" fill="#cbd5e1" font-size="11">Orthonormal Helmert basis splits log-luma</text>
+    <text x="16" y="252" fill="#cbd5e1" font-size="11">from opponent chroma in ONE vectorized PCG</text>
+    <text x="16" y="270" fill="#5eead4" font-size="11" font-weight="700">solve (d^2 = 0, exact mixed-light color lock).</text>
   </g>
 
-  <!-- PANEL 02: SO(2) Non-Local Cellular-Sheaf 6B Residual Transport -->
+  <!-- PANEL 02: Hyperbolic Scale-Space H^3 Coherence-Split 6B Wiener Interferometer -->
   <g transform="translate(414, 66)">
     <rect width="372" height="294" rx="10" fill="#0a1222" stroke="#1e3a5f" stroke-width="1.2"/>
     <rect x="14" y="14" width="24" height="22" rx="5" fill="#082f49" stroke="#38bdf8"/>
     <text x="26" y="29" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800" font-family="Consolas,monospace">02</text>
-    <text x="48" y="29" fill="#f8fafc" font-size="12.8" font-weight="800">SO(2) Sheaf 6B Residual Transport</text>
+    <text x="48" y="29" fill="#f8fafc" font-size="12.5" font-weight="800">H^3 Coherence 6B Interferometer</text>
 
-    <!-- Visual: 1 GPU Quad-Atlas feeding rotated 6B patches across untouched 90% -->
     <rect x="16" y="50" width="340" height="92" rx="7" fill="#050d1c" stroke="#1e3a5f"/>
-    <rect x="28" y="64" width="84" height="64" rx="5" fill="#042f2e" stroke="#00f5c4" stroke-width="1.5"/>
-    <text x="70" y="88" text-anchor="middle" fill="#ecfeff" font-size="9.4" font-weight="800" font-family="Consolas,monospace">4x 6B Spots</text>
-    <text x="70" y="104" text-anchor="middle" fill="#5eead4" font-size="8.4" font-family="Consolas,monospace">(1 GPU Pass)</text>
-    <text x="70" y="118" text-anchor="middle" fill="#99f6e4" font-size="8.0" font-family="Consolas,monospace">768 SO(2) atoms</text>
+    <!-- Left: In-focus H^3 curve getting 6B MSC Wiener OTF; Right: Out-of-focus f/1.4 bokeh gated to 0 -->
+    <rect x="28" y="64" width="148" height="64" rx="5" fill="#042f2e" stroke="#00f5c4" stroke-width="1.4"/>
+    <text x="102" y="84" text-anchor="middle" fill="#ecfeff" font-size="9.2" font-weight="800" font-family="Consolas,monospace">In-Focus Plane s(x,y)</text>
+    <text x="102" y="101" text-anchor="middle" fill="#5eead4" font-size="8.5" font-family="Consolas,monospace">MSC gamma^2(k) OTF</text>
+    <text x="102" y="117" text-anchor="middle" fill="#99f6e4" font-size="8.2" font-family="Consolas,monospace">2.5x Higher +dB PSNR</text>
 
-    <line x1="114" y1="96" x2="178" y2="96" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,2"/>
-    <polygon points="178,91 188,96 178,101" fill="#38bdf8"/>
-    <text x="148" y="84" text-anchor="middle" fill="#7dd3fc" font-size="8.4" font-weight="700" font-family="Consolas,monospace">SVD-10</text>
-    <text x="148" y="114" text-anchor="middle" fill="#94a3b8" font-size="8.0" font-family="Consolas,monospace">cos &gt;= 0.74</text>
-
-    <rect x="192" y="64" width="152" height="64" rx="5" fill="#0f1d38" stroke="#38bdf8" stroke-width="1.3"/>
-    <text x="268" y="86" text-anchor="middle" fill="#e0f2fe" font-size="9.4" font-weight="800" font-family="Consolas,monospace">Untouched 90% 8K</text>
-    <text x="268" y="103" text-anchor="middle" fill="#7dd3fc" font-size="8.6" font-family="Consolas,monospace">Rock | Hair | Skin | Fabric</text>
-    <text x="268" y="118" text-anchor="middle" fill="#5eead4" font-size="8.2" font-family="Consolas,monospace">0.0000 Bokeh Change</text>
+    <rect x="190" y="64" width="154" height="64" rx="5" fill="#0f172a" stroke="#64748b" stroke-dasharray="4,3"/>
+    <text x="267" y="84" text-anchor="middle" fill="#cbd5e1" font-size="9.2" font-weight="800" font-family="Consolas,monospace">f/1.4 Bokeh Beams</text>
+    <text x="267" y="101" text-anchor="middle" fill="#fde68a" font-size="8.5" font-family="Consolas,monospace">DoF Gate -&gt; 0.0000</text>
+    <text x="267" y="117" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-family="Consolas,monospace">5-Nbr Gibbs Guarded</text>
 
     <rect x="16" y="152" width="340" height="58" rx="7" fill="#04101f" stroke="#38bdf8" stroke-opacity="0.55"/>
-    <text x="24" y="173" fill="#7dd3fc" font-size="9.8" font-weight="700" font-family="Consolas,monospace">Delta_L(q) = sum w_k * R_rot90(atom_k)</text>
-    <text x="24" y="195" fill="#94a3b8" font-size="9.4" font-family="Consolas,monospace">Unified log-contrast | Light-Wrap guarded</text>
+    <text x="24" y="173" fill="#7dd3fc" font-size="9.5" font-weight="700" font-family="Consolas,monospace">W(k) = gamma^2(k) * (Re(S_rb)/S_bb - 1)</text>
+    <text x="24" y="195" fill="#94a3b8" font-size="9.3" font-family="Consolas,monospace">s(x,y) = E_fine / (E_fine + 4.5*E_coarse)</text>
 
-    <text x="16" y="234" fill="#cbd5e1" font-size="11">Treats the image as its own texture universe:</text>
-    <text x="16" y="252" fill="#cbd5e1" font-size="11">parallel-transports real 6B log-residuals</text>
-    <text x="16" y="270" fill="#7dd3fc" font-size="11" font-weight="700">onto every matching active block in ~3 s CPU.</text>
+    <text x="16" y="234" fill="#cbd5e1" font-size="11">Calibrates the exact 2D 6B optical transfer</text>
+    <text x="16" y="252" fill="#cbd5e1" font-size="11">from the GPU hotspots and gates by H^3</text>
+    <text x="16" y="270" fill="#7dd3fc" font-size="11" font-weight="700">focus so f/1.4 bokeh stays creamy (~1.9 s).</text>
   </g>
 
-  <!-- PANEL 03: O(N) Scene-Locked 1D Monge W2 Wavelet Scattering -->
+  <!-- PANEL 03: Conditional Parent-Child Bow-Tie Monge W2 Wavelet Scattering -->
   <g transform="translate(806, 66)">
     <rect width="372" height="294" rx="10" fill="#0a1222" stroke="#1e3a5f" stroke-width="1.2"/>
     <rect x="14" y="14" width="24" height="22" rx="5" fill="#1e1b4b" stroke="#818cf8"/>
     <text x="26" y="29" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="800" font-family="Consolas,monospace">03</text>
-    <text x="48" y="29" fill="#f8fafc" font-size="12.8" font-weight="800">O(N) 1D Monge W2 Scattering</text>
+    <text x="48" y="29" fill="#f8fafc" font-size="12.5" font-weight="800">Conditional Bow-Tie Monge W2</text>
 
-    <!-- Visual: sub-Gaussian waxy curve pulled to sharp heavy-tailed leptokurtic camera optics -->
     <rect x="16" y="50" width="340" height="92" rx="7" fill="#050d1c" stroke="#1e3a5f"/>
-    <line x1="36" y1="126" x2="336" y2="126" stroke="#334155" stroke-width="1"/>
-    <!-- Sub-Gaussian AI waxy curve (rounded wide bell) -->
-    <path d="M 62 125 Q 126 118 156 96 Q 186 74 216 96 Q 246 118 310 125" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="4,3"/>
-    <!-- Leptokurtic heavy-tailed camera curve (peaked center + crisp heavy tails) -->
-    <path d="M 42 123 Q 130 116 168 90 Q 186 58 204 90 Q 242 116 330 123" fill="none" stroke="#00f5c4" stroke-width="2.3"/>
-    <text x="218" y="72" fill="#5eead4" font-size="8.8" font-weight="700" font-family="Consolas,monospace">6B Optical Target</text>
-    <text x="218" y="86" fill="#fca5a5" font-size="8.6" font-family="Consolas,monospace">-- Waxy Upscale</text>
-    <text x="44" y="72" fill="#c7d2fe" font-size="8.8" font-weight="700" font-family="Consolas,monospace">W1: 28x-155x</text>
-    <text x="44" y="86" fill="#94a3b8" font-size="8.4" font-family="Consolas,monospace">closer to optics</text>
+    <!-- Visual bow-tie scatter: child |w1| variance widens cleanly with parent |w2| across 4 strata -->
+    <line x1="34" y1="96" x2="338" y2="96" stroke="#334155" stroke-width="1"/>
+    <polygon points="186,96 42,60 42,132" fill="#818cf8" fill-opacity="0.22" stroke="#818cf8" stroke-width="1.4"/>
+    <polygon points="186,96 330,60 330,132" fill="#00f5c4" fill-opacity="0.22" stroke="#00f5c4" stroke-width="1.4"/>
+    <line x1="114" y1="62" x2="114" y2="130" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="258" y1="62" x2="258" y2="130" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="76" y="76" text-anchor="middle" fill="#c7d2fe" font-size="8.4" font-weight="700" font-family="Consolas,monospace">Q4 Edge</text>
+    <text x="150" y="76" text-anchor="middle" fill="#7dd3fc" font-size="8.4" font-weight="700" font-family="Consolas,monospace">Q1 Flat</text>
+    <text x="224" y="76" text-anchor="middle" fill="#5eead4" font-size="8.4" font-weight="700" font-family="Consolas,monospace">Q2-Q3</text>
+    <text x="296" y="76" text-anchor="middle" fill="#fde68a" font-size="8.4" font-weight="700" font-family="Consolas,monospace">Q4 Edge</text>
+    <text x="186" y="136" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-family="Consolas,monospace">Parent |w2| Quartiles -&gt; Child w1 LUT</text>
 
     <rect x="16" y="152" width="340" height="58" rx="7" fill="#04101f" stroke="#818cf8" stroke-opacity="0.55"/>
-    <text x="24" y="173" fill="#c7d2fe" font-size="10.0" font-weight="700" font-family="Consolas,monospace">T*(w1) = F_6B^{-1}(F_src(w1))  [1024-bin]</text>
-    <text x="24" y="195" fill="#94a3b8" font-size="9.4" font-family="Consolas,monospace">Monotonic odd LUT | 0.0px shift | 0 Gibbs</text>
+    <text x="24" y="173" fill="#c7d2fe" font-size="9.7" font-weight="700" font-family="Consolas,monospace">T*_m(w1 | |w2| in Q_m) = F_{6B,m}^{-1}(F_m)</text>
+    <text x="24" y="195" fill="#94a3b8" font-size="9.3" font-family="Consolas,monospace">4 strata x 512 bins | 0.0px | 0 Gibbs</text>
 
-    <text x="16" y="234" fill="#cbd5e1" font-size="11">Exact 1D quantile coupling in O(N) (&lt;0.9 s at</text>
-    <text x="16" y="252" fill="#cbd5e1" font-size="11">33.4 MP) kills sub-Gaussian waxy AI smooth-</text>
-    <text x="16" y="270" fill="#c7d2fe" font-size="11" font-weight="700">ness while holding smooth bokeh at 0.0000.</text>
+    <text x="16" y="234" fill="#cbd5e1" font-size="11">Matches joint parent-child wavelet bow-tie</text>
+    <text x="16" y="252" fill="#cbd5e1" font-size="11">statistics across 4 scales (51x-394x W1)</text>
+    <text x="16" y="270" fill="#c7d2fe" font-size="11" font-weight="700">in ~1.3 s CPU while holding bokeh at 0.0000.</text>
   </g>
 </svg>

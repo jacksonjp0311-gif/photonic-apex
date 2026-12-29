@@ -791,7 +791,12 @@ class ImagineEngine:
         want_vid_tae_fast = bool(is_vid and route.use_video_tae_fast and not bool(req.get("video_master_vae", False)))
         # v77.0 Photonic Apex 4K: lock Stage 1 at crisp 1024px (or 960x544 for exact 4x -> 3840x2160 UHD 16:9!),
         # then lift via Vulkan 4x-UltraSharp -> Sparse Spectral-Deficit CanvasDrift 4K + Laplacian Bandpass + SPA-v3!
-        apex_upscaler_model = str(hyper_cfg.get("upscaler") or route.recommended_upscaler or "4x-UltraSharp.safetensors")
+        # Photonic Apex 4K/8K: honor router's domain-aware upscaler (RealESRGAN_x4plus for silky
+        # natural photography; 4x-UltraSharp for typography/anime) unless explicitly overridden.
+        if req.get("upscaler_model"):
+            apex_upscaler_model = str(req.get("upscaler_model"))
+        else:
+            apex_upscaler_model = str(hyper_cfg.get("upscaler") or route.recommended_upscaler or "RealESRGAN_x4plus.safetensors")
         if want_apex_4k:
             want_cascade = False
             want_grid4 = False
@@ -806,14 +811,21 @@ class ImagineEngine:
                     width, height = 960, 720
                 else:
                     width, height = 1024, 1024
-            if not cache_mode and pack_id == "z_image_turbo_hero" and steps >= 6:
-                cache_mode = "spectrum"
-                cache_option = "w=0.4,m=3,lam=1.0,window=2,warmup=2"
-            if sampler == "euler" and pack_id == "z_image_turbo_hero" and (not want_turbo_8k) and (not want_flash_8k) and (not want_atlas_8k):
-                sampler = "res_2s"
-            if (want_turbo_8k or want_flash_8k or want_atlas_8k) and pack_id == "z_image_turbo_hero":
-                sampler = "euler"
-                steps = min(steps, 6)
+            # Harsh-critique optical lock: at 8K (8x magnification), low-step feature forecasting
+            # (TaylorSeer at 6 steps or Spectrum on res_multistep) introduces ridge halos & shadow chroma drift.
+            # Keep Stage-1 960x544 strictly zero-skip (cache_mode="") at 8-9 steps (~13s warm on Z13) for
+            # clean photography before 8K Helmert Hodge + H^3 Interferometer + Bow-Tie W2!
+            if pack_id == "z_image_turbo_hero":
+                cache_mode = ""
+                cache_option = ""
+                if route.has_human_cues or route.has_typography_cues:
+                    sampler = "res_multistep"
+                    steps = max(8, min(steps, 9))
+                elif want_atlas_8k or want_turbo_8k or want_flash_8k:
+                    sampler = "euler"
+                    steps = max(8, min(steps, 8))
+                elif sampler == "euler":
+                    sampler = "res_2s"
             apex_2k_active = False
             auto_upscale_2x = False
         else:
@@ -1631,16 +1643,16 @@ class ImagineEngine:
                         compare_before_filename = cd_base_name
                         cd_scale = 4 if want_apex_4k else 2
                         if want_flash_8k and out_path.is_file():
-                            # v4.0 Flash-8K Sub-13s Gauge-Field Mode:
+                            # v4.1 Flash-8K Sub-14s Hyperbolic Gauge-Field Mode:
                             # 1K Lock -> In-Memory Optics + 1/f^beta Spectral Governor -> Direct 8x Lanczos
-                            # -> Luminance-Only Block-Sparse Monogenic Lift + O(N) 1D Monge W2 Optical Scattering
+                            # -> Luminance-Only Block-Sparse Monogenic Lift + O(N) Conditional Bow-Tie Monge W2
                             # -> Single-Pass In-Memory PNG-1 Encode + SHA-256 + Zero-Redecode Critic!
                             import hashlib as _hashlib
                             import io as _io
                             import numpy as _np
                             from PIL import Image as _PILImage
                             from .energy_control import measure_spectral_energy_law, monogenic_sparse_y_lift_8k
-                            from .gauge_field import apply_monge_w2_wavelet_scattering_8k
+                            from .gauge_field import apply_bowtie_monge_w2_scattering_8k
                             from .optics import apply_optics_rgb as _apply_optics_rgb
 
                             t_f8 = time.perf_counter()
@@ -1649,7 +1661,7 @@ class ImagineEngine:
                             yield {
                                 "event": "phase",
                                 "phase": "FLASH_8K_RIESZ",
-                                "detail": f"Photonic Apex v4.0 Flash-8K: Lifting {width}x{height} -> {tw_8k}x{th_8k} via Sparse-Y Monogenic + 1D Monge W2 Optical Scattering (0 MB VRAM)...",
+                                "detail": f"Photonic Apex v4.1 Flash-8K: Lifting {width}x{height} -> {tw_8k}x{th_8k} via Sparse-Y Monogenic + Bow-Tie Monge W2 Scattering (0 MB VRAM)...",
                             }
                             with _PILImage.open(out_path) as _im1k:
                                 im_1k_rgb = _im1k.convert("RGB")
@@ -1684,13 +1696,14 @@ class ImagineEngine:
                             )
                             del base_u8
 
-                            # O(N) 1D Monge W2 Optical Wavelet Scattering (fixes 4-step sub-Gaussian waxiness, 0.0000 bokeh delta!)
+                            # O(N) Conditional Bow-Tie Monge W2 Scattering (4 parent |w2| strata, 0.0000 bokeh delta!)
                             out_f32 = out_u8.astype(_np.float32) * _np.float32(1.0 / 255.0)
                             del out_u8
-                            out_f32, monge_f8 = apply_monge_w2_wavelet_scattering_8k(
+                            out_f32, monge_f8 = apply_bowtie_monge_w2_scattering_8k(
                                 out_f32,
                                 reference_patches=None,
-                                blend=float(req.get("monge_blend") or 0.36),
+                                blend=float(req.get("monge_blend") or 0.38),
+                                n_strata=4,
                                 block_px=128,
                                 energy_thr=0.012,
                             )
@@ -1716,11 +1729,11 @@ class ImagineEngine:
                             f8_ms = round((time.perf_counter() - t_f8) * 1000.0, 1)
                             width, height = tw_8k, th_8k
                             upscale_ms = f8_ms
-                            upscaler_used = f"flash_8k_gauge_monge_v4_{width}x{height}"
+                            upscaler_used = f"flash_8k_bowtie_monge_v4_1_{width}x{height}"
                             apex_8k_meta = {
                                 "event": "apex8k_done",
-                                "engine_paradigm": "self_transporting_gauge_field_v4",
-                                "mode": "flash_8k_gauge_monge_v4",
+                                "engine_paradigm": "dual_pythagorean_hyperbolic_gauge_v4_1",
+                                "mode": "flash_8k_bowtie_monge_v4_1",
                                 "width": width,
                                 "height": height,
                                 "megapixels": round((width * height) / 1_000_000.0, 2),
@@ -1732,7 +1745,7 @@ class ImagineEngine:
                                 "riesz_extrapolation": riesz_f8,
                                 "monge_w2_scattering": monge_f8,
                                 "seam_audit": {
-                                    "fusion_mode": "zero_tile_sparse_y_monge_v4",
+                                    "fusion_mode": "zero_tile_sparse_y_bowtie_v4_1",
                                     "seam_h1_energy": 0.0,
                                     "seamless_verified": True,
                                     "low_freq_drift": 0.0,
@@ -1805,14 +1818,17 @@ class ImagineEngine:
                                 sampler="res_2s" if atlas_pack == "z_image_turbo_hero" else "euler",
                                 scheduler="bong_tangent",
                                 foveation_mode="submodular_sat",
-                                fusion_mode="log_riemannian_hodge",
+                                fusion_mode="helmert_fiber_hodge",
+                                helmert_chromatic_fiber=True,
                                 adaptive_hodge=True,
                                 monogenic_sparse_y=True,
                                 quad_atlas=True,
-                                so2_transport=True,
+                                h3_interferometer=True,
+                                h3_strength=float(req.get("h3_strength") or 0.90),
+                                so2_transport=bool(req.get("so2_transport", False)),
                                 so2_strength=float(req.get("so2_strength") or 0.68),
                                 monge_w2_scattering=True,
-                                monge_blend=float(req.get("monge_blend") or 0.42),
+                                monge_blend=float(req.get("monge_blend") or 0.44),
                                 cancel_check=self.arbiter.is_cancelled,
                                 on_job_id=lambda jid, _s=atlas_srv: self.arbiter.register_active_async_job(jid, _s),
                             ):
@@ -1830,7 +1846,7 @@ class ImagineEngine:
                                     apex_8k_meta = ev8
                                     width, height = int(ev8["width"]), int(ev8["height"])
                                     upscale_ms = round(upscale_ms + float(ev8.get("elapsed_ms") or 0.0), 1)
-                                    upscaler_used = f"atlas_8k_gauge_field_v4_{width}x{height}"
+                                    upscaler_used = f"atlas_8k_hyperbolic_gauge_v4_1_{width}x{height}"
                                 else:
                                     yield ev8
                             if atlas_neural_tmp is not None:
@@ -1966,11 +1982,14 @@ class ImagineEngine:
                                     loras=tile_8k_loras,
                                     sampler=tile_8k_sampler,
                                     scheduler="bong_tangent",
-                                    fusion_mode="log_riemannian_hodge",
-                                    so2_transport=True,
+                                    fusion_mode="helmert_fiber_hodge",
+                                    helmert_chromatic_fiber=True,
+                                    h3_interferometer=True,
+                                    h3_strength=float(req.get("h3_strength") or 0.88),
+                                    so2_transport=bool(req.get("so2_transport", False)),
                                     so2_strength=float(req.get("so2_strength") or 0.58),
                                     monge_w2_scattering=True,
-                                    monge_blend=float(req.get("monge_blend") or 0.40),
+                                    monge_blend=float(req.get("monge_blend") or 0.42),
                                     cancel_check=self.arbiter.is_cancelled,
                                     on_job_id=lambda jid, _s=tile_8k_srv: self.arbiter.register_active_async_job(jid, _s),
                                 ):
@@ -1987,7 +2006,7 @@ class ImagineEngine:
                                         apex_8k_meta = ev8
                                         width, height = int(ev8["width"]), int(ev8["height"])
                                         upscale_ms = round(upscale_ms + float(ev8.get("elapsed_ms") or 0.0), 1)
-                                        upscaler_used = f"{'turbo_8k' if want_turbo_8k else 'photonic_apex_8k'}_gauge_v4_{width}x{height}"
+                                        upscaler_used = f"{'turbo_8k' if want_turbo_8k else 'photonic_apex_8k'}_hyperbolic_v4_1_{width}x{height}"
                                     else:
                                         yield ev8
             else:

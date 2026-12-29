@@ -1,12 +1,12 @@
 """
-Photonic Apex v4.0 ComfyUI Custom Node Pack (Zero-PyTorch Core, 0.0 MB Python VRAM)
+Photonic Apex v4.1 ComfyUI Custom Node Pack (Zero-PyTorch Core, 0.0 MB Python VRAM)
 ===================================================================================
-Drop-in 3-node pack bringing Photonic Apex v4.0 Self-Transporting Gauge-Field 8K
-mathematics directly into any ComfyUI workflow:
+Drop-in 3-node pack bringing Photonic Apex v4.1 Dual-Pythagorean Hyperbolic
+Gauge-Field 8K mathematics directly into any ComfyUI workflow:
 
   1. PhotonicApexSubmodularFoveator   - Grid-free O(1) Submodular SAT hotspot finder
-  2. PhotonicApexLogRiemannianWelder  - Log-Radiance Anisotropic Riemannian Hodge seam welder
-  3. PhotonicApexGaugeTransportRefiner - Sparse-Y Monogenic + SO(2) Sheaf + 1D Monge W2 refiner
+  2. PhotonicApexLogRiemannianWelder  - Helmert Chromatic-Fiber Log-Riemannian Hodge welder
+  3. PhotonicApexGaugeTransportRefiner - Sparse-Y Monogenic + H^3 Coherence Wiener + Bow-Tie W2
 
 Uses duck-typed tensor conversion so ComfyUI [B, H, W, C] tensors convert cleanly
 to NumPy float32 CPU arrays and back without importing PyTorch inside photonic-apex.
@@ -24,9 +24,9 @@ from photonic_apex.energy_control import (
     monogenic_sparse_y_lift_8k,
 )
 from photonic_apex.gauge_field import (
-    apply_monge_w2_wavelet_scattering_8k,
+    apply_bowtie_monge_w2_scattering_8k,
+    apply_h3_coherence_interferometer_8k,
     blend_log_riemannian_hodge_streaming_8k,
-    transport_so2_neural_residuals_8k,
 )
 
 
@@ -114,6 +114,7 @@ class PhotonicApexLogRiemannianWelder:
                 "box_y1": ("INT", {"default": 512, "min": 16, "max": 16384}),
                 "tau_edge": ("FLOAT", {"default": 0.06, "min": 0.01, "max": 0.30, "step": 0.01}),
                 "pcg_iters": ("INT", {"default": 3, "min": 1, "max": 8, "step": 1}),
+                "helmert_chromatic_fiber": ("BOOLEAN", {"default": True}),
             }
         }
 
@@ -132,6 +133,7 @@ class PhotonicApexLogRiemannianWelder:
         box_y1: int = 512,
         tau_edge: float = 0.06,
         pcg_iters: int = 3,
+        helmert_chromatic_fiber: bool = True,
     ) -> tuple[Any, str]:
         base_b, like = _to_numpy_bhwc(base_image)
         patch_b, _ = _to_numpy_bhwc(refined_patch)
@@ -146,11 +148,12 @@ class PhotonicApexLogRiemannianWelder:
         fused, audit = blend_log_riemannian_hodge_streaming_8k(
             base,
             [((x0, y0, x1, y1), patch)],
+            helmert_chromatic_fiber=bool(helmert_chromatic_fiber),
             tau_edge=float(tau_edge),
             pcg_iters=int(pcg_iters),
         )
         brief = (
-            f"Log-Riemannian Hodge v4: curl_gone={audit['curl_dissipated_pct']}% "
+            f"Helmert Log-Riemannian Hodge v4.1: curl_gone={audit['curl_dissipated_pct']}% "
             f"(after={audit['curl_2form_after']}) | drift={audit['low_freq_drift']} | "
             f"H1_seam={audit['seam_h1_energy']} | {audit['elapsed_ms']} ms"
         )
@@ -158,7 +161,7 @@ class PhotonicApexLogRiemannianWelder:
 
 
 class PhotonicApexGaugeTransportRefiner:
-    """Sparse-Y Monogenic Lift + optional SO(2) Sheaf 6B Residual Transport + 1D Monge W2 Scattering."""
+    """Sparse-Y Monogenic Lift + H^3 Defocus-Gated Coherence Interferometer + Conditional Bow-Tie Monge W2."""
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, Any]:
@@ -166,12 +169,12 @@ class PhotonicApexGaugeTransportRefiner:
             "required": {
                 "image": ("IMAGE",),
                 "monogenic_strength": ("FLOAT", {"default": 0.22, "min": 0.0, "max": 0.45, "step": 0.02}),
-                "monge_w2_blend": ("FLOAT", {"default": 0.38, "min": 0.0, "max": 0.85, "step": 0.04}),
+                "monge_w2_blend": ("FLOAT", {"default": 0.40, "min": 0.0, "max": 0.85, "step": 0.04}),
             },
             "optional": {
                 "exemplar_patch": ("IMAGE",),
                 "exemplar_box_json": ("STRING", {"default": ""}),
-                "so2_strength": ("FLOAT", {"default": 0.65, "min": 0.0, "max": 1.0, "step": 0.05}),
+                "so2_strength": ("FLOAT", {"default": 0.85, "min": 0.0, "max": 1.0, "step": 0.05}),
             },
         }
 
@@ -184,10 +187,10 @@ class PhotonicApexGaugeTransportRefiner:
         self,
         image: Any,
         monogenic_strength: float = 0.22,
-        monge_w2_blend: float = 0.38,
+        monge_w2_blend: float = 0.40,
         exemplar_patch: Any = None,
         exemplar_box_json: str = "",
-        so2_strength: float = 0.65,
+        so2_strength: float = 0.85,
     ) -> tuple[Any, str]:
         bhwc, like = _to_numpy_bhwc(image)
         rgb = bhwc[0]
@@ -202,7 +205,7 @@ class PhotonicApexGaugeTransportRefiner:
             mono = {"blocks_skipped_pct": 100.0, "elapsed_ms": 0.0}
 
         ref_patches: list[np.ndarray] | None = None
-        so2_summary = "skipped"
+        h3_summary = "skipped"
         if exemplar_patch is not None and float(so2_strength) > 1e-4:
             ex_b, _ = _to_numpy_bhwc(exemplar_patch)
             ex_rgb = ex_b[0]
@@ -219,26 +222,28 @@ class PhotonicApexGaugeTransportRefiner:
                         box = (int(parsed[0]), int(parsed[1]), int(parsed[2]), int(parsed[3]))
                 except Exception:
                     pass
-            work, so2 = transport_so2_neural_residuals_8k(
+            work, h3 = apply_h3_coherence_interferometer_8k(
                 work,
                 [(box, ex_rgb)],
                 strength=float(so2_strength),
+                gibbs_guard=True,
             )
-            so2_summary = f"{so2['matched_patch_pct']}% matched (cos={so2['mean_cosine_sim']})"
+            h3_summary = f"MSC={h3['mean_msc_hi']} DoF={h3['dof_active_pct']}%"
 
         if float(monge_w2_blend) > 1e-4:
-            work, mw2 = apply_monge_w2_wavelet_scattering_8k(
+            work, mw2 = apply_bowtie_monge_w2_scattering_8k(
                 work,
                 reference_patches=ref_patches,
                 blend=float(monge_w2_blend),
+                n_strata=4,
             )
         else:
             mw2 = {"w1_reduction_x": 1.0, "elapsed_ms": 0.0}
 
         brief = (
-            f"Gauge-Field Refiner v4 | beta={spec['beta_slope']} | "
-            f"Sparse-Y skip={mono['blocks_skipped_pct']}% | SO(2)={so2_summary} | "
-            f"Monge W2={mw2['w1_reduction_x']}x"
+            f"Gauge-Field Refiner v4.1 | beta={spec['beta_slope']} | "
+            f"Sparse-Y skip={mono['blocks_skipped_pct']}% | H^3={h3_summary} | "
+            f"Bow-Tie W2={mw2['w1_reduction_x']}x"
         )
         return (_from_numpy_bhwc(work[None, ...], like), brief)
 
@@ -251,6 +256,6 @@ NODE_CLASS_MAPPINGS = {
 
 NODE_DISPLAY_NAME_MAPPINGS = {
     "PhotonicApexSubmodularFoveator": "Photonic Apex: Submodular SAT Foveator",
-    "PhotonicApexLogRiemannianWelder": "Photonic Apex: Log-Radiance Riemannian Seam Welder",
-    "PhotonicApexGaugeTransportRefiner": "Photonic Apex: Gauge-Field SO(2) + Monge W2 Refiner",
+    "PhotonicApexLogRiemannianWelder": "Photonic Apex: Helmert Log-Riemannian Seam Welder",
+    "PhotonicApexGaugeTransportRefiner": "Photonic Apex: H^3 Interferometer + Bow-Tie W2 Refiner",
 }

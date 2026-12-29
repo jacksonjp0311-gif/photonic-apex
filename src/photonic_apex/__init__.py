@@ -1,8 +1,8 @@
-"""photonic-apex: Zero-PyTorch, zero-pickle Self-Transporting Gauge-Field 8K/4K/2K/1K engine."""
+"""photonic-apex: Zero-PyTorch, zero-pickle Dual-Pythagorean Hyperbolic Gauge-Field 8K/4K/2K/1K engine."""
 
 from __future__ import annotations
 
-__version__ = "4.0.0"
+__version__ = "4.1.0"
 
 from photonic_apex.apex_8k import (
     benchmark_sparse_8k_math,
@@ -23,10 +23,13 @@ from photonic_apex.energy_control import (
     unpack_foveal_quad_atlas,
 )
 from photonic_apex.gauge_field import (
+    apply_bowtie_monge_w2_scattering_8k,
+    apply_h3_coherence_interferometer_8k,
     apply_monge_w2_wavelet_scattering_8k,
     benchmark_gauge_field_8k,
     blend_log_riemannian_hodge_streaming_8k,
     build_so2_exemplar_dictionary,
+    estimate_h3_focal_sharpness_map,
     solve_log_radiance_riemannian_hodge_tile,
     transport_so2_neural_residuals_8k,
 )
@@ -89,6 +92,8 @@ __all__ = [
     "analyze_and_route",
     "analyze_visual_rgb",
     "anisotropic_structure_tensor_spa_v3",
+    "apply_bowtie_monge_w2_scattering_8k",
+    "apply_h3_coherence_interferometer_8k",
     "apply_monge_w2_wavelet_scattering_8k",
     "apply_optics_image",
     "apply_optics_rgb",
@@ -111,6 +116,7 @@ __all__ = [
     "compute_trajectory_curvature",
     "default_data_root",
     "detect_periodic_grid_aliasing_rgb",
+    "estimate_h3_focal_sharpness_map",
     "evaluate_gibbs_potential",
     "format_brief",
     "generate_particle_seeds",

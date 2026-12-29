@@ -19,7 +19,7 @@
   <rect x="0" y="36" width="1200" height="14" fill="#060d1e"/>
   <line x1="0" y1="50" x2="1200" y2="50" stroke="url(#hdrBar)" stroke-width="1.5"/>
 
-  <text x="24" y="31" fill="#f8fafc" font-size="15.5" font-weight="800">Photonic Apex v4.0 Self-Transporting Gauge-Field Architecture</text>
+  <text x="24" y="31" fill="#f8fafc" font-size="15.5" font-weight="800">Photonic Apex v4.1 Dual-Pythagorean Hyperbolic Gauge-Field Architecture</text>
   <text x="1176" y="31" text-anchor="end" fill="#94a3b8" font-size="11" font-family="Consolas,monospace">PURE PYTHON + NATIVE SD.CPP // ZERO PYTORCH // ZERO PICKLE</text>
 
   <!-- COLUMN 1: Interfaces & Trust -->
@@ -66,31 +66,31 @@
     <rect x="14" y="208" width="232" height="74" rx="7" fill="#0f1d38" stroke="#818cf8" stroke-opacity="0.55"/>
     <text x="26" y="228" fill="#f8fafc" font-size="12" font-weight="700">Submodular SAT + Quad-Atlas</text>
     <text x="26" y="245" fill="#94a3b8" font-size="10" font-family="Consolas,monospace">4 native 1:1 exemplars in 1 pass</text>
-    <text x="26" y="261" fill="#c7d2fe" font-size="10" font-family="Consolas,monospace">res_2s + bong_tangent + spectrum</text>
+    <text x="26" y="261" fill="#c7d2fe" font-size="10" font-family="Consolas,monospace">Zero-Skip Stage 1 + res_2s tiles</text>
     <text x="26" y="275" fill="#cbd5e1" font-size="9.6" font-family="Consolas,monospace">Sparse-Y Monogenic + Light-Wrap</text>
   </g>
 
   <line x1="558" y1="218" x2="586" y2="218" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- COLUMN 3: v4.0 Gauge-Field Self-Transport Core -->
+  <!-- COLUMN 3: v4.1 Dual-Pythagorean Hyperbolic Gauge Core -->
   <g transform="translate(590, 70)">
     <rect width="302" height="296" rx="10" fill="#091529" stroke="#00f5c4" stroke-opacity="0.7" stroke-width="1.5"/>
-    <text x="16" y="26" fill="#00f5c4" font-size="11" font-weight="800" font-family="Consolas,monospace">03 // GAUGE-FIELD v4.0 CORE</text>
+    <text x="16" y="26" fill="#00f5c4" font-size="11" font-weight="800" font-family="Consolas,monospace">03 // HYPERBOLIC GAUGE v4.1</text>
 
     <rect x="14" y="40" width="274" height="70" rx="7" fill="#042f2e" stroke="#00f5c4" stroke-width="1.3"/>
-    <text x="26" y="60" fill="#ecfeff" font-size="11.5" font-weight="800">Log-Radiance Riemannian Hodge</text>
-    <text x="26" y="77" fill="#5eead4" font-size="9.5" font-family="Consolas,monospace">LogC pedestal log(I+0.045) + G(dY)</text>
-    <text x="26" y="93" fill="#99f6e4" font-size="9.5" font-family="Consolas,monospace">d^2=0 | 3x-4x WB Lock | 77x Less Bleed</text>
+    <text x="26" y="60" fill="#ecfeff" font-size="11.5" font-weight="800">Helmert Log-Riemannian Hodge</text>
+    <text x="26" y="77" fill="#5eead4" font-size="9.5" font-family="Consolas,monospace">Q*log(I+0.045) | lam_C=5.5*lam_L</text>
+    <text x="26" y="93" fill="#99f6e4" font-size="9.5" font-family="Consolas,monospace">d^2=0 | 1.8x Mixed Chroma | 77x Bleed</text>
 
     <rect x="14" y="122" width="274" height="72" rx="7" fill="#0d1e38" stroke="#38bdf8" stroke-width="1.3"/>
-    <text x="26" y="142" fill="#e0f2fe" font-size="11.5" font-weight="800">SO(2) Sheaf 6B Self-Transport</text>
-    <text x="26" y="159" fill="#7dd3fc" font-size="9.5" font-family="Consolas,monospace">4-rot SVD-10 log-contrast dictionary</text>
-    <text x="26" y="175" fill="#bae6fd" font-size="9.5" font-family="Consolas,monospace">6B residuals -&gt; 100% of active 33 MP</text>
+    <text x="26" y="142" fill="#e0f2fe" font-size="11.5" font-weight="800">H^3 Coherence 6B Interferometer</text>
+    <text x="26" y="159" fill="#7dd3fc" font-size="9.5" font-family="Consolas,monospace">MSC gamma^2(k) OTF + DoF gate s(x,y)</text>
+    <text x="26" y="175" fill="#bae6fd" font-size="9.5" font-family="Consolas,monospace">f/1.4 Bokeh Lock | 5-nbr Gibbs | ~1.9s</text>
 
     <rect x="14" y="206" width="274" height="76" rx="7" fill="#17143b" stroke="#818cf8" stroke-width="1.3"/>
-    <text x="26" y="226" fill="#ede9fe" font-size="11.5" font-weight="800">O(N) 1D Monge W2 Scattering</text>
-    <text x="26" y="243" fill="#c7d2fe" font-size="9.5" font-family="Consolas,monospace">1024-bin exact quantile LUT (&lt;0.9 s)</text>
-    <text x="26" y="259" fill="#a5b4fc" font-size="9.5" font-family="Consolas,monospace">Locks optical tails | 0.0000 bokeh</text>
+    <text x="26" y="226" fill="#ede9fe" font-size="11.5" font-weight="800">Conditional Bow-Tie Monge W2</text>
+    <text x="26" y="243" fill="#c7d2fe" font-size="9.5" font-family="Consolas,monospace">4 parent |w2| strata x 512-bin LUT</text>
+    <text x="26" y="259" fill="#a5b4fc" font-size="9.5" font-family="Consolas,monospace">50x-394x W1 lock | 0.0000 bokeh</text>
     <text x="26" y="273" fill="#94a3b8" font-size="9.2" font-family="Consolas,monospace">Active in flash-8k, atlas-8k &amp; 8k</text>
   </g>
 

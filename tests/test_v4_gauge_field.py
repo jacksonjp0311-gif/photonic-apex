@@ -225,9 +225,10 @@ def test_run_photonic_apex_8k_v4_gauge_field_quad_atlas_wire_contract() -> None:
                 done_ev = ev
         assert done_ev is not None
         assert mock.calls == 1
-        assert done_ev["engine_paradigm"] == "self_transporting_gauge_field_v4"
-        assert done_ev["seam_audit"]["fusion_mode"] == "log_radiance_riemannian_hodge_v4"
+        assert done_ev["engine_paradigm"] == "dual_pythagorean_hyperbolic_gauge_v4_1"
+        assert done_ev["seam_audit"]["fusion_mode"] == "helmert_fiber_log_riemannian_hodge_v4_1"
         assert done_ev["seam_audit"]["seamless_verified"] is True
+        assert done_ev["h3_coherence_interferometer"]["applied"] is True
         assert done_ev["so2_sheaf_transport"]["applied"] is True
         assert done_ev["monge_w2_scattering"]["applied"] is True
         assert dst.is_file()
@@ -248,22 +249,24 @@ def test_benchmark_gauge_field_8k_receipt_and_v4_svg_card() -> None:
         )
         sealed = seal_receipt(res)
         assert verify_receipt_dict(sealed)["valid"] is True
-        assert sealed["schema_version"] == "photonic_apex.bench_8k.v4"
+        assert sealed["schema_version"] == "photonic_apex.bench_8k.v4_1"
         assert sealed["python_gpu_vram_mb"] == 0.0
         assert float(sealed["log_riemannian_proof"]["wb_rmse_reduction_x"]) >= 2.0
         assert float(sealed["log_riemannian_proof"]["silhouette_bleed_reduction_x"]) >= 10.0
+        assert float(sealed["log_riemannian_proof"]["helmert_chroma_reduction_x"]) >= 1.3
+        assert sealed["h3_coherence_interferometer"]["applied"] is True
         assert sealed["so2_sheaf_transport"]["applied"] is True
         assert float(sealed["monge_w2_scattering"]["w1_reduction_x"]) >= 2.0
 
         brief = format_brief(sealed)
-        assert "bench-8k v4.0" in brief
-        assert "log_riemannian_hodge:" in brief
-        assert "so2_sheaf_transport:" in brief
+        assert "bench-8k v4.1" in brief
+        assert "helmert_log_riemannian_hodge:" in brief
+        assert "h3_coherence_interferometer:" in brief
 
         svg = generate_photonic_card_svg(sealed)
         ET.fromstring(svg)
-        assert "Gauge-Field 8K v4.0" in svg
-        assert "Log-Riemannian WB" in svg
+        assert "Hyperbolic Gauge 8K v4.1" in svg
+        assert "Helmert Log-Hodge" in svg
 
 
 def test_comfyui_dropin_nodes_zero_pytorch_contract() -> None:
@@ -307,7 +310,7 @@ def test_comfyui_dropin_nodes_zero_pytorch_contract() -> None:
     weld = mod.PhotonicApexLogRiemannianWelder()
     welded_t, brief_w = weld.weld_patch(ten, patch_t, box_x0=96, box_y0=96, box_x1=224, box_y1=224)
     assert isinstance(welded_t, _FakeComfyTensor)
-    assert "Log-Riemannian Hodge v4" in brief_w
+    assert "Helmert Log-Riemannian Hodge v4.1" in brief_w
 
     refiner = mod.PhotonicApexGaugeTransportRefiner()
     ref_t, brief_r = refiner.refine_gauge_field(
@@ -320,5 +323,5 @@ def test_comfyui_dropin_nodes_zero_pytorch_contract() -> None:
     )
     assert isinstance(ref_t, _FakeComfyTensor)
     assert ref_t.numpy().shape == (1, 256, 384, 3)
-    assert "Gauge-Field Refiner v4" in brief_r
+    assert "Gauge-Field Refiner v4.1" in brief_r
 

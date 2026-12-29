@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "photonic-apex"
-version = "4.0.0"
-description = "Zero-PyTorch, zero-pickle Self-Transporting Gauge-Field 8K/4K/2K/1K diffusion engine with Log-Radiance Riemannian Hodge-Helmholtz fusion, SO(2) Cellular-Sheaf 6B residual transport, 1D Monge W2 wavelet scattering, and Submodular SAT grid-free foveation."
+version = "4.1.0"
+description = "Zero-PyTorch, zero-pickle Dual-Pythagorean Hyperbolic Gauge-Field 8K/4K/2K/1K diffusion engine with Single-Pass Helmert Log-Riemannian Hodge fusion, H^3 Defocus-Gated Coherence-Split 6B Wiener Interferometry, Conditional Bow-Tie Monge W2 scattering, and Submodular SAT foveation."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
